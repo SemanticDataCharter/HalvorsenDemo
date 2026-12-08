@@ -1,0 +1,17 @@
+{
+  "notice": "Delivery confirmed",
+  "issued_by": "Torvale Markets, Inc.",
+  "to": "Halvorsen Foods, Inc.",
+  "order_id": "TV-PO-2026-000001",
+  "released_by_receipt": "kylqj62nqcfyw7487wa48bcj",
+  "profile": {
+    "model": "Torvale Order Header",
+    "model_ct": "v2sxi102cbslfzof0xr1b86d",
+    "delivery_terms": "DDP",
+    "delivery_window_days": {
+      "magnitude": "2",
+      "unit": "days"
+    }
+  },
+  "resolution": "Torvale confirms the order released to transit under its profile has been delivered; the order moves from OrderInTransit to OrderDelivered."
+}

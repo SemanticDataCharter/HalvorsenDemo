@@ -36,7 +36,7 @@ def cases():
     rng = random.Random("halvorsen-2026:credit-notes")
     out = []
     for e in map(norm, json.load(open(INDEX, encoding="utf-8"))):
-        if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice":
+        if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice Header":
             ih, iv, kh, kv = by_receipt[e["document_id"]]
             out.append((e, *credit_note(ih, iv, kh, kv, rng, source=(f"urn:vsl:receipt:{e['receipt_id']}", f"{e['receipt_id']}.json", "Settlement Receipt"))))
     return out

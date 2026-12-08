@@ -28,16 +28,17 @@ def test_every_receipt_names_bytes_the_generator_still_writes(tmp_path):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == e["record_sha256"], e["document_id"]
         receipt = json.load(open(os.path.join(ROOT, "settlement", "receipts", f"{e['receipt_id']}.json"), encoding="utf-8"))
         assert receipt["payload_hash"] == e["record_sha256"]
-    settled = sorted(p.name for p in (tmp_path / "retailer" / "receipt_advice").glob("*-settled.xml"))
-    assert len(settled) == sum(1 for e in map(norm, entries()) if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice")
+    settled = sorted(p.name for p in (tmp_path / "retailer" / "receipt_advice_header").glob("*-settled.xml"))
+    permits = sum(1 for e in map(norm, entries()) if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice Header")
+    assert permits >= 1 and len(settled) == permits   # 4.2.0: the Receipt names the header record, and the settled record is a header
     for name in settled:
-        xml = (tmp_path / "retailer" / "receipt_advice" / name).read_text(encoding="utf-8")
+        xml = (tmp_path / "retailer" / "receipt_advice_header" / name).read_text(encoding="utf-8")
         assert "<current-state>OrderProcessing</current-state>" in xml and "urn:vsl:receipt:" in xml and "Kestrel Mercantile settlement agent" in xml
-    torvale = [e for e in map(norm, entries()) if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Torvale Order"]
-    assert len(sorted((tmp_path / "halvorsen" / "torvale_order").glob("*-settled.xml"))) == len(torvale)
+    torvale = [e for e in map(norm, entries()) if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Torvale Order Header"]
+    assert torvale and len(sorted((tmp_path / "halvorsen" / "torvale_order_header").glob("*-settled.xml"))) == len(torvale)
     for e in torvale:   # each in the state its Receipt reached, naming that Receipt; a chained one under its own name
-        name = f"torvale_order-{e.get('settled_name') or e['document_id'].lower() + '-settled'}.xml"
-        xml = (tmp_path / "halvorsen" / "torvale_order" / name).read_text(encoding="utf-8")
+        name = f"torvale_order_header-{e.get('settled_name') or e['document_id'].lower() + '-settled'}.xml"
+        xml = (tmp_path / "halvorsen" / "torvale_order_header" / name).read_text(encoding="utf-8")
         assert f"<current-state>{e['target_state']}</current-state>" in xml and f"urn:vsl:receipt:{e['receipt_id']}" in xml and "Halvorsen Foods settlement agent" in xml
 
 
