@@ -266,3 +266,24 @@ def write_records(side_dir: str, recs: Records, name: str) -> list[str]:
     for n, xml in enumerate(recs.units, 1):
         out.append(write_record(os.path.join(side_dir, app_label(k.units[3])), app_label(k.units[3]), xml, name=f"{name}-{n}"))
     return out
+
+
+def load_records(side_dir: str, document: str, name: str, *, header_file: str | None = None) -> Records:
+    """A document's records as write_records left them in a side's import directories (``name`` as written there);
+    ``header_file`` reads the header from another file of the same directory (a settled header, say)."""
+    import glob  # noqa: E402
+    k = KINDS[document]
+
+    def read(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    def numbered(title):
+        d = os.path.join(side_dir, app_label(title))
+        files = glob.glob(os.path.join(d, f"{app_label(title)}-{name}-*.xml"))
+        pick = [(int(m.group(1)), f) for f in files if (m := re.search(rf"-{re.escape(name)}-(\d+)\.xml$", f))]
+        return [read(f) for _, f in sorted(pick)]
+
+    hdir = os.path.join(side_dir, app_label(k.header))
+    header = read(os.path.join(hdir, header_file or f"{app_label(k.header)}-{name}.xml"))
+    return Records(document, header, numbered(k.lines[2]), numbered(k.units[3]) if k.units else [])

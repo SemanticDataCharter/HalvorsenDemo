@@ -183,7 +183,7 @@ def main():
     from settled import index as settlement_index  # noqa: E402
     credited = 0
     for entry in map(norm, settlement_index()):
-        if entry["kind"] != "permit" or entry["decision"] != "PERMIT" or entry["model"] != "Receipt Advice" or entry["document_id"] not in by_receipt:
+        if entry["kind"] != "permit" or entry["decision"] != "PERMIT" or entry["model"] != "Receipt Advice Header" or entry["document_id"] not in by_receipt:
             continue
         ih, iv, kh, kv = by_receipt[entry["document_id"]]
         receipt_urn = f"urn:vsl:receipt:{entry['receipt_id']}"
