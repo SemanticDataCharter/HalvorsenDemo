@@ -73,7 +73,17 @@ def _named(error: str) -> str:
     return error.split("\n")[0][:160]
 
 
-def refusals(instance_xml: str, ct: str) -> list[str]:
+def refusals(instance_xml, ct: str) -> list[str]:
+    """What a model refuses in a record, named value by value. Given a document's records and a profile's model, the
+    header is checked under the profile's header model and each line under its line model."""
+    if isinstance(instance_xml, Records):
+        from order import PROFILES  # noqa: E402
+        profile = PROFILES[ct]
+        out = set(refusals(instance_xml.header, header_ct(profile)))
+        line_ct = model_ct(KINDS[profile.document].lines[2])
+        for xml in instance_xml.lines:
+            out.update(refusals(xml, line_ct))
+        return sorted(out)
     s = Schema.for_dm(ct)
     out = []
     for e in schema_for(ct).iter_errors(instance_xml):

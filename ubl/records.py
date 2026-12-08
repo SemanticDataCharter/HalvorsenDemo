@@ -169,6 +169,13 @@ class Records:
     lines: list[str] = field(default_factory=list)
     units: list[str] = field(default_factory=list)
 
+    def all(self) -> list[str]:
+        return [self.header, *self.lines, *self.units]
+
+    def __contains__(self, text: str) -> bool:
+        """Whether any of the document's records holds the text (as a check on one record's XML did)."""
+        return any(text in xml for xml in self.all())
+
 
 def records(document: str, values: dict[str, Any], *, document_id: str, rng=None, instance_ids=None, **record_args) -> Records:
     """The records of one document, written by datagen's ``record()`` (each its own instance, the same provenance).

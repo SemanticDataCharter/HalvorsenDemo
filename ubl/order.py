@@ -71,8 +71,10 @@ PROFILES = {p.ct: p for p in (KESTREL, TORVALE)}
 PACK_SPECIFICATION_DOCUMENT = "Pack specification"
 
 
-def profile_of(instance_xml: str) -> Profile:
-    """The profile an instance is governed by, from the model identifier its root element carries."""
+def profile_of(instance_xml) -> Profile:
+    """The profile an instance is governed by, from the model identifier its root element carries (or a document's records)."""
+    if not isinstance(instance_xml, str):
+        return TORVALE if instance_xml.document == "Torvale Order" else KESTREL
     m = re.search(r"dm-([a-z0-9]{24})", instance_xml[:600])
     if not m or m.group(1) not in PROFILES:
         raise ValueError("the instance is not governed by a profile this module knows")
