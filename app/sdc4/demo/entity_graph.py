@@ -40,18 +40,20 @@ RECORD_VAR = re.compile(r'inst(_\d+)?')
 #: record by the same number.
 JOIN_KEYS: Dict[str, Dict[str, str]] = {
     'order': {
-        'wtnd4hzyrntlwtp4z3l1gcpr': 'Order ID',   # the same order on both sides of the exchange: the retailer's record and the supplier's
+        'thr1w8p5qd3ql9iudhx4zhpc': 'Order ID',   # the same order on both sides of the exchange: the retailer's record and the supplier's
+        'ai1bibkyo0l3d22a17ybj3xj': 'Document ID',   # 4.2.0: an order line names its order by its Order ID
     },
     'party': {
-        'iwxh8exsn4qb6eyetfbwqvmj': 'Party Identification Value',   # a party's GLN, wherever a record names it
+        'jhi5g065djuik77w3yesfoyv': 'Party Identification Value',   # a party's GLN, wherever a record names it
     },
     'place': {
-        'ude1r385xvd2002r5h851vwk': 'Delivery Location Name',
+        'ybjxbwng7fe7ffyvu442vb1b': 'Delivery Location Name',
     },
     'document': {
-        'xic0zafpt7zu0ckizkj4975w': 'Despatch Advice ID',        # the dispatch advice; the receipt names it in its despatch document reference
-        'n8ktn56c09i6kzy6kxzqs53j': 'Receipt Advice ID',         # the receipt advice; the invoice names it in its receipt document reference
-        'k153quyn7i9ravd1b3c61ad9': 'Document Reference ID',     # the reference, wherever a record names another document
+        'p0vlr59dzphaff4sfoggqoie': 'Despatch Advice ID',        # the dispatch advice; the receipt names it in its despatch document reference
+        'onbfjipvdjw1sspny2e12sx2': 'Receipt Advice ID',         # the receipt advice; the invoice names it in its receipt document reference
+        'ezrlk1bvmsa0zyb30i8i7zmr': 'Document Reference ID',     # the reference, wherever a record names another document
+        'ai1bibkyo0l3d22a17ybj3xj': 'Document ID',               # 4.2.0: a line or handling unit names its document by the document's ID
     },
 }
 
@@ -61,14 +63,23 @@ PARTY_REF_PREFIX = 'urn:kestrel:'
 #: Which components name a record on screen, per data model. First present wins,
 #: several are joined with a space.
 TITLE_LABELS: Dict[str, List[List[str]]] = {
-    'h8bttbt9afwzf9zs4jhae566': [['Order ID']],            # Order
-    'kuntv2wlkw54h7nxe0kqhvi2': [['Order Response ID']],   # Order Response
-    'cacl4njrwanj15g3p3so8t6h': [['Despatch Advice ID']],  # Despatch Advice
-    'tog0v0p1zit1xwpxysxwpf3d': [['Receipt Advice ID']],   # Receipt Advice
-    'u19w614300a8ot4a7qnn2o1c': [['Invoice ID']],          # Invoice
-    'cq1fjrvyn0fxl1kyk9y3kr1w': [['Order ID']],            # Torvale Order
-    'jkuyr38hydqaiwlq5vhp2rjr': [['Credit Note ID']],      # Credit Note
-    'fgtbf38cj0bwxppxn69etcci': [['Remittance Advice ID']], # Remittance Advice
+    'h03uuodjmkqxq1cg6rck0qkd': [['Order ID']],               # Order Header
+    'vj9txhphfdd4ss4wd8gf4cm7': [['Document ID'], ['Line ID']],  # Order Line (the Kestrel and the Torvale order's)
+    'pwfcs8ds795dz3k2nae032a2': [['Order Response ID']],      # Order Response Header
+    'xz28r401dvlftm03jes9ckdy': [['Document ID'], ['Line ID']],  # Order Response Line
+    'dfd4q31x1uvm4xnv7t6ufj4e': [['Despatch Advice ID']],     # Despatch Advice Header
+    'lygbd1w0rpn80y7oe6qfzw5w': [['Document ID'], ['Line ID']],  # Despatch Line
+    'l5diuji3s4kzvy2syk9vz1im': [['Document ID'], ['Transport Handling Unit ID']],  # Transport Handling Unit
+    'gz2fyz3zinewabwfuh1r04rc': [['Receipt Advice ID']],      # Receipt Advice Header
+    'txj1nvttldvc96m22hsq3ell': [['Document ID'], ['Line ID']],  # Receipt Line
+    'ixrte5lf9svv4v5ktde3yfp1': [['Document ID'], ['Transport Handling Unit ID']],  # Received Handling Unit
+    'm8d0c6ag9chyaci8i3nnkb6e': [['Invoice ID']],             # Invoice Header
+    'vp6zo5fhxvz6i0owhrisohq7': [['Document ID'], ['Line ID']],  # Invoice Line
+    'ru05y5x7absfz4oe37b4xrlv': [['Credit Note ID']],         # Credit Note Header
+    'qb6yt3tbg8zn37ex0j05fwqt': [['Document ID'], ['Line ID']],  # Credit Note Line
+    'phoj4e7hcassic4tpzlsuyvq': [['Remittance Advice ID']],   # Remittance Advice Header
+    'cetho6bumn2u3bi4kizatm8y': [['Document ID'], ['Line ID']],  # Remittance Advice Line
+    'v2sxi102cbslfzof0xr1b86d': [['Order ID']],               # Torvale Order Header
 }
 
 MAX_RECORDS = 150
