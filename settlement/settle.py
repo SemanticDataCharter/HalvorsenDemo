@@ -55,7 +55,7 @@ from order import TORVALE  # noqa: E402
 from profiles import header_ct, requirements_of  # noqa: E402
 from receipt_advice import KR  # noqa: E402
 from records import load_records, tree  # noqa: E402
-from shared import IMPORT_ROOT, model_ct  # noqa: E402
+from shared import IMPORT_ROOT, LIBRARY_VERSION, model_ct  # noqa: E402
 from sdcreceipt import issue  # noqa: E402
 from sdcreceipt.party import generate_key, key_document, load_key_set, load_private_key, sign_trigger, write_private_key  # noqa: E402
 
@@ -230,7 +230,20 @@ def get_json(url: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
+def records_are_current() -> None:
+    """Refuse to issue on records generated under another data version: the generate step after this run rewrites them,
+    and every Receipt issued on the old bytes would name bytes that no longer exist (8 December 2026: ten Receipts paid
+    for twice that way). Regenerate first, then settle."""
+    sample = sorted(glob.glob(os.path.join(RETAILER, "receipt_advice_header", "receipt_advice_header-*.xml")))[:1]
+    if not sample:
+        raise SystemExit("no receipt advice header records: run `make generate` first")
+    if f":{LIBRARY_VERSION}<" not in Path(sample[0]).read_text(encoding="utf-8"):
+        raise SystemExit(f"the records under {IMPORT_ROOT} were not generated at data version {LIBRARY_VERSION}: "
+                         "run `make generate`, then settle; a Receipt names its record's bytes")
+
+
 def main() -> int:
+    records_are_current()
     tok = token()
     for d in (CONDITIONS, RECEIPTS, RESPONSES):
         d.mkdir(exist_ok=True)
