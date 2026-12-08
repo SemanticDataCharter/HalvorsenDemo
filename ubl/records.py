@@ -176,17 +176,24 @@ def records(document: str, values: dict[str, Any], *, document_id: str, rng=None
     ``instance_ids`` (a ``random.Random``) gives every record its instance id in turn, so a regenerated record keeps
     its bytes; without it each id is drawn from ``rng``.
     """
+    import random  # noqa: E402
     from shared import cuid_generator, record  # noqa: E402
     k = KINDS[document]
     parts = split(document, values, document_id)
+    given = record_args.pop("instance_id", None)   # a generator's own id for the document: the header's, the others derived from it
 
-    def one(title, vals):
-        iid = cuid_generator(instance_ids) if instance_ids is not None else None
+    def one(title, vals, n=0):
+        if instance_ids is not None:
+            iid = cuid_generator(instance_ids)
+        elif given is not None:
+            iid = given if n == 0 else cuid_generator(random.Random(f"{given}:{title}:{n}"))
+        else:
+            iid = None
         return record(title, vals, document=document, document_id=document_id, rng=rng, instance_id=iid, **record_args)
 
     return Records(document, one(k.header, parts.header),
-                   [one(k.lines[2], v) for v in parts.lines],
-                   [one(k.units[3], v) for v in parts.units] if k.units else [])
+                   [one(k.lines[2], v, n) for n, v in enumerate(parts.lines, 1)],
+                   [one(k.units[3], v, n) for n, v in enumerate(parts.units, 1)] if k.units else [])
 
 
 def flat(document: str, recs: Records) -> dict[str, Any]:
@@ -234,3 +241,21 @@ def view(document: str, doc: "Records | str", ct: str) -> Node:
             raise ValueError(f"these are the records of a {doc.document}, not a {document}")
         return tree(document, doc)
     return read_tree(doc, Schema.for_dm(ct))
+
+
+def app_label(title: str) -> str:
+    """The app, and the import directory, a record type is loaded into: "Order Header" -> "order_header"."""
+    return title.lower().replace(" ", "_")
+
+
+def write_records(side_dir: str, recs: Records, name: str) -> list[str]:
+    """A document's records into the side's import directories, one per record type: the header as <name>, each line
+    and handling unit as <name>-<n> in document order."""
+    from shared import write_record  # noqa: E402
+    k = KINDS[recs.document]
+    out = [write_record(os.path.join(side_dir, app_label(k.header)), app_label(k.header), recs.header, name=name)]
+    for n, xml in enumerate(recs.lines, 1):
+        out.append(write_record(os.path.join(side_dir, app_label(k.lines[2])), app_label(k.lines[2]), xml, name=f"{name}-{n}"))
+    for n, xml in enumerate(recs.units, 1):
+        out.append(write_record(os.path.join(side_dir, app_label(k.units[3])), app_label(k.units[3]), xml, name=f"{name}-{n}"))
+    return out

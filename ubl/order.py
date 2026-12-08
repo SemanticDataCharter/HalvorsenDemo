@@ -60,11 +60,13 @@ class Profile:
     requirements: str | None = None                  # the profile's own requirements cluster, if any
     pack_version: str | None = None                  # ... its pack specification version (UBL: an AdditionalDocumentReference of type "Pack specification")
     window_days: str | None = None                   # ... its delivery window in days (UBL: the requested delivery period's DurationMeasure, in DAY)
+    document: str = "Order"                          # the document, as ubl.records names it: its header record holds the profile
 
 
 KESTREL = Profile(ORDER_CT, R)
 TORVALE = Profile("cq1fjrvyn0fxl1kyk9y3kr1w", ("Torvale Order Governed Record", "Torvale Order"), "Torvale Delivery Terms", "Torvale Delivery Terms Code",
-                  "Payment Means Instruction", "Torvale Order Requirements", "Torvale Pack Specification Version", "Torvale Delivery Window Days")
+                  "Payment Means Instruction", "Torvale Order Requirements", "Torvale Pack Specification Version", "Torvale Delivery Window Days",
+                  "Torvale Order")
 PROFILES = {p.ct: p for p in (KESTREL, TORVALE)}
 PACK_SPECIFICATION_DOCUMENT = "Pack specification"
 

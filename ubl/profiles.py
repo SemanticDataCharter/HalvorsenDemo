@@ -2,10 +2,11 @@
 The same order under two retailers' models: what each requires, where they differ, and what each refuses.
 
     from ubl.profiles import two_models
-    exhibit = two_models(kestrel_instance_xml, torvale_instance_xml)
+    exhibit = two_models(kestrel_records, torvale_records)
 
-Each order is written as the UBL 2.3 Order its own profile writes, then read into both profiles' models and
-validated under each model's schema. What a model refuses is named value by value: a value outside a list, a
+Each order is written as the UBL 2.3 Order its own profile writes, then read into both profiles' records and
+validated: the header under each profile's header model (Order Header, Torvale Order Header), where the profiles
+differ, and the lines under Order Line, which both compose. What a model refuses is named value by value: a value outside a list, a
 requirement the record does not meet, a kind of document the list does not know. The result is data for a page,
 not a verdict: both models compose the same components, and each says what it needs.
 """
@@ -20,11 +21,17 @@ from typing import Any
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "datagen"))
 from order import KESTREL, TORVALE, Profile, read_order, write_order  # noqa: E402
+from records import KINDS, Records, records  # noqa: E402
 from schema import DMLIB, Schema  # noqa: E402
-from shared import TRANSLATOR, TRANSLATOR_ID, record  # noqa: E402
+from shared import TRANSLATOR, TRANSLATOR_ID, model_ct  # noqa: E402
 
 TITLES = {KESTREL.ct: "Order", TORVALE.ct: "Torvale Order"}
 RETAILERS = {KESTREL.ct: "Kestrel Mercantile", TORVALE.ct: "Torvale Markets"}
+
+
+def header_ct(profile: Profile) -> str:
+    """The model of the profile's header record, where its requirements are."""
+    return model_ct(KINDS[profile.document].header)
 
 
 @lru_cache(maxsize=None)
@@ -35,8 +42,8 @@ def schema_for(ct: str):
 
 def requirements_of(profile: Profile) -> list[dict]:
     """What the profile's schema requires, read from its assertions: the cluster, and the members it must hold."""
-    xsd = open(os.path.join(DMLIB, f"dm-{profile.ct}.xsd"), encoding="utf-8").read()
-    s = Schema.for_dm(profile.ct)
+    xsd = open(os.path.join(DMLIB, f"dm-{header_ct(profile)}.xsd"), encoding="utf-8").read()
+    s = Schema.for_dm(header_ct(profile))
     out = []
     for m in re.finditer(r'<xsd:complexType name="mc-([a-z0-9]{24})"(.*?)</xsd:complexType>', xsd, re.S):
         cluster, body = m.group(1), m.group(2)
@@ -80,20 +87,24 @@ def refusals(instance_xml: str, ct: str) -> list[str]:
 
 
 def under(ubl_xml: str, profile: Profile, document_id: str, buyer: str, when: str) -> dict[str, Any]:
-    """A UBL Order read into a profile's model and validated under it."""
+    """A UBL Order read into a profile's records and validated: the header under the profile's header model, each line under Order Line."""
     values = read_order(ubl_xml, profile)
-    xml = record(TITLES[profile.ct], values, document_id=document_id, buyer=buyer, when=when,
-                 source=(f"urn:order:{document_id}:ubl", f"{document_id}.xml", "The UBL 2.3 Order received"), agent=(TRANSLATOR_ID, TRANSLATOR, "Read"))
-    return {"model": TITLES[profile.ct], "retailer": RETAILERS[profile.ct], "ct_id": profile.ct, "values": len(values), "refused": refusals(xml, profile.ct)}
+    recs = records(profile.document, values, document_id=document_id, buyer=buyer, when=when,
+                   source=(f"urn:order:{document_id}:ubl", f"{document_id}.xml", "The UBL 2.3 Order received"), agent=(TRANSLATOR_ID, TRANSLATOR, "Read"))
+    line_ct = model_ct(KINDS[profile.document].lines[2])
+    refused = set(refusals(recs.header, header_ct(profile)))
+    for xml in recs.lines:
+        refused.update(refusals(xml, line_ct))
+    return {"model": KINDS[profile.document].header, "retailer": RETAILERS[profile.ct], "ct_id": header_ct(profile), "values": len(values), "refused": sorted(refused)}
 
 
-def two_models(kestrel_xml: str, torvale_xml: str) -> dict[str, Any]:
-    """Both orders, each as its own UBL document, each read into both models: what each model requires and what it refuses."""
+def two_models(kestrel: Records, torvale: Records) -> dict[str, Any]:
+    """Both orders, each as its own UBL document, each read into both profiles' records: what each requires and what it refuses."""
     orders = []
-    for xml, profile in ((kestrel_xml, KESTREL), (torvale_xml, TORVALE)):
-        ubl = write_order(xml, profile)
-        order_id = re.search(r"<label>Order ID</label>\s*<xdstring-value>([^<]*)<", xml).group(1)
+    for recs, profile in ((kestrel, KESTREL), (torvale, TORVALE)):
+        ubl = write_order(recs, profile)
+        order_id = re.search(r"<label>Order ID</label>\s*<xdstring-value>([^<]*)<", recs.header).group(1)
         buyer = RETAILERS[profile.ct] + ", Inc."
         orders.append({"order_id": order_id, "written_by": RETAILERS[profile.ct], "own_model": TITLES[profile.ct],
                        "under": [under(ubl, p, order_id, buyer, "2026-06-01T12:00:00") for p in (KESTREL, TORVALE)]})
-    return {"models": [{"model": TITLES[p.ct], "retailer": RETAILERS[p.ct], "ct_id": p.ct, "requirements": requirements_of(p)} for p in (KESTREL, TORVALE)], "orders": orders}
+    return {"models": [{"model": KINDS[p.document].header, "retailer": RETAILERS[p.ct], "ct_id": header_ct(p), "requirements": requirements_of(p)} for p in (KESTREL, TORVALE)], "orders": orders}

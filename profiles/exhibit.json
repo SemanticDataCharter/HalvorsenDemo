@@ -1,18 +1,18 @@
 {
   "models": [
     {
-      "model": "Order",
+      "model": "Order Header",
       "retailer": "Kestrel Mercantile",
-      "ct_id": "h8bttbt9afwzf9zs4jhae566",
+      "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
       "requirements": []
     },
     {
-      "model": "Torvale Order",
+      "model": "Torvale Order Header",
       "retailer": "Torvale Markets",
-      "ct_id": "cq1fjrvyn0fxl1kyk9y3kr1w",
+      "ct_id": "v2sxi102cbslfzof0xr1b86d",
       "requirements": [
         {
-          "cluster": "Torvale Order",
+          "cluster": "Torvale Order Header",
           "requires": [
             "Order Document",
             "Contract",
@@ -21,8 +21,7 @@
             "Delivery",
             "Torvale Delivery Terms",
             "Torvale Order Requirements",
-            "Anticipated Monetary Total",
-            "Order Lines"
+            "Anticipated Monetary Total"
           ]
         },
         {
@@ -48,20 +47,20 @@
       "own_model": "Order",
       "under": [
         {
-          "model": "Order",
+          "model": "Order Header",
           "retailer": "Kestrel Mercantile",
-          "ct_id": "h8bttbt9afwzf9zs4jhae566",
+          "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
           "values": 254,
           "refused": []
         },
         {
-          "model": "Torvale Order",
+          "model": "Torvale Order Header",
           "retailer": "Torvale Markets",
-          "ct_id": "cq1fjrvyn0fxl1kyk9y3kr1w",
+          "ct_id": "v2sxi102cbslfzof0xr1b86d",
           "values": 254,
           "refused": [
             "'DAP' is not in the list ['DDP']",
-            "a requirement of 'Torvale Order' is not met"
+            "a requirement of 'Torvale Order Header' is not met"
           ]
         }
       ]
@@ -72,18 +71,18 @@
       "own_model": "Torvale Order",
       "under": [
         {
-          "model": "Order",
+          "model": "Order Header",
           "retailer": "Kestrel Mercantile",
-          "ct_id": "h8bttbt9afwzf9zs4jhae566",
+          "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
           "values": 143,
           "refused": [
-            "'Pack specification' is not in the list ['Quotation', 'Contract', 'Catalogue', 'Originator document', 'Order', ...]"
+            "'Pack specification' is not in the list ['Quotation', 'Request for quotation', 'Contract', 'Catalogue', 'Originator document', ...]"
           ]
         },
         {
-          "model": "Torvale Order",
+          "model": "Torvale Order Header",
           "retailer": "Torvale Markets",
-          "ct_id": "cq1fjrvyn0fxl1kyk9y3kr1w",
+          "ct_id": "v2sxi102cbslfzof0xr1b86d",
           "values": 143,
           "refused": []
         }
