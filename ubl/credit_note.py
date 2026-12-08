@@ -55,8 +55,10 @@ def validate_ubl_credit_note(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_credit_note(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(CREDIT_NOTE_CT))
+def write_credit_note(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Credit Note', instance_xml, CREDIT_NOTE_CT)
     c = tree.get(*CR)
     assert c is not None, "no Credit Note cluster in the instance"
     w = _CreditNoteWriter()

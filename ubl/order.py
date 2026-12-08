@@ -109,9 +109,15 @@ def codes(key: str) -> tuple[dict[str, str], dict[str, str]]:
 
 
 # ================================================================ writer
-def write_order(instance_xml: str, profile: Profile | None = None) -> str:
-    profile = profile or profile_of(instance_xml)
-    tree = read_tree(instance_xml, Schema.for_dm(profile.ct))
+def write_order(instance_xml, profile: Profile | None = None) -> str:
+    """The UBL Order from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import Records, view
+    if isinstance(instance_xml, Records):
+        profile = profile or (TORVALE if instance_xml.document == "Torvale Order" else KESTREL)
+        tree = view(instance_xml.document, instance_xml, profile.ct)
+    else:
+        profile = profile or profile_of(instance_xml)
+        tree = read_tree(instance_xml, Schema.for_dm(profile.ct))
     o = tree.get(*profile.root)
     assert o is not None, f"no {profile.root[-1]} cluster in the instance"
     w = _Writer()

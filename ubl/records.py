@@ -16,8 +16,8 @@ The records differ from the document view in three ways, each undone exactly by 
 
 * the root: "<Header> Governed Record/<Header>/" for the header; "<Line> Governed Record/<Line>/<Line>/" for a line,
   beside "Document ID"; a handling unit likewise, with "Sequence In Parent";
-* three clusters renamed: Payment Means is Payment Means Instruction, Shipment is Shipment Summary, Receipt Shipment
-  is Receipt Shipment Summary;
+* three clusters renamed, each in one document: the Order's Payment Means is Payment Means Instruction, the Despatch
+  Advice's Shipment is Shipment Summary, the Receipt Advice's Receipt Shipment is Receipt Shipment Summary;
 * every address is one Postal Address (ISO 19160-4). A US Address is the one whose country is US: its ZIP Code is the
   Postal Code and its State Code the Region Name.
 """
@@ -29,11 +29,11 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any
 
+sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "datagen"))
 from engine import Quantity  # noqa: E402
+from instance import Node, read_tree  # noqa: E402
 from schema import Schema  # noqa: E402
-
-from ubl.instance import Node, read_tree  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -42,23 +42,22 @@ class Kind:
     header: str                                     # the header record's title
     lines: tuple[str, str, str]                     # (lines cluster, numbered line label, line record title)
     units: tuple[str, str, str, str] | None = None  # (cluster holding them, units cluster, numbered unit label, unit record title)
+    renamed: tuple[tuple[str, str], ...] = ()       # (the document's cluster, the header record's name for it)
 
 
 KINDS = {k.document: k for k in (
-    Kind("Order", "Order Header", ("Order Lines", "Order Line", "Order Line")),
+    Kind("Order", "Order Header", ("Order Lines", "Order Line", "Order Line"), renamed=(("Payment Means/", "Payment Means Instruction/"),)),
     Kind("Torvale Order", "Torvale Order Header", ("Order Lines", "Order Line", "Order Line")),
     Kind("Order Response", "Order Response Header", ("Order Response Lines", "Order Response Line", "Order Response Line")),
     Kind("Despatch Advice", "Despatch Advice Header", ("Despatch Lines", "Despatch Line", "Despatch Line"),
-         ("Shipment", "Transport Handling Units", "Transport Handling Unit", "Transport Handling Unit")),
+         ("Shipment", "Transport Handling Units", "Transport Handling Unit", "Transport Handling Unit"), renamed=(("Shipment/", "Shipment Summary/"),)),
     Kind("Receipt Advice", "Receipt Advice Header", ("Receipt Lines", "Receipt Line", "Receipt Line"),
-         ("Receipt Shipment", "Received Handling Units", "Received Handling Unit", "Received Handling Unit")),
+         ("Receipt Shipment", "Received Handling Units", "Received Handling Unit", "Received Handling Unit"), renamed=(("Receipt Shipment/", "Receipt Shipment Summary/"),)),
     Kind("Invoice", "Invoice Header", ("Invoice Lines", "Invoice Line", "Invoice Line")),
     Kind("Credit Note", "Credit Note Header", ("Credit Note Lines", "Credit Note Line", "Credit Note Line")),
     Kind("Remittance Advice", "Remittance Advice Header", ("Remittance Advice Lines", "Remittance Advice Line", "Remittance Advice Line")),
 )}
 
-#: The clusters the header records name differently from the documents.
-RENAMED = (("Payment Means/", "Payment Means Instruction/"), ("Shipment/", "Shipment Summary/"), ("Receipt Shipment/", "Receipt Shipment Summary/"))
 POSTAL = "Postal Address (ISO 19160-4)"
 #: A US Address's and an International Address's leaves, and where each sits in the postal address.
 TO_POSTAL = {"Address (Line 1)": "Thoroughfare", "Address (Line 2)": "Supplementary Delivery Point Data", "City Name": "Locality/City Name",
@@ -75,8 +74,10 @@ def _root(title: str) -> str:
     return f"{title} Governed Record/{title}/"
 
 
-def _rename(path: str, back: bool = False) -> str:
-    for old, new in RENAMED:
+def _rename(kind: Kind, path: str, back: bool = False) -> str:
+    """A header cluster the record names differently from the document (the Order's Payment Means is the header's
+    Payment Means Instruction; the Torvale Order names it so already)."""
+    for old, new in kind.renamed:
         a, b = (new, old) if back else (old, new)
         if path.startswith(a):
             return b + path[len(a):]
@@ -143,7 +144,7 @@ def split(document: str, values: dict[str, Any], document_id: str) -> Parts:
         if m:
             units.setdefault(int(m.group(1)), {})[_root(unit_t) + f"{unit_t}/" + _to_postal(m.group(2))] = value
             continue
-        header[_root(k.header) + _to_postal(_rename(rest))] = value
+        header[_root(k.header) + _to_postal(_rename(k, rest))] = value
     parts = Parts(header)
     for n in sorted(lines):
         parts.lines.append({**lines[n], _root(line_t) + "Document ID": document_id})
@@ -199,7 +200,7 @@ def flat(document: str, recs: Records) -> dict[str, Any]:
         node = tree.get(f"{title} Governed Record", title)
         return node.paths() if node is not None else {}
 
-    out = {root + _rename(p, back=True): v for p, v in _from_postal(paths(k.header, recs.header)).items()}
+    out = {root + _rename(k, p, back=True): v for p, v in _from_postal(paths(k.header, recs.header)).items()}
     lines_c, line_l, line_t = k.lines
     for n, xml in enumerate(recs.lines, 1):
         for p, v in _from_postal(paths(line_t, xml)).items():
@@ -224,3 +225,12 @@ def tree(document: str, recs: Records) -> Node:
             node = node.kids.setdefault(label, Node(label))
         node.kids[labels[-1]] = Node(labels[-1], value=value)
     return top
+
+
+def view(document: str, doc: "Records | str", ct: str) -> Node:
+    """What a UBL writer walks: the tree of a document's records, or of a whole-document record of the retired model."""
+    if isinstance(doc, Records):
+        if doc.document != document:
+            raise ValueError(f"these are the records of a {doc.document}, not a {document}")
+        return tree(document, doc)
+    return read_tree(doc, Schema.for_dm(ct))

@@ -55,8 +55,10 @@ def validate_ubl_invoice(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_invoice(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(INVOICE_CT))
+def write_invoice(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Invoice', instance_xml, INVOICE_CT)
     i = tree.get(*IR)
     assert i is not None, "no Invoice cluster in the instance"
     w = _InvoiceWriter()

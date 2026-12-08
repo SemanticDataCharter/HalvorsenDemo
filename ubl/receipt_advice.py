@@ -66,8 +66,10 @@ def validate_ubl_receipt(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_receipt_advice(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(RECEIPT_CT))
+def write_receipt_advice(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Receipt Advice', instance_xml, RECEIPT_CT)
     k = tree.get(*KR)
     assert k is not None, "no Receipt Advice cluster in the instance"
     w = _ReceiptWriter()
