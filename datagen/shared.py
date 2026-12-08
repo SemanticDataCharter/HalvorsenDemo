@@ -64,7 +64,8 @@ def model_ct(title: str) -> str:
             if m:
                 s = Schema.for_dm(m.group(1))
                 _MODELS[s.label.get(s.dm, "")] = m.group(1)
-    hits = [ct for t, ct in _MODELS.items() if t == title]
+    # A record's title carries the release that last revised it ("Order Header 4.2.0"); a title names it with or without.
+    hits = [ct for t, ct in _MODELS.items() if re.fullmatch(rf"{re.escape(title)}( \d+\.\d+\.\d+)?", t)]
     assert len(hits) == 1, (title, hits)
     return hits[0]
 
@@ -79,11 +80,12 @@ _counter = 0
 
 def record(title: str, values: dict, *, document_id: str, buyer: str, source: tuple[str, str, str], when: str,
            agent: tuple[str, str, str] = (GENERATOR_ID, GENERATOR, "Generated"), current_state: str | None = "OrderProcessing",
-           instance_id: str | None = None, rng: random.Random | None = None) -> str:
+           instance_id: str | None = None, rng: random.Random | None = None, document: str | None = None) -> str:
     """One instance of the model titled ``title``.
 
     ``values`` maps label paths to values (a string, a Quantity, a bool, or None to leave the fact out).
-    ``document_id`` is the business document's identifier (the record's subject); ``buyer`` the buyer's name (the
+    ``document`` is the business document the record is part of (its header, one of its lines or handling units;
+    ``title`` when the record is the whole document). ``document_id`` is the business document's identifier (the record's subject); ``buyer`` the buyer's name (the
     provider party); ``source`` the document the activity used as (identifier, label, description): the file read,
     or the projection written; ``agent`` the (identifier, name, verb) of the software that produced the record.
     """
@@ -128,7 +130,7 @@ def record(title: str, values: dict, *, document_id: str, buyer: str, source: tu
         "Audit Event/System Location Name": "Duluth, Minnesota" if verb == "Read" else "Chicago, Illinois",
     }.items()})
     return t.instance(vals, instance_id=instance_id or cuid_generator(rng), current_state=current_state, timestamp=when,
-                      subject=(title, document_id), provider=("Buyer" if title in ("Order", "Torvale Order", "Receipt Advice", "Remittance Advice") else "Seller", buyer),
+                      subject=(title, document_id), provider=("Buyer" if (document or title) in ("Order", "Torvale Order", "Receipt Advice", "Remittance Advice") else "Seller", buyer),
                       audit={"system_id": agent_id, "user": agent_name, "timestamp": when,
                              "values": {"Business Document Audit/PROV Entity/Entity Identifier": src_id, "Business Document Audit/PROV Entity/Entity Label": src_label,
                                         "Business Document Audit/PROV Entity/Entity Description": src_desc}},
