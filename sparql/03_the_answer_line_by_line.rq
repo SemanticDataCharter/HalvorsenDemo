@@ -1,19 +1,22 @@
 # Beat 3: the answer, line by line. Each response joined to the order it answers on the Order ID (the same component in
 # the Order Header and in the response header's Order Reference), the answer to the order as a whole, and each line's
 # answer. 4.2.0: every line is a record of its own, naming its response by Document ID, so the graph says which line
-# carries which answer: one row a line. Every component bound.
+# carries which answer: one row a line. A line names the order line it answers by the same Line ID component as its own
+# identifier, so the two are grouped into one cell. Every component bound.
 PREFIX sdc4: <https://semanticdatacharter.com/ns/sdc4/>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
-SELECT ?order_id ?response_id ?response ?line_id ?answer ?inst ?inst_2 ?line WHERE {
+SELECT ?order_id ?response_id ?response (GROUP_CONCAT(DISTINCT ?line_id; separator=", ") AS ?line_ids) ?answer ?inst ?inst_2 ?line WHERE {
   ?ko rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-h03uuodjmkqxq1cg6rck0qkd ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
   ?kr rdfs:label "Order ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-pwfcs8ds795dz3k2nae032a2 ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p2 ?order_id>> .
   ?ri rdfs:label "Order Response ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-b929rvth72trwmnvz4efpv1i ?p3 ?response_id>> .
   ?t rdfs:label "Order Response Type" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-q3foa5i5n5tthhvdaj1d2w17 ?p4 ?response>> .
   ?ld rdfs:label "Document ID" ; sdc4:inInstance ?line ; sdc4:inDataModel sdc4:dm-xz28r401dvlftm03jes9ckdy ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?response_id>> .
   ?a rdfs:label "Line Response" ; sdc4:inInstance ?line ; rdf:reifies <<sdc4:mc-eof4zkg9n30ukhwpr2cgpned ?p5 ?answer>> .
-  OPTIONAL { ?li rdfs:label "Line ID" ; sdc4:inInstance ?line ; rdf:reifies <<?lc ?pl ?line_id>> . }
+  OPTIONAL { ?li rdfs:label "Line ID" ; sdc4:inInstance ?line ; rdf:reifies <<sdc4:mc-pynnt866960k13404b9rcmar ?pl ?line_id>> . }
 }
-ORDER BY ?order_id ?line_id
+GROUP BY ?order_id ?response_id ?response ?answer ?inst ?inst_2 ?line
+ORDER BY ?order_id (MIN(xsd:integer(?line_id)))
 LIMIT 1000
