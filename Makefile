@@ -27,7 +27,12 @@ help:
 	@echo "  $(RETAILER_URL)/console/    the retailer's records (Kestrel Mercantile)"
 	@echo "  $(HALVORSEN_URL)/console/   the supplier's records (Halvorsen Foods), each read from a document"
 
+# The stacks bind-mount these folders. Created here first, so they belong to you: if Docker created them it
+# would make them root-owned on Linux, and the host-side generate could not write into them.
+IMPORT_DIRS := app/sdc4/import_data/halvorsen app/sdc4/import_data/retailer
+
 up:
+	mkdir -p $(IMPORT_DIRS)
 	$(RETAILER) up -d
 	$(HALVORSEN) up -d
 

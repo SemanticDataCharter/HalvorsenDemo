@@ -10,7 +10,7 @@ cd HalvorsenDemo
 make demo
 ```
 
-Two stacks need about 14 GB of RAM. One stack alone (`docker compose -p retailer --env-file env/retailer.env -f app/sdc4/docker-compose.yml up -d`) needs about 7 GB.
+Two stacks need about 14 GB of RAM. One stack alone (`docker compose -p retailer --env-file env/retailer.env -f app/sdc4/docker-compose.yml up -d`) needs about 7 GB. If you start a stack yourself rather than with `make up`, create its import folder first (`mkdir -p app/sdc4/import_data/retailer`). Otherwise, on Linux, Docker creates it as root and the host-side `make generate` cannot write into it.
 
 | | Retailer (Kestrel Mercantile) | Supplier (Halvorsen Foods) |
 |---|---|---|
