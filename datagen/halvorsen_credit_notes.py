@@ -30,6 +30,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine import Quantity  # noqa: E402
 from halvorsen import CURRENCY, HALVORSEN, KESTREL, money  # noqa: E402
 from shared import SUPPLIER_BILLING as BILLING_SYSTEM, cuid_generator, record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 I = "Invoice Governed Record/Invoice/"
 K = "Receipt Advice Governed Record/Receipt Advice/"
@@ -139,7 +141,7 @@ def credit_note(ih: dict, iv: dict, kh: dict, kv: dict, rng: random.Random, sour
     v = {k: val for k, val in v.items() if val is not None}
     when = f"{issued.isoformat()}T{rng.randint(8, 16):02d}:{rng.randint(0, 59):02d}:00"
     src = source or (f"urn:halvorsen:invoice:{ih['invoice_id']}", f"{ih['invoice_id']}.xml", "The Invoice this credit note credits")
-    xml = record("Credit Note", v, document_id=credit_note_id, buyer=HALVORSEN["name"], when=when, source=src,
+    xml = records("Credit Note", v, document_id=credit_note_id, buyer=HALVORSEN["name"], when=when, source=src,
                  agent=BILLING_SYSTEM, current_state="OrderPaymentDue", instance_id=cuid_generator(rng), rng=rng)
     ch = {"credit_note_id": credit_note_id, "invoice_id": ih["invoice_id"], "receipt_id": kh["receipt_id"], "dispatch_id": ih["dispatch_id"], "order_id": ih["order_id"],
           "issued": issued.isoformat(), "amount": money(amount), "payable": money(payable), "findings": len(found), "seller": HALVORSEN["name"], "buyer": KESTREL["name"]}

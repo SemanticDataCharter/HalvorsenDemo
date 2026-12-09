@@ -1,27 +1,26 @@
-# Beat 6, first half: the verdict, in the record. Each receipt advice joined to the dispatch advice it answers (the
-# receipt's Despatch Document Reference carries the dispatch's identifier), the day the goods were received, the two
-# answers every pallet carries, made on that day (was the pallet identifier within its validity period, was the unit
-# packed to the pack specification version in force), the receiver's decision, and the exception where there is one:
-# what was found, and against which rule. A receipt whose answers include "false" holds a pallet accepted with an
-# exception, and the record is in the OrderProblem state. The answers are booleans, one component each, used once per
-# pallet; a reifier is keyed by component and record, so a receipt with six pallets shows the set of its answers, and
-# which pallet failed is the record's, on its Table pane. Every component bound.
+# Beat 6, first half: the verdict, in the record. Each received pallet of each receipt advice, joined to the dispatch
+# advice the receipt answers (the receipt header's Despatch Document Reference carries the dispatch's identifier): the
+# day it was received, the two answers it carries, made on that day (was the pallet identifier within its validity
+# period, was the unit packed to the pack specification version in force), the receiver's decision, and the exception
+# where there is one. A receipt holding a pallet accepted with an exception is in the OrderProblem state. 4.2.0: each
+# pallet is a Received Handling Unit record naming its receipt advice by Document ID, so the graph says which pallet
+# failed (one row a pallet). Every component bound.
 PREFIX sdc4: <https://semanticdatacharter.com/ns/sdc4/>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?receipt_id ?dispatch_id (MIN(?received) AS ?received_on) (GROUP_CONCAT(DISTINCT STR(?pallet_valid); separator=", ") AS ?pallet_id_valid) (GROUP_CONCAT(DISTINCT STR(?compliant); separator=", ") AS ?pack_specification_compliant) (GROUP_CONCAT(DISTINCT ?condition; separator=", ") AS ?conditions) (GROUP_CONCAT(DISTINCT ?exception; separator=" | ") AS ?exceptions) ?inst ?inst_2 WHERE {
-  ?kd rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-cacl4njrwanj15g3p3so8t6h ; rdf:reifies <<sdc4:mc-xic0zafpt7zu0ckizkj4975w ?p1 ?dispatch_id>> .
-  ?kr rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-tog0v0p1zit1xwpxysxwpf3d ; rdf:reifies <<sdc4:mc-k153quyn7i9ravd1b3c61ad9 ?p2 ?dispatch_id>> .
-  ?ri rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-n8ktn56c09i6kzy6kxzqs53j ?p3 ?receipt_id>> .
-  ?d rdfs:label "Received Date" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-hjwyyftryqy2wwiodxm5334r ?p4 ?received>> .
-  ?v rdfs:label "Pallet ID Valid on Receipt" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-o4tzku1fyzr7n78h4p64mvnx ?p5 ?pallet_valid>> .
-  ?c rdfs:label "Pack Specification Compliant" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-wrnl8gyzup8j3i8s00oh9n8y ?p6 ?compliant>> .
-  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-xpl4g1gsbbgsqq3okyp08qb3 ?p7 ?condition>> .
-  ?made rdfs:label "Activity Label" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-r6hkunjm2q0hlxiknlc9ljix ?pm ?made_by>> .
+SELECT ?receipt_id ?dispatch_id ?received_on ?pallet_valid ?compliant ?condition ?exception ?inst ?inst_2 ?unit WHERE {
+  ?kd rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-dfd4q31x1uvm4xnv7t6ufj4e ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p1 ?dispatch_id>> .
+  ?kr rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-gz2fyz3zinewabwfuh1r04rc ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p2 ?dispatch_id>> .
+  ?ri rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p3 ?receipt_id>> .
+  ?made rdfs:label "Activity Label" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0 ?pm ?made_by>> .
   FILTER(!STRSTARTS(STR(?made_by), "Settled"))   # the receipt as received, not the settled record of it (beat 8)
-  OPTIONAL { ?e rdfs:label "Exception Description" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-civdvmt96axod0ho162jf37u ?p8 ?exception>> . }
+  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-ixrte5lf9svv4v5ktde3yfp1 ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?receipt_id>> .
+  ?d rdfs:label "Received Date" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-bz1zdp2ste0iert7d7a811ci ?p4 ?received_on>> .
+  ?v rdfs:label "Pallet ID Valid on Receipt" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-o4tzku1fyzr7n78h4p64mvnx ?p5 ?pallet_valid>> .
+  ?c rdfs:label "Pack Specification Compliant" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-wrnl8gyzup8j3i8s00oh9n8y ?p6 ?compliant>> .
+  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-dmuobrd4i28u9973ci9f2p2q ?p7 ?condition>> .
+  OPTIONAL { ?e rdfs:label "Exception Description" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-o7r5owhb0cttxg1au8yx25xq ?p8 ?exception>> . }
 }
-GROUP BY ?receipt_id ?dispatch_id ?inst ?inst_2
-ORDER BY ?receipt_id
-LIMIT 200
+ORDER BY ?receipt_id ?unit
+LIMIT 1000

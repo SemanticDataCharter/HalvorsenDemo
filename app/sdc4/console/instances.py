@@ -76,6 +76,41 @@ def component_ids_by_label(xml_content: str) -> Dict[str, str]:
     return out
 
 
+def _fields(instance) -> Dict[str, Any]:
+    """
+    The record's values by label: ``json_instance['fields']`` from an older app's flat JSON instance, or the leaves of
+    a newer app's nested projection (each value an object carrying its component's ``ctId``), labelled by the label
+    the record's XML gives that component. A label two components share is qualified by its cluster's.
+    """
+    payload = instance.json_instance or {}
+    if 'fields' in payload:
+        return payload.get('fields', {})
+    labels = {ct: label for label, ct in component_ids_by_label(instance.xml_content or '').items()}
+    out: Dict[str, Any] = {}
+
+    def walk(node: Any, path: tuple) -> None:
+        if isinstance(node, list):
+            for item in node:
+                walk(item, path)
+            return
+        if not isinstance(node, dict):
+            return
+        label = labels.get(node.get('ctId', ''))
+        here = path + (label,) if label else path
+        if 'value' in node or 'ev' in node:
+            for depth in range(1, len(here) + 1):   # the shortest suffix of the cluster path that no other value has
+                key = ' / '.join(here[-depth:])
+                if key not in out:
+                    break
+            out[key] = {k: node.get(k) for k in ('value', 'units', 'ev') if node.get(k) is not None}
+            return
+        for child in node.values():
+            walk(child, here)
+
+    walk(payload, ())
+    return out
+
+
 def field_rows(instance) -> List[Dict[str, Any]]:
     """
     Flatten ``json_instance['fields']`` into rows for the table projection.
@@ -84,8 +119,7 @@ def field_rows(instance) -> List[Dict[str, Any]]:
     so the two panes cannot disagree. An absent value carries an Exceptional
     Value code rather than a blank, and the row reports it as a stated absence.
     """
-    payload = instance.json_instance or {}
-    fields = payload.get('fields', {})
+    fields = _fields(instance)
     components = component_ids_by_label(instance.xml_content or '')
 
     rows = []
@@ -114,7 +148,7 @@ def stated_absences(instance) -> List[str]:
     different event from what the record states about itself, and a record
     authored with an Exceptional Value has nothing to correct.
     """
-    fields = (instance.json_instance or {}).get('fields', {})
+    fields = _fields(instance)
     return sorted(
         label for label, d in fields.items()
         if isinstance(d, dict) and d.get('ev')

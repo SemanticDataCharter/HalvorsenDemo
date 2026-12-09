@@ -24,6 +24,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine import Quantity  # noqa: E402
 from halvorsen import HALVORSEN, gs1_check, order_values, party  # noqa: E402
 from shared import RETAILER2_SYSTEM as TORVALE_SYSTEM, cuid_generator, record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 O = "Order Governed Record/Order/"
 T = "Torvale Order Governed Record/Torvale Order/"
@@ -85,7 +87,7 @@ def generate_torvale(orders: int = 12, seed: str = "torvale-2026", year: int = 2
     for n in range(1, orders + 1):
         values, h = torvale_values(n, rng, year)
         when = f"{h['issued']}T{rng.randint(8, 16):02d}:{rng.randint(0, 59):02d}:00"
-        xml = record("Torvale Order", values, document_id=h["order_id"], buyer=h["buyer"], when=when,
+        xml = records("Torvale Order", values, document_id=h["order_id"], buyer=h["buyer"], when=when,
                      source=(f"urn:order:{h['order_id']}:ubl", f"{h['order_id']}.xml", "The UBL 2.3 Order written from this record, the buyer's projection"),
                      agent=TORVALE_SYSTEM, instance_id=cuid_generator(rng), rng=rng)
         yield h, values, xml

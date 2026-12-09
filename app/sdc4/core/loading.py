@@ -49,8 +49,15 @@ class BatchLoader:
         from sdc4_shared.utils.sdc_validator import SDCValidator
         from sdc4_shared.utils.triplestore import get_triplestore_client
         self.validator = SDCValidator(str(xsd_path))   # the schema is built here, once per model
-        self.json_extractor = importlib.import_module(f'{app_label}.utils.json_extractor').JSONExtractor(field_metadata=field_metadata)
-        self.json_instance = importlib.import_module(f'{app_label}.utils.json_instance_generator').JSONInstanceGenerator(field_metadata=field_metadata)
+        # An app generated since SDCStudio's governed data kits (4.2.0's header, line and handling-unit apps) projects a
+        # record to JSON from its record_structure.json, nested as the model's clusters are; an older app generates a
+        # flat JSON instance from its field metadata. The loader uses whichever the app ships.
+        try:
+            self.projection = importlib.import_module(f'{app_label}.utils.projection')
+        except ModuleNotFoundError:
+            self.projection = None
+            self.json_extractor = importlib.import_module(f'{app_label}.utils.json_extractor').JSONExtractor(field_metadata=field_metadata)
+            self.json_instance = importlib.import_module(f'{app_label}.utils.json_instance_generator').JSONInstanceGenerator(field_metadata=field_metadata)
         self.rdf_extractor = importlib.import_module(f'{app_label}.utils.rdf_extractor').RDFExtractor(dm_ct_id=dm_ct_id, dm_label=dm_label, field_metadata=field_metadata)
         self.triplestore = get_triplestore_client()
         self.model_class = model_class
@@ -97,9 +104,13 @@ class BatchLoader:
         errors = {}
         if not verdict.is_valid:
             status, errors = 'invalid', verdict.errors
-        extracted = self.json_extractor.extract(xml)
-        row = self.model_class(instance_id=instance_id, xml_content=xml, json_instance=self.json_instance.generate(xml),
-                               search_text=extracted['search_text'], validation_status=status, validation_errors=errors)
+        if self.projection is not None:
+            json_instance = self.projection.project_record(xml)
+            search = self.projection.search_text(json_instance)
+        else:
+            json_instance, search = self.json_instance.generate(xml), self.json_extractor.extract(xml)['search_text']
+        row = self.model_class(instance_id=instance_id, xml_content=xml, json_instance=json_instance,
+                               search_text=search, validation_status=status, validation_errors=errors)
         rdf = self.rdf_extractor.extract(xml_content=xml, instance_id=instance_id, validation_status=status, auto_corrected_fields=[]) or ''
         return row, rdf
 

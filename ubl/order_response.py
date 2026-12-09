@@ -55,8 +55,10 @@ def validate_ubl_response(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_order_response(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(RESPONSE_CT))
+def write_order_response(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Order Response', instance_xml, RESPONSE_CT)
     o = tree.get(*RR)
     assert o is not None, "no Order Response cluster in the instance"
     w = _ResponseWriter()

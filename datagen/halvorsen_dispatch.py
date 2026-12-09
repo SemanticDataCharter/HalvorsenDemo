@@ -32,6 +32,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine import Quantity  # noqa: E402
 from halvorsen import CATALOG, HALVORSEN, KESTREL, gs1_check, party  # noqa: E402
 from shared import SUPPLIER_WAREHOUSE as WAREHOUSE_SYSTEM, cuid_generator, record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 O = "Order Governed Record/Order/"
 R = "Order Response Governed Record/Order Response/"
@@ -213,7 +215,7 @@ def dispatch(h: dict, order: dict, rh: dict, rv: dict, rng: random.Random) -> tu
     })
     v = {k: val for k, val in v.items() if val is not None}
     when = f"{issued.isoformat()}T{rng.randint(6, 15):02d}:{rng.randint(0, 59):02d}:00"
-    xml = record("Despatch Advice", v, document_id=dispatch_id, buyer=HALVORSEN["name"], when=when,
+    xml = records("Despatch Advice", v, document_id=dispatch_id, buyer=HALVORSEN["name"], when=when,
                  source=(f"urn:halvorsen:response:{rh['response_id']}", f"{rh['response_id']}.xml", "The Order Response this dispatch fulfils"),
                  agent=WAREHOUSE_SYSTEM, current_state="OrderInTransit", instance_id=cuid_generator(rng), rng=rng)
     dh = {"dispatch_id": dispatch_id, "order_id": order_id, "response_id": rh["response_id"], "issued": issued.isoformat(), "kind": kind,

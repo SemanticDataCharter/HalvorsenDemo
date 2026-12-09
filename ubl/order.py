@@ -60,17 +60,21 @@ class Profile:
     requirements: str | None = None                  # the profile's own requirements cluster, if any
     pack_version: str | None = None                  # ... its pack specification version (UBL: an AdditionalDocumentReference of type "Pack specification")
     window_days: str | None = None                   # ... its delivery window in days (UBL: the requested delivery period's DurationMeasure, in DAY)
+    document: str = "Order"                          # the document, as ubl.records names it: its header record holds the profile
 
 
 KESTREL = Profile(ORDER_CT, R)
 TORVALE = Profile("cq1fjrvyn0fxl1kyk9y3kr1w", ("Torvale Order Governed Record", "Torvale Order"), "Torvale Delivery Terms", "Torvale Delivery Terms Code",
-                  "Payment Means Instruction", "Torvale Order Requirements", "Torvale Pack Specification Version", "Torvale Delivery Window Days")
+                  "Payment Means Instruction", "Torvale Order Requirements", "Torvale Pack Specification Version", "Torvale Delivery Window Days",
+                  "Torvale Order")
 PROFILES = {p.ct: p for p in (KESTREL, TORVALE)}
 PACK_SPECIFICATION_DOCUMENT = "Pack specification"
 
 
-def profile_of(instance_xml: str) -> Profile:
-    """The profile an instance is governed by, from the model identifier its root element carries."""
+def profile_of(instance_xml) -> Profile:
+    """The profile an instance is governed by, from the model identifier its root element carries (or a document's records)."""
+    if not isinstance(instance_xml, str):
+        return TORVALE if instance_xml.document == "Torvale Order" else KESTREL
     m = re.search(r"dm-([a-z0-9]{24})", instance_xml[:600])
     if not m or m.group(1) not in PROFILES:
         raise ValueError("the instance is not governed by a profile this module knows")
@@ -109,9 +113,15 @@ def codes(key: str) -> tuple[dict[str, str], dict[str, str]]:
 
 
 # ================================================================ writer
-def write_order(instance_xml: str, profile: Profile | None = None) -> str:
-    profile = profile or profile_of(instance_xml)
-    tree = read_tree(instance_xml, Schema.for_dm(profile.ct))
+def write_order(instance_xml, profile: Profile | None = None) -> str:
+    """The UBL Order from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import Records, view
+    if isinstance(instance_xml, Records):
+        profile = profile or (TORVALE if instance_xml.document == "Torvale Order" else KESTREL)
+        tree = view(instance_xml.document, instance_xml, profile.ct)
+    else:
+        profile = profile or profile_of(instance_xml)
+        tree = read_tree(instance_xml, Schema.for_dm(profile.ct))
     o = tree.get(*profile.root)
     assert o is not None, f"no {profile.root[-1]} cluster in the instance"
     w = _Writer()

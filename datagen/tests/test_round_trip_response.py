@@ -13,7 +13,9 @@ from halvorsen_responses import respond  # noqa: E402
 from instance import read_tree  # noqa: E402
 from order_response import RESPONSE_CT, RR, projected_response, read_order_response, validate_ubl_response, write_order_response  # noqa: E402
 from schema import DMLIB, Schema  # noqa: E402
-from shared import RETAILER_TRANSLATOR, record  # noqa: E402
+from shared import RETAILER_TRANSLATOR  # noqa: E402
+from records import flat, records  # noqa: E402
+from _records import RecordsSchema  # noqa: E402
 
 rng = random.Random("round-trip:responses")
 CASES = [(h, v, x, *respond(h, v, rng)) for h, v, x in generate(24, seed="round-trip")]
@@ -21,13 +23,11 @@ CASES = [(h, v, x, *respond(h, v, rng)) for h, v, x in generate(24, seed="round-
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    from sdcvalidator import build_xsd11_schema
-    return build_xsd11_schema(os.path.join(DMLIB, f"dm-{RESPONSE_CT}.xsd"),
-                              uri_mapper={"https://semanticdatacharter.com/ns/sdc4/sdc4.xsd": os.path.abspath(os.path.join(DMLIB, "sdc4.xsd"))}, validation="lax")
+    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
 
 
 def response_values(xml):
-    return read_tree(xml, Schema.for_dm(RESPONSE_CT)).get(*RR).paths(RR)
+    return flat(xml.document, xml)
 
 
 def test_every_kind_of_answer_occurs_and_the_responses_validate(sdc_schema):
@@ -45,7 +45,7 @@ def test_the_retailer_reads_the_response_into_the_same_record(sdc_schema):
         assert not validate_ubl_response(ubl), (rh["response_id"], validate_ubl_response(ubl)[:3])
         back = read_order_response(ubl)
         assert back == projected_response(response_values(xml)), rh["response_id"]
-        retailer = record("Order Response", back, document_id=rh["response_id"], buyer=rh["seller"], when=f"{rh['issued']}T12:00:00",
+        retailer = records("Order Response", back, document_id=rh["response_id"], buyer=rh["seller"], when=f"{rh['issued']}T12:00:00",
                           source=(f"urn:halvorsen:response:{rh['response_id']}:ubl", f"{rh['response_id']}.xml", "The UBL 2.3 OrderResponse received"), agent=RETAILER_TRANSLATOR)
         errors = [str(e) for e in sdc_schema.iter_errors(retailer)]
         assert not errors, (rh["response_id"], errors[:3])

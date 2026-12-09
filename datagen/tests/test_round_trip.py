@@ -11,20 +11,20 @@ from halvorsen import generate  # noqa: E402
 from instance import read_tree  # noqa: E402
 from order import ORDER_CT, R, projected, read_order, validate_ubl, write_order  # noqa: E402
 from schema import DMLIB, Schema  # noqa: E402
-from shared import SUPPLIER_TRANSLATOR, record  # noqa: E402
+from shared import SUPPLIER_TRANSLATOR  # noqa: E402
+from records import flat, records  # noqa: E402
+from _records import RecordsSchema  # noqa: E402
 
 ORDERS = list(generate(6, seed="round-trip"))
 
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    from sdcvalidator import build_xsd11_schema
-    return build_xsd11_schema(os.path.join(DMLIB, f"dm-{ORDER_CT}.xsd"),
-                              uri_mapper={"https://semanticdatacharter.com/ns/sdc4/sdc4.xsd": os.path.abspath(os.path.join(DMLIB, "sdc4.xsd"))}, validation="lax")
+    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
 
 
 def order_values(instance_xml: str) -> dict:
-    return read_tree(instance_xml, Schema.for_dm(ORDER_CT)).get(*R).paths(R)
+    return flat(instance_xml.document, instance_xml)
 
 
 def test_the_retailers_records_validate_under_the_order_schema(sdc_schema):
@@ -47,7 +47,7 @@ def test_the_supplier_reads_the_document_into_the_same_record(sdc_schema):
         ubl = write_order(xml)
         back = read_order(ubl)
         assert back == projected(order_values(xml)), h["order_id"]
-        supplier = record("Order", back, document_id=h["order_id"], buyer=h["buyer"], when=f"{h['issued']}T{h['received_time']}",
+        supplier = records("Order", back, document_id=h["order_id"], buyer=h["buyer"], when=f"{h['issued']}T{h['received_time']}",
                           source=(f"urn:kestrel:order:{h['order_id']}:ubl", f"{h['order_id']}.xml", "The UBL 2.3 Order received"), agent=SUPPLIER_TRANSLATOR)
         errors = [str(e) for e in sdc_schema.iter_errors(supplier)]
         assert not errors, (h["order_id"], errors[:3])

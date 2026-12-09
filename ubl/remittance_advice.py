@@ -55,8 +55,10 @@ def validate_ubl_remittance_advice(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_remittance_advice(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(REMITTANCE_CT))
+def write_remittance_advice(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Remittance Advice', instance_xml, REMITTANCE_CT)
     m = tree.get(*MR)
     assert m is not None, "no Remittance Advice cluster in the instance"
     w = _RemittanceWriter()

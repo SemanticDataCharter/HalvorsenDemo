@@ -26,11 +26,11 @@ PREFIXES = """PREFIX sdc4: <https://semanticdatacharter.com/ns/sdc4/>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 """
-AGENT_NAME = "xxe21o9ojzmy9wxxky1tnmog"      # PROV Agent / Agent Name
-ACTIVITY_TYPE = "jjzmhdxvbt97pq81iwqubtxk"   # PROV Activity / Activity Type: DocumentTranslation when the record was read from a document
-ORDER_ID = "wtnd4hzyrntlwtp4z3l1gcpr"         # Order Document / Order ID
-ISSUE_DATE = "tkd16hhh9wbn0qya2ykm0552"       # Order Document / Issue Date
-PAYABLE = "axifzu4nt8m8n4qpfn838yy8"          # Anticipated Monetary Total / Payable Amount
+AGENT_NAME = "zgnshka17odaq1oroprf59uq"      # PROV Agent / Agent Name
+ACTIVITY_TYPE = "rroiv41j2gljpn25ivl25i02"   # PROV Activity / Activity Type: DocumentTranslation when the record was read from a document
+ORDER_ID = "thr1w8p5qd3ql9iudhx4zhpc"         # Order Document / Order ID
+ISSUE_DATE = "s9vyvwvyff9ddtdl95lzywsh"       # Order Document / Issue Date
+PAYABLE = "rha25sekjj64gj412z5o4xyx"          # Anticipated Monetary Total / Payable Amount
 
 ORIGIN = PREFIXES + """
 SELECT ?agent (COUNT(DISTINCT ?inst) AS ?records) (SAMPLE(?inst) AS ?sample) (SAMPLE(?dm) AS ?dmid) WHERE {

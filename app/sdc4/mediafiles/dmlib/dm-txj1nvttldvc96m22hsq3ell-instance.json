@@ -1,0 +1,1267 @@
+{
+  "@context": "https://semanticdatacharter.com/ns/sdc4/",
+  "dm_id": "txj1nvttldvc96m22hsq3ell",
+  "dm_type": "dm-txj1nvttldvc96m22hsq3ell",
+  "metadata": {
+    "dm_language": "en-US",
+    "dm_label": "Receipt Line 4.2.0",
+    "dm_encoding": "utf-8",
+    "instance_id": "otsud8ky59a9g5gjym5cduao",
+    "instance_version": "1.0",
+    "creation_timestamp": "2026-12-08T18:51:11.213232",
+    "current_state": ""
+  },
+  "data": {
+    "component_id": "b01329key9xyvzny42srdqtf",
+    "label": "Receipt Line Governed Record",
+    "type": "Cluster",
+    "description": "A receipt line record. The governed record: the line and the document identifier that places it, the PROV activity and agent, the document received as the PROV entity the activity used, and the audit event from the ProvGov library by identifier. Members: Receipt Line; prov-activity (Provgov); prov-agent (Provgov); prov-entity (Provgov); audit-event (Provgov).",
+    "items": [
+      {
+        "component_id": "xdi5zn4v7qusx3sxuevhn0pz",
+        "label": "Audit Event",
+        "type": "Cluster",
+        "description": "A logged access or custody event as data: what was done, by whom, on what, with what outcome and for what purpose. The audit-only case of sdc5 issue 002; state-changing operations are workflow transitions.",
+        "items": [
+          {
+            "component_id": "lbz0n3t5ggbamot6ktib1vd0",
+            "label": "Audit Agent Reference",
+            "type": "XdString",
+            "description": "The acting agent (FHIR AuditEvent.agent.who). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "dl72d4nnlio02iw0arfyf8b8",
+            "label": "Audit Entity Reference",
+            "type": "XdString",
+            "description": "The entity the event concerns (FHIR AuditEvent.entity.what). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "wajedlimje6qywslsmgjf7yu",
+            "label": "Audit Event Identifier",
+            "type": "XdString",
+            "description": "The identifier of the audit event.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "qu30uaogycv7p18tb58alubk",
+            "label": "Data Subject Reference",
+            "type": "XdString",
+            "description": "The data subject or patient the event concerns (FHIR AuditEvent.patient; SDC DM.subject). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lgam25khvx0jgajxrp2nc5mv",
+            "label": "On Behalf Of Reference",
+            "type": "XdString",
+            "description": "The party on whose behalf the agent acted (FHIR agent.onBehalfOf; prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "cdbzc0blnnj8q2bjxrk5zz5c",
+            "label": "System Identifier",
+            "type": "XdString",
+            "description": "The system that handled the item (FHIR AuditEvent.source.observer; SDC AuditType.system-id).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "eh0rrl3vu0lppj2gsx75bdz2",
+            "label": "System Location Name",
+            "type": "XdString",
+            "description": "The site or facility that handled the item (FHIR AuditEvent.agent.location; prov:atLocation).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "o77vwg7rktjazt7tdxhx7juk",
+            "label": "Audit Event Action",
+            "type": "XdToken",
+            "description": "The operation performed in a logged access event (FHIR AuditEvent.action). Read and Execute change no state and are audit facts, not workflow moves.",
+            "value": "C",
+            "constraints": {
+              "enumerations": [
+                "C",
+                "R",
+                "U",
+                "D",
+                "E"
+              ]
+            }
+          },
+          {
+            "component_id": "orfh3fk40nv9ofmsosafgp1v",
+            "label": "Audit Event Outcome",
+            "type": "XdToken",
+            "description": "The result of an audited event (FHIR AuditEvent.outcome).",
+            "value": "12",
+            "constraints": {
+              "enumerations": [
+                "0",
+                "4",
+                "8",
+                "12"
+              ]
+            }
+          },
+          {
+            "component_id": "x5axon2x8uymw61i9npwjry9",
+            "label": "Confidentiality",
+            "type": "XdToken",
+            "description": "The level of protection the information requires (HL7 v3 Confidentiality). At assembly the value populates a component's act tag.",
+            "value": "N",
+            "constraints": {
+              "enumerations": [
+                "U",
+                "L",
+                "M",
+                "N",
+                "R",
+                "V"
+              ]
+            }
+          },
+          {
+            "component_id": "z8khthbfgqvxxc6jkp6r9mdl",
+            "label": "Provenance Agent Type",
+            "type": "XdToken",
+            "description": "The functional role of an agent in an activity (FHIR Provenance.agent.type).",
+            "value": "legal",
+            "constraints": {
+              "enumerations": [
+                "enterer",
+                "performer",
+                "author",
+                "editor",
+                "verifier",
+                "legal",
+                "attester",
+                "informant",
+                "custodian",
+                "transmitter",
+                "assembler",
+                "transformer",
+                "composer"
+              ]
+            }
+          },
+          {
+            "component_id": "q1dmrnj9tdcoxcvjd0348mpr",
+            "label": "Purpose of Use",
+            "type": "XdToken",
+            "description": "Why the information was used (HL7 v3 ActReason purpose of use). Activity context, not an access-control tag.",
+            "value": "COC",
+            "constraints": {
+              "enumerations": [
+                "TREAT",
+                "ETREAT",
+                "COC",
+                "HPAYMT",
+                "HOPERAT",
+                "HRESCH",
+                "CLINTRCH",
+                "PUBHLTH",
+                "PATRQT",
+                "HLEGAL",
+                "HMARKT"
+              ]
+            }
+          },
+          {
+            "component_id": "xhwniq5a43lg0f3e8yu7bydv",
+            "label": "Audit Recorded At",
+            "type": "XdTemporal",
+            "description": "When the audit event was recorded (FHIR AuditEvent.recorded).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "u6vp5b222b9jcd63wovly6rj",
+        "label": "PROV Activity",
+        "type": "Cluster",
+        "description": "A PROV activity: what it was, when it ran, its status, and the entities, activities, agent and plan it relates to.",
+        "items": [
+          {
+            "component_id": "urbto5aks1vceh8evrhzziep",
+            "label": "Activity Description",
+            "type": "XdString",
+            "description": "A description of what the activity does and why.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "yfhcn4ujfgqko6zd1j0iodjz",
+            "label": "Activity Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV activity: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "xtl5i6u2xoz0f2eelyv5rmg0",
+            "label": "Activity Label",
+            "type": "XdString",
+            "description": "A human-readable label for a PROV activity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ap28gmkpaudhgotuoug0ufzv",
+            "label": "Activity Location",
+            "type": "XdString",
+            "description": "Where the activity took place (prov:atLocation), as text.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "rroiv41j2gljpn25ivl25i02",
+            "label": "Activity Type",
+            "type": "XdString",
+            "description": "The kind of activity, in the vocabulary of the domain (prov:type).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ithawno454b9s0icatoz70kg",
+            "label": "Error Message",
+            "type": "XdString",
+            "description": "The error the activity reported, if it failed.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "y6gmgdstub2r1k1rm565awtk",
+            "label": "Had Plan Reference",
+            "type": "XdString",
+            "description": "The plan the activity followed (prov:hadPlan). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "vutnulo7rwl7cjvmbj1adprz",
+            "label": "Used Entity Reference",
+            "type": "XdString",
+            "description": "An entity the activity used (prov:used). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "e81q10qaepnka2jia3apted1",
+            "label": "Was Associated With Reference",
+            "type": "XdString",
+            "description": "The agent associated with the activity (prov:wasAssociatedWith). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "vebq05x1azwstngz1fiuipxe",
+            "label": "Was Ended By Reference",
+            "type": "XdString",
+            "description": "The entity that ended the activity (prov:wasEndedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "xuup8sfy7ed8noq4ilzsdzql",
+            "label": "Was Informed By Reference",
+            "type": "XdString",
+            "description": "An activity that informed this one (prov:wasInformedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "z6b6bm8vwva4qxaylwunz5im",
+            "label": "Was Started By Reference",
+            "type": "XdString",
+            "description": "The entity that started the activity (prov:wasStartedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lt8gq0d1x5bdff7zrs7zz4ew",
+            "label": "Activity Status",
+            "type": "XdToken",
+            "description": "The state of an activity, from the Data Privacy Vocabulary activity status concepts.",
+            "value": "ActivityProposed",
+            "constraints": {
+              "enumerations": [
+                "ActivityProposed",
+                "ActivityPlanned",
+                "ActivityOngoing",
+                "ActivityHalted",
+                "ActivityCompleted",
+                "ActivityNotCompleted"
+              ]
+            }
+          },
+          {
+            "component_id": "fwffccxv8esthcgff02lf1z3",
+            "label": "Ended At",
+            "type": "XdTemporal",
+            "description": "When the activity ended (prov:endedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          },
+          {
+            "component_id": "jzo85vycye8l4vdshgrgpbm1",
+            "label": "Started At",
+            "type": "XdTemporal",
+            "description": "When the activity started (prov:startedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "s7h1g0a5mndprwfk38ypflwu",
+        "label": "PROV Agent",
+        "type": "Cluster",
+        "description": "A PROV agent: a person, organization or software agent, with its identity, contact and delegation.",
+        "items": [
+          {
+            "component_id": "g59d6kmh6yzt1o2ljjbwd1m1",
+            "label": "Acted On Behalf Of Reference",
+            "type": "XdString",
+            "description": "The agent on whose behalf this agent acted (prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lhttl1j5dijqwitqrsiwf3n2",
+            "label": "Agent Description",
+            "type": "XdString",
+            "description": "A description of the agent and its responsibilities.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "bvxa7u1gx89nrlyjl4l0x4rb",
+            "label": "Agent Email",
+            "type": "XdString",
+            "description": "The agent's email address (foaf:mbox).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "e2oitaxu8qmc3tmv354ytkz7",
+            "label": "Agent Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV agent: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "zgnshka17odaq1oroprf59uq",
+            "label": "Agent Name",
+            "type": "XdString",
+            "description": "The name of the agent (foaf:name).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "diazzuoyvp2ahyt34za2oct8",
+            "label": "Agent Organization Name",
+            "type": "XdString",
+            "description": "The organization the agent belongs to or is.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "z11a8fxljsa85hl9vya7oxds",
+            "label": "Software Name",
+            "type": "XdString",
+            "description": "The name of a software agent.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "tyqb17v2attbuu35cvpd07vy",
+            "label": "Software Version",
+            "type": "XdString",
+            "description": "The version of a software agent.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 60
+            }
+          },
+          {
+            "component_id": "qnu4571wlhiqe1w451vjqix2",
+            "label": "PROV Agent Type",
+            "type": "XdToken",
+            "description": "The kind of PROV agent: person, organization or software agent.",
+            "value": "Organization",
+            "constraints": {
+              "enumerations": [
+                "Person",
+                "Organization",
+                "SoftwareAgent"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "component_id": "dltz1k3pbo4kr1q5af4x1rve",
+        "label": "PROV Entity",
+        "type": "Cluster",
+        "description": "A PROV entity: what it is, its value and location, when it was generated and invalidated, and the entities, activity and agent it relates to.",
+        "items": [
+          {
+            "component_id": "q287pmgxn4ygobkbh1wcev9g",
+            "label": "Entity Description",
+            "type": "XdString",
+            "description": "A description of a PROV entity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "yes677e94e1eiv1nwlx17m31",
+            "label": "Entity Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV entity: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "e7khcmjdtfyoodwedqo7l40w",
+            "label": "Entity Label",
+            "type": "XdString",
+            "description": "A human-readable label for a PROV entity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ejepwousbt51jztcyj82ot8f",
+            "label": "Entity Location",
+            "type": "XdString",
+            "description": "Where a PROV entity is (prov:atLocation), as text.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "m6vgb61t22i8o3920xxf07uc",
+            "label": "Entity Value",
+            "type": "XdString",
+            "description": "The value of a PROV entity, or a reference to where its content can be found (prov:value).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "cu2zk746kf1dr6jyksz8qqji",
+            "label": "Had Primary Source Reference",
+            "type": "XdString",
+            "description": "The primary source of this entity (prov:hadPrimarySource). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "oa9ri67mkfd2nnk9gqh1q7d0",
+            "label": "Was Attributed To Reference",
+            "type": "XdString",
+            "description": "The agent this entity is attributed to (prov:wasAttributedTo). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "s8glan51q6x9dcug4s5oltac",
+            "label": "Was Derived From Reference",
+            "type": "XdString",
+            "description": "The entity this entity was derived from (prov:wasDerivedFrom). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "oz59t7nut6zzmunszsky27j4",
+            "label": "Was Generated By Reference",
+            "type": "XdString",
+            "description": "The activity that generated this entity (prov:wasGeneratedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "mb9j6ajcjhkvcnok0sronarx",
+            "label": "Was Invalidated By Reference",
+            "type": "XdString",
+            "description": "The activity that invalidated this entity (prov:wasInvalidatedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "bx666qlerasl4b5apel9l5u6",
+            "label": "Was Quoted From Reference",
+            "type": "XdString",
+            "description": "The entity this entity quotes (prov:wasQuotedFrom). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "uqeh9hkwd3a9ty77n1gvopxg",
+            "label": "Was Revision Of Reference",
+            "type": "XdString",
+            "description": "The entity this entity revises (prov:wasRevisionOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "quojfccbkk4sp20pdk76vsgn",
+            "label": "PROV Derivation Type",
+            "type": "XdToken",
+            "description": "How one entity was derived from another: a general derivation, a revision, a quotation or a primary source.",
+            "value": "Revision",
+            "constraints": {
+              "enumerations": [
+                "Derivation",
+                "Revision",
+                "Quotation",
+                "PrimarySource"
+              ]
+            }
+          },
+          {
+            "component_id": "nl0mwmfibpkq2gbworew99fb",
+            "label": "PROV Entity Type",
+            "type": "XdToken",
+            "description": "The kind of PROV entity: a plain entity, a collection, an empty collection, a bundle or a plan.",
+            "value": "Entity",
+            "constraints": {
+              "enumerations": [
+                "Entity",
+                "Collection",
+                "EmptyCollection",
+                "Bundle",
+                "Plan"
+              ]
+            }
+          },
+          {
+            "component_id": "luytlavs40g71vp1hsf12ve0",
+            "label": "Generated At",
+            "type": "XdTemporal",
+            "description": "When the entity was generated (prov:generatedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          },
+          {
+            "component_id": "yej7nef77lfjfljpm36w5fx7",
+            "label": "Invalidated At",
+            "type": "XdTemporal",
+            "description": "When the entity ceased to be usable (prov:invalidatedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "jh1vka5pcxb9k4i1ps1bvx8e",
+        "label": "Receipt Line",
+        "type": "Cluster",
+        "description": "One line of a receipt advice, as a record of its own: the document identifier that places it, and the line as UBL defines it (its own line identifier inside). Members: Document ID; Receipt Line. Required: Document ID; Receipt Line.",
+        "items": [
+          {
+            "component_id": "ai1bibkyo0l3d22a17ybj3xj",
+            "label": "Document ID",
+            "type": "XdString",
+            "description": "The identifier of the document a line or a handling unit belongs to, as the document's header carries it (the order, invoice, despatch advice or other document identifier): the chain by which a reader reassembles a document from its header record and its line records.",
+            "value": "DefaultString",
+            "constraints": {
+              "min_length": 1,
+              "max_length": 100
+            }
+          },
+          {
+            "component_id": "sej08trd0e2m9nhoo86nysx6",
+            "label": "Receipt Line",
+            "type": "Cluster",
+            "description": "One line of the receipt: its identifier and note, the quantities received, short, rejected and over-supplied with the reasons and the actions asked for, the discrepancy, when it was received and how that stood to the appointment, the order line and the despatch line it answers, and the item. Members: Line ID; note (Default); Received Quantity; Short Quantity; Shortage Action; Rejected Quantity; Reject Reason; Reject Reason Description; Reject Action; Quantity Discrepancy; Oversupply Quantity; Received Date; Timing Complaint; Timing Complaint Description; Order Line Reference; Despatch Line Reference; Item.",
+            "items": [
+              {
+                "component_id": "pynnt866960k13404b9rcmar",
+                "label": "Line ID",
+                "type": "XdString",
+                "description": "The identifier the buyer assigned to the line within the order.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 50
+                }
+              },
+              {
+                "component_id": "c9u05omgrbgkdh3fqqapf3hi",
+                "label": "Reject Reason Description",
+                "type": "XdString",
+                "description": "Why the quantity was rejected, as text.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 500
+                }
+              },
+              {
+                "component_id": "mu15ktituh9sc9snjja23x3s",
+                "label": "Timing Complaint Description",
+                "type": "XdString",
+                "description": "The timing complaint, as text.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 500
+                }
+              },
+              {
+                "component_id": "erjtbcazte0lc4hrfc0vjxyi",
+                "label": "Note",
+                "type": "XdString",
+                "description": "Free text: a comment, remark or note attached to a record, up to 4000 characters.",
+                "value": "DefaultString",
+                "constraints": {
+                  "max_length": 4000
+                }
+              },
+              {
+                "component_id": "qm8ur7nxsq7z2lxykq331azs",
+                "label": "Quantity Discrepancy",
+                "type": "XdToken",
+                "description": "How the quantity received differed from the quantity despatched: none, short, over, damaged, or mixed. UBL leaves the code to profiles; these are this library's values.",
+                "value": "Damaged",
+                "constraints": {
+                  "enumerations": [
+                    "None",
+                    "Short",
+                    "Over",
+                    "Damaged",
+                    "Mixed"
+                  ]
+                }
+              },
+              {
+                "component_id": "whwl8rocqvux1hdcp31yqo5x",
+                "label": "Reject Action",
+                "type": "XdToken",
+                "description": "What the receiver does with the rejected quantity: returns it, holds it for inspection, destroys it, or asks for a credit note. UBL leaves the code to profiles; these are this library's values.",
+                "value": "Destroy",
+                "constraints": {
+                  "enumerations": [
+                    "Return to sender",
+                    "Hold for inspection",
+                    "Destroy",
+                    "Credit note requested"
+                  ]
+                }
+              },
+              {
+                "component_id": "kg58d86iozljyah66ub1e3wb",
+                "label": "Reject Reason",
+                "type": "XdToken",
+                "description": "Why the quantity was rejected: damaged, the wrong item, a quality failure, past its date, not ordered, over-supplied, or another reason the description states. UBL leaves the code to profiles; these are this library's values.",
+                "value": "Quality failure",
+                "constraints": {
+                  "enumerations": [
+                    "Damaged",
+                    "Wrong item",
+                    "Quality failure",
+                    "Past its date",
+                    "Not ordered",
+                    "Over-supplied",
+                    "Other reason"
+                  ]
+                }
+              },
+              {
+                "component_id": "malrh52q02t8yypwuxpx41ye",
+                "label": "Shortage Action",
+                "type": "XdToken",
+                "description": "What the receiver asks for the shortage: the balance on back order, the balance canceled, or the line accepted as delivered. UBL leaves the code to profiles; these are this library's values.",
+                "value": "Back order the balance",
+                "constraints": {
+                  "enumerations": [
+                    "Back order the balance",
+                    "Cancel the balance",
+                    "Accept as delivered"
+                  ]
+                }
+              },
+              {
+                "component_id": "anojqexsqi1n7ykncur2oe0p",
+                "label": "Timing Complaint",
+                "type": "XdToken",
+                "description": "How the delivery stood to the appointment: on time, early, late, or outside the appointment window. UBL leaves the code to profiles; these are this library's values.",
+                "value": "Late",
+                "constraints": {
+                  "enumerations": [
+                    "On time",
+                    "Early",
+                    "Late",
+                    "Outside the appointment"
+                  ]
+                }
+              },
+              {
+                "component_id": "bdnk55l4mlno8wnesd2b2pt3",
+                "label": "Oversupply Quantity",
+                "type": "XdQuantity",
+                "description": "The quantity received beyond the quantity despatched, in the unit stated.",
+                "value": 91.1,
+                "magnitude": {
+                  "value": 91.1,
+                  "min_inclusive": 0.0
+                },
+                "units": {
+                  "label": "Trade Units",
+                  "symbol": "%",
+                  "system": "ISO"
+                }
+              },
+              {
+                "component_id": "r8ln632zg6e3b79knzizebhh",
+                "label": "Received Quantity",
+                "type": "XdQuantity",
+                "description": "The quantity received on the line, in the unit stated.",
+                "value": 64.6,
+                "magnitude": {
+                  "value": 64.6,
+                  "min_inclusive": 0.0
+                },
+                "units": {
+                  "label": "Trade Units",
+                  "symbol": "%",
+                  "system": "ISO"
+                }
+              },
+              {
+                "component_id": "t7mm0e2gu09pca3bf2bedfag",
+                "label": "Rejected Quantity",
+                "type": "XdQuantity",
+                "description": "The quantity received and rejected on the line, in the unit stated.",
+                "value": 92.6,
+                "magnitude": {
+                  "value": 92.6,
+                  "min_inclusive": 0.0
+                },
+                "units": {
+                  "label": "Trade Units",
+                  "symbol": "%",
+                  "system": "ISO"
+                }
+              },
+              {
+                "component_id": "h2bs04038rzc4olzlvggql4y",
+                "label": "Short Quantity",
+                "type": "XdQuantity",
+                "description": "The quantity by which the line fell short of the quantity despatched, in the unit stated.",
+                "value": 86.7,
+                "magnitude": {
+                  "value": 86.7,
+                  "min_inclusive": 0.0
+                },
+                "units": {
+                  "label": "Trade Units",
+                  "symbol": "%",
+                  "system": "ISO"
+                }
+              },
+              {
+                "component_id": "bz1zdp2ste0iert7d7a811ci",
+                "label": "Received Date",
+                "type": "XdTemporal",
+                "description": "The date the goods were received. The date the receiver's rule and the pallet identifier's validity are held against.",
+                "value": "2024-01-01T00:00:00"
+              },
+              {
+                "component_id": "c6gjtrqe77netlws9ifjhdav",
+                "label": "Despatch Line Reference",
+                "type": "Cluster",
+                "description": "The line of the despatch advice being received against: its identifier, its status, and the despatch advice it belongs to. Members: Line ID; Line Status; Document Reference.",
+                "items": [
+                  {
+                    "component_id": "l7duxm1yylt169um01wfni3h",
+                    "label": "Line Status",
+                    "type": "XdToken",
+                    "description": "The status of the line with respect to its original state: added, revised, cancelled, disputed, or no change of status.",
+                    "value": "No status",
+                    "constraints": {
+                      "enumerations": [
+                        "No status",
+                        "Added",
+                        "Revised",
+                        "Cancelled",
+                        "Disputed"
+                      ]
+                    }
+                  },
+                  {
+                    "component_id": "l4brie537c4wjvbma23nbyvb",
+                    "label": "Document Reference",
+                    "type": "Cluster",
+                    "description": "A reference to another document: its identifier, its issue date, what kind of document it is, and a description. Members: Document Reference ID; Document Reference Issue Date; Document Type; Document Description.",
+                    "items": [
+                      {
+                        "component_id": "l9l271jbrebo8sdd9zsrt8yi",
+                        "label": "Document Description",
+                        "type": "XdString",
+                        "description": "Free text describing the referenced document for a reader.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 500
+                        }
+                      },
+                      {
+                        "component_id": "ezrlk1bvmsa0zyb30i8i7zmr",
+                        "label": "Document Reference ID",
+                        "type": "XdString",
+                        "description": "The identifier of the referenced document.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 100
+                        }
+                      },
+                      {
+                        "component_id": "z70g3x7661g2tp5m7gtpkr7f",
+                        "label": "Document Type",
+                        "type": "XdToken",
+                        "description": "What kind of document is referenced: a quotation, a contract, a catalogue, the originator's document, an earlier order, an order response, a despatch advice, a receipt advice, or another document. Revised at the ReceiptAdvice release to name the documents of the chain; the published Order, Order Response and Despatch Advice models keep composing the earlier list.",
+                        "value": "Originator document",
+                        "constraints": {
+                          "enumerations": [
+                            "Quotation",
+                            "Contract",
+                            "Catalogue",
+                            "Originator document",
+                            "Order",
+                            "Order response",
+                            "Despatch advice",
+                            "Receipt advice",
+                            "Other document"
+                          ]
+                        }
+                      },
+                      {
+                        "component_id": "wmx3tc9b10pka9v0yif371hi",
+                        "label": "Document Reference Issue Date",
+                        "type": "XdTemporal",
+                        "description": "The date the referenced document was issued, as its sender assigned it.",
+                        "value": "2024-01-01T00:00:00"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "component_id": "vqhfwctv4nhdjys1g9roguy7",
+                "label": "Item",
+                "type": "Cluster",
+                "description": "The item of trade on a line: its name and description, brand and model, how it is packed, each identifier it has been issued with its scheme named, its classification, its tax category, and its dimensions. Members: Item Name; Item Description; Brand Name; Model Name; Pack Quantity; Pack Size; Buyer's Item Identification; Seller's Item Identification; Standard Item Identification; Manufacturer's Item Identification; Commodity Classification; Tax Category; Item Dimensions.",
+                "items": [
+                  {
+                    "component_id": "j4l7qg19zaa6fy1yy9y6t1bf",
+                    "label": "Brand Name",
+                    "type": "XdString",
+                    "description": "The brand name of the item.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 100
+                    }
+                  },
+                  {
+                    "component_id": "fcj7ep5bnwrwpon1ewwbmiaj",
+                    "label": "Item Description",
+                    "type": "XdString",
+                    "description": "Free text describing the item of trade.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 1000
+                    }
+                  },
+                  {
+                    "component_id": "lh7ell6qgobztgr04gb1cwfc",
+                    "label": "Item Name",
+                    "type": "XdString",
+                    "description": "A short name of the item, such as its catalogue name.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 200
+                    }
+                  },
+                  {
+                    "component_id": "ti4iz125zfmn96ks9tfon530",
+                    "label": "Model Name",
+                    "type": "XdString",
+                    "description": "The model name of the item.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 100
+                    }
+                  },
+                  {
+                    "component_id": "y6sbjsh8hdgru235gej391yy",
+                    "label": "Pack Quantity",
+                    "type": "XdCount",
+                    "description": "The unit packaging quantity: the number of subunits making up the item.",
+                    "value": 55,
+                    "units": {
+                      "label": "Items",
+                      "value": "Default : Items"
+                    }
+                  },
+                  {
+                    "component_id": "rtlqu57koig23snek3ydnykp",
+                    "label": "Pack Size",
+                    "type": "XdCount",
+                    "description": "The number of items in a pack of the item.",
+                    "value": 20,
+                    "units": {
+                      "label": "Items",
+                      "value": "Default : Items"
+                    }
+                  },
+                  {
+                    "component_id": "y410oalhbjou8xqgxrk4yzt0",
+                    "label": "Buyer's Item Identification",
+                    "type": "Cluster",
+                    "description": "The item as the buyer identifies it. Members: Item Identification.",
+                    "items": [
+                      {
+                        "component_id": "siuk4y7z9cnbehji4kl29il0",
+                        "label": "Item Identification",
+                        "type": "Cluster",
+                        "description": "One identifier of an item: the scheme it belongs to, the value in it, and any extended identifier. Members: Item Identification Scheme; Item Identification Value; Item Extended ID.",
+                        "items": [
+                          {
+                            "component_id": "of7yi7ml2oeq6w2p1jn1jera",
+                            "label": "Item Extended ID",
+                            "type": "XdString",
+                            "description": "An extended identifier that identifies the item with specific properties, such as a colour or a size, beyond its base identifier.",
+                            "value": "DefaultString",
+                            "constraints": {
+                              "min_length": 1,
+                              "max_length": 100
+                            }
+                          },
+                          {
+                            "component_id": "nim0o4dg8oomut6050siuhte",
+                            "label": "Item Identification Value",
+                            "type": "XdString",
+                            "description": "The identifier of the item, in the scheme the record names.",
+                            "value": "DefaultString",
+                            "constraints": {
+                              "min_length": 1,
+                              "max_length": 100
+                            }
+                          },
+                          {
+                            "component_id": "cmwrz6e805qd068upq58egqu",
+                            "label": "Item Identification Scheme",
+                            "type": "XdToken",
+                            "description": "The identification system an item identifier belongs to: a GS1 Global Trade Item Number, the buyer's item number, the seller's item number, the manufacturer's item number, a catalogue item number, or a system the parties agreed between themselves. A GTIN is GS1's and a buyer's item number is the buyer's; the record says which.",
+                            "value": "Global Trade Item Number (GS1)",
+                            "constraints": {
+                              "enumerations": [
+                                "Global Trade Item Number (GS1)",
+                                "Buyer's item number",
+                                "Seller's item number",
+                                "Manufacturer's item number",
+                                "Catalogue item number",
+                                "Mutually agreed"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "component_id": "vyukn425r2ro7kjvn57qop2u",
+                    "label": "Commodity Classification",
+                    "type": "Cluster",
+                    "description": "How the item is classified for customs and for trade: the harmonized commodity code and the trade classification code. Members: Commodity Code; Item Classification Code.",
+                    "items": [
+                      {
+                        "component_id": "x7k6a0gvzgzlehm8vqtnc0hf",
+                        "label": "Commodity Code",
+                        "type": "XdString",
+                        "description": "The harmonized international commodity code of the item, for customs and trade statistics.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 100
+                        }
+                      },
+                      {
+                        "component_id": "ux3hsxfihx3lnwgkem1oi50i",
+                        "label": "Item Classification Code",
+                        "type": "XdString",
+                        "description": "The trade classification code of the item, in the classification the parties use.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 100
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "component_id": "qs8g053w9v9lf64crq9afu4v",
+                    "label": "Item Dimensions",
+                    "type": "Cluster",
+                    "description": "The measurable dimensions of the item, in the Default library's quantities: length, weight and volume. Members: length-distance (Default); weight (Default); volume (Default).",
+                    "items": [
+                      {
+                        "component_id": "eka6tf6qqbkthz5amfe8hk6f",
+                        "label": "Length/Distance",
+                        "type": "XdQuantity",
+                        "description": "A length or distance, in SI length units.",
+                        "value": 4.7,
+                        "magnitude": {
+                          "value": 4.7,
+                          "min_inclusive": 0.0
+                        },
+                        "units": {
+                          "label": "Length/Distance (SI - Metric)",
+                          "symbol": "%",
+                          "system": "ISO"
+                        }
+                      },
+                      {
+                        "component_id": "pgbtu5x8ejicnpb4uk1fa6lp",
+                        "label": "Volume",
+                        "type": "XdQuantity",
+                        "description": "A volume, in metric liquid units.",
+                        "value": 40.6,
+                        "magnitude": {
+                          "value": 40.6,
+                          "min_inclusive": 0.0
+                        },
+                        "units": {
+                          "label": "Volume/Liquid Capacity (SI - Metric)",
+                          "symbol": "%",
+                          "system": "ISO"
+                        }
+                      },
+                      {
+                        "component_id": "y3r6ojmqhhfo6xyx91324x5s",
+                        "label": "Weight",
+                        "type": "XdQuantity",
+                        "description": "The weight or mass of a person or object, in SI mass units.",
+                        "value": 93.3,
+                        "magnitude": {
+                          "value": 93.3,
+                          "min_inclusive": 0.0
+                        },
+                        "units": {
+                          "label": "Mass/Weight (SI - Metric)",
+                          "symbol": "%",
+                          "system": "ISO"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "component_id": "j4hrkwshchhd7y2aeqlckn4o",
+                    "label": "Manufacturer's Item Identification",
+                    "type": "Cluster",
+                    "description": "The item as its manufacturer identifies it. Members: Item Identification.",
+                    "items": []
+                  },
+                  {
+                    "component_id": "kencxywhlf5dqqaa3ob04w4e",
+                    "label": "Seller's Item Identification",
+                    "type": "Cluster",
+                    "description": "The item as the seller identifies it. Members: Item Identification.",
+                    "items": []
+                  },
+                  {
+                    "component_id": "akgigqwkipaba538bi7bmesn",
+                    "label": "Standard Item Identification",
+                    "type": "Cluster",
+                    "description": "The item as a standard system identifies it, commonly a GS1 Global Trade Item Number. Members: Item Identification.",
+                    "items": []
+                  },
+                  {
+                    "component_id": "hru3sf69iqr164qu3tsun97s",
+                    "label": "Tax Category",
+                    "type": "Cluster",
+                    "description": "One category within a taxation scheme: its identifier, name, rate, and the scheme. Members: Tax Category ID; Tax Category Name; Tax Percent; Tax Scheme.",
+                    "items": [
+                      {
+                        "component_id": "offk2y2k41w9prkt0cmisu5k",
+                        "label": "Tax Category ID",
+                        "type": "XdString",
+                        "description": "The identifier of the tax category within its scheme, as the jurisdiction codes it.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 100
+                        }
+                      },
+                      {
+                        "component_id": "rbnexawlj1rz0s5tukfu5z7n",
+                        "label": "Tax Category Name",
+                        "type": "XdString",
+                        "description": "The name of the tax category.",
+                        "value": "DefaultString",
+                        "constraints": {
+                          "min_length": 1,
+                          "max_length": 100
+                        }
+                      },
+                      {
+                        "component_id": "ryjbunjixav7pr6en8ifpw81",
+                        "label": "Tax Percent",
+                        "type": "XdQuantity",
+                        "description": "The rate of the tax category, as a percentage.",
+                        "value": 18.3,
+                        "magnitude": {
+                          "value": 18.3,
+                          "min_inclusive": 0.0,
+                          "max_inclusive": 100.0
+                        },
+                        "units": {
+                          "label": "Percentage",
+                          "symbol": "%",
+                          "system": "ISO"
+                        }
+                      },
+                      {
+                        "component_id": "ff6ftxz8q6lmtqh7s1v4zi50",
+                        "label": "Tax Scheme",
+                        "type": "Cluster",
+                        "description": "The taxation scheme a category belongs to: its identifier and name. Tax categories are domain content by jurisdiction, so the scheme is carried as an identified reference rather than an enumeration. Members: Tax Scheme ID; Tax Scheme Name.",
+                        "items": [
+                          {
+                            "component_id": "e797xqjh4m89oy6onkez1kdi",
+                            "label": "Tax Scheme ID",
+                            "type": "XdString",
+                            "description": "The identifier of the taxation scheme, such as VAT, GST or a sales tax, as the parties' jurisdiction names it.",
+                            "value": "DefaultString",
+                            "constraints": {
+                              "min_length": 1,
+                              "max_length": 100
+                            }
+                          },
+                          {
+                            "component_id": "bt0v8oep98yap83g5ttc6uhn",
+                            "label": "Tax Scheme Name",
+                            "type": "XdString",
+                            "description": "The name of the taxation scheme.",
+                            "value": "DefaultString",
+                            "constraints": {
+                              "min_length": 1,
+                              "max_length": 100
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "component_id": "ywmoet9vtwdswhwplyl8dkez",
+                "label": "Order Line Reference",
+                "type": "Cluster",
+                "description": "The line of the order being answered: the buyer's line identifier, the seller's, and the status of the referenced line. Members: Line ID; Sales Order Line ID; Line Status.",
+                "items": [
+                  {
+                    "component_id": "nrfb1yx8e26j3y53x9bzusbt",
+                    "label": "Sales Order Line ID",
+                    "type": "XdString",
+                    "description": "The identifier of the referenced order line as the seller assigned it.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 50
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

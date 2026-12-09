@@ -26,6 +26,8 @@ from engine import Quantity  # noqa: E402
 from halvorsen import KESTREL  # noqa: E402
 from halvorsen_dispatch import pack_specification_in_force  # noqa: E402
 from shared import RETAILER_RECEIVING as RECEIVING_SYSTEM, cuid_generator, record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 O = "Order Governed Record/Order/"
 D = "Despatch Advice Governed Record/Despatch Advice/"
@@ -145,7 +147,7 @@ def receive(h: dict, order: dict, dh: dict, dv: dict, rng: random.Random) -> tup
     v[K + "Receipt Advice Document/Line Count"] = Quantity(str(len(lines)), "items")
     v = {k: val for k, val in v.items() if val is not None}
     when = f"{received.isoformat()}T{rng.randint(12, 17):02d}:{rng.randint(0, 59):02d}:00"
-    xml = record("Receipt Advice", v, document_id=receipt_id, buyer=KESTREL["name"], when=when,
+    xml = records("Receipt Advice", v, document_id=receipt_id, buyer=KESTREL["name"], when=when,
                  source=(f"urn:halvorsen:dispatch:{dh['dispatch_id']}", f"{dh['dispatch_id']}.xml", "The Despatch Advice this receipt answers"),
                  agent=RECEIVING_SYSTEM, current_state="OrderProblem" if exceptions else "OrderDelivered", instance_id=cuid_generator(rng), rng=rng)
     kh = {"receipt_id": receipt_id, "dispatch_id": dh["dispatch_id"], "order_id": order_id, "received": received.isoformat(), "kind": kind, "units": len(_units(dv)),

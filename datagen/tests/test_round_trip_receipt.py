@@ -11,7 +11,9 @@ from halvorsen_receipts import generate_receipts  # noqa: E402
 from instance import read_tree  # noqa: E402
 from receipt_advice import KR, RECEIPT_CT, projected_receipt, read_receipt_advice, validate_ubl_receipt, write_receipt_advice  # noqa: E402
 from schema import DMLIB, Schema  # noqa: E402
-from shared import SUPPLIER_TRANSLATOR, record  # noqa: E402
+from shared import SUPPLIER_TRANSLATOR  # noqa: E402
+from records import flat, records  # noqa: E402
+from _records import RecordsSchema  # noqa: E402
 
 CASES = [(dh, kh, kv, kxml) for _, _, _, _, _, _, dh, _, _, kh, kv, kxml in generate_receipts(52)]   # the year the stacks load
 U = "Receipt Advice Governed Record/Receipt Advice/Receipt Shipment/Received Handling Units/Received Handling Unit 1/Received Handling Unit/"
@@ -19,13 +21,11 @@ U = "Receipt Advice Governed Record/Receipt Advice/Receipt Shipment/Received Han
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    from sdcvalidator import build_xsd11_schema
-    return build_xsd11_schema(os.path.join(DMLIB, f"dm-{RECEIPT_CT}.xsd"),
-                              uri_mapper={"https://semanticdatacharter.com/ns/sdc4/sdc4.xsd": os.path.abspath(os.path.join(DMLIB, "sdc4.xsd"))}, validation="lax")
+    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
 
 
 def receipt_values(xml):
-    return read_tree(xml, Schema.for_dm(RECEIPT_CT)).get(*KR).paths(KR)
+    return flat(xml.document, xml)
 
 
 def test_every_kind_of_receipt_occurs_the_checks_hold_against_the_receipt_date_and_the_receipts_validate(sdc_schema):
@@ -49,7 +49,7 @@ def test_the_supplier_reads_the_receipt_into_the_same_record(sdc_schema):
         assert not validate_ubl_receipt(ubl), (kh["receipt_id"], validate_ubl_receipt(ubl)[:3])
         back = read_receipt_advice(ubl)
         assert back == projected_receipt(receipt_values(xml)), kh["receipt_id"]
-        supplier = record("Receipt Advice", back, document_id=kh["receipt_id"], buyer=kh["buyer"], when=f"{kh['received']}T19:00:00",
+        supplier = records("Receipt Advice", back, document_id=kh["receipt_id"], buyer=kh["buyer"], when=f"{kh['received']}T19:00:00",
                           source=(f"urn:kestrel:receipt:{kh['receipt_id']}:ubl", f"{kh['receipt_id']}.xml", "The UBL 2.3 ReceiptAdvice received"),
                           agent=SUPPLIER_TRANSLATOR, current_state="OrderProblem" if kh["exceptions"] else "OrderDelivered")
         errors = [str(e) for e in sdc_schema.iter_errors(supplier)]
