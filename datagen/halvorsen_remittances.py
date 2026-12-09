@@ -27,6 +27,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from engine import Quantity  # noqa: E402
 from halvorsen import CURRENCY, HALVORSEN, KESTREL, money  # noqa: E402
 from shared import RETAILER_PAYMENTS as PAYMENT_SYSTEM, cuid_generator, record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 I = "Invoice Governed Record/Invoice/"
 N = "Credit Note Governed Record/Credit Note/"
@@ -109,7 +111,7 @@ def remittance(month: date, items: list[tuple[dict, dict, dict | None, dict | No
     })
     v = {k: val for k, val in v.items() if val is not None}
     when = f"{paid_on.isoformat()}T{rng.randint(9, 16):02d}:{rng.randint(0, 59):02d}:00"
-    xml = record("Remittance Advice", v, document_id=remittance_id, buyer=KESTREL["name"], when=when,
+    xml = records("Remittance Advice", v, document_id=remittance_id, buyer=KESTREL["name"], when=when,
                  source=(f"urn:kestrel:payment-run:{paid_on.year}-{paid_on.month:02d}", f"Payment run {paid_on.strftime('%B %Y')}", "The invoices due in the month, paid less the credit notes issued against them: " + ", ".join(paid_invoices)),
                  agent=PAYMENT_SYSTEM, current_state="OrderDelivered", instance_id=cuid_generator(rng), rng=rng)
     mh = {"remittance_id": remittance_id, "paid_on": paid_on.isoformat(), "month": paid_on.strftime("%Y-%m"), "invoices": paid_invoices,

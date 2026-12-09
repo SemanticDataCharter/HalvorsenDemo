@@ -16,7 +16,9 @@ from halvorsen_credit_notes import credit_note  # noqa: E402
 from halvorsen_invoices import generate_invoices  # noqa: E402
 from instance import read_tree  # noqa: E402
 from schema import DMLIB, Schema  # noqa: E402
-from shared import RETAILER_TRANSLATOR, record  # noqa: E402
+from shared import RETAILER_TRANSLATOR  # noqa: E402
+from records import flat, records  # noqa: E402
+from _records import RecordsSchema  # noqa: E402
 
 INDEX = os.path.join(ROOT, "settlement", "index.json")
 pytestmark = pytest.mark.skipif(not os.path.exists(INDEX), reason="no settlements issued yet (make settle)")
@@ -24,9 +26,7 @@ pytestmark = pytest.mark.skipif(not os.path.exists(INDEX), reason="no settlement
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    from sdcvalidator import build_xsd11_schema
-    return build_xsd11_schema(os.path.join(DMLIB, f"dm-{CREDIT_NOTE_CT}.xsd"),
-                              uri_mapper={"https://semanticdatacharter.com/ns/sdc4/sdc4.xsd": os.path.abspath(os.path.join(DMLIB, "sdc4.xsd"))}, validation="lax")
+    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +36,7 @@ def cases():
     rng = random.Random("halvorsen-2026:credit-notes")
     out = []
     for e in map(norm, json.load(open(INDEX, encoding="utf-8"))):
-        if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice":
+        if e["kind"] == "permit" and e["decision"] == "PERMIT" and e["model"] == "Receipt Advice Header":
             ih, iv, kh, kv = by_receipt[e["document_id"]]
             out.append((e, *credit_note(ih, iv, kh, kv, rng, source=(f"urn:vsl:receipt:{e['receipt_id']}", f"{e['receipt_id']}.json", "Settlement Receipt"))))
     return out
@@ -56,7 +56,7 @@ def test_the_credit_note_round_trips_as_a_conformant_ubl_credit_note(cases, sdc_
         ubl = write_credit_note(xml)
         assert not validate_ubl_credit_note(ubl), (ch["credit_note_id"], validate_ubl_credit_note(ubl)[:3])
         back = read_credit_note(ubl)
-        assert back == projected_credit_note(read_tree(xml, Schema.for_dm(CREDIT_NOTE_CT)).get(*CR).paths(CR))
-        again = record("Credit Note", back, document_id=ch["credit_note_id"], buyer=ch["seller"], when=f"{ch['issued']}T12:00:00",
+        assert back == projected_credit_note(flat(xml.document, xml))
+        again = records("Credit Note", back, document_id=ch["credit_note_id"], buyer=ch["seller"], when=f"{ch['issued']}T12:00:00",
                        source=(f"urn:halvorsen:credit-note:{ch['credit_note_id']}:ubl", f"{ch['credit_note_id']}.xml", "The UBL 2.3 CreditNote received"), agent=RETAILER_TRANSLATOR, current_state="OrderPaymentDue")
         assert not [str(x) for x in sdc_schema.iter_errors(again)] and write_credit_note(again) == ubl

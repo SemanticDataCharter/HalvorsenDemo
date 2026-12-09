@@ -41,8 +41,8 @@ class FakeClient:
 
 ORDER_1 = f'{SDC4}i-order0000000000000000001'
 ORDER_2 = f'{SDC4}i-order0000000000000000002'
-DM = f'{SDC4}dm-h8bttbt9afwzf9zs4jhae566'
-ORDER_ID = f'{SDC4}mc-wtnd4hzyrntlwtp4z3l1gcpr'
+DM = f'{SDC4}dm-h03uuodjmkqxq1cg6rck0qkd'   # Order Header 4.2.0
+ORDER_ID = f'{SDC4}mc-thr1w8p5qd3ql9iudhx4zhpc'
 
 
 class EntityGraphTests(SimpleTestCase):

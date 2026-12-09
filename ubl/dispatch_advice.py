@@ -72,8 +72,10 @@ def validate_ubl_dispatch(xml: str) -> list[str]:
 
 
 # ================================================================ writer
-def write_dispatch_advice(instance_xml: str) -> str:
-    tree = read_tree(instance_xml, Schema.for_dm(DISPATCH_CT))
+def write_dispatch_advice(instance_xml) -> str:
+    """The UBL document from its records (ubl.records.Records) or a whole-document record of the retired model."""
+    from records import view
+    tree = view('Despatch Advice', instance_xml, DISPATCH_CT)
     d = tree.get(*DR)
     assert d is not None, "no Dispatch Advice cluster in the instance"
     w = _DispatchWriter()

@@ -51,7 +51,8 @@ from profiles import two_models  # noqa: E402
 from order_response import read_order_response, validate_ubl_response, write_order_response  # noqa: E402
 from receipt_advice import read_receipt_advice, validate_ubl_receipt, write_receipt_advice  # noqa: E402
 from remittance_advice import read_remittance_advice, validate_ubl_remittance_advice, write_remittance_advice  # noqa: E402
-from shared import IMPORT_ROOT, RETAILER_TRANSLATOR, SUPPLIER_TRANSLATOR, cuid_generator, record, write_record  # noqa: E402
+from records import records, write_records  # noqa: E402
+from shared import IMPORT_ROOT, RETAILER_TRANSLATOR, SUPPLIER_TRANSLATOR  # noqa: E402
 
 ORDERS = int(os.environ.get("HALVORSEN_ORDERS", "52"))
 TORVALE_ORDERS = int(os.environ.get("TORVALE_ORDERS", "12"))
@@ -71,19 +72,16 @@ def exchange(directory: str, name: str, ubl: str) -> str:
 def main():
     import random
     t0 = time.time()
-    dirs = {name: os.path.join(IMPORT_ROOT, *parts) for name, parts in {
-        "retailer_orders": ("retailer", "order"), "supplier_orders": ("halvorsen", "order"),
-        "supplier_responses": ("halvorsen", "order_response"), "retailer_responses": ("retailer", "order_response"),
-        "supplier_dispatches": ("halvorsen", "despatch_advice"), "retailer_dispatches": ("retailer", "despatch_advice"),
-        "retailer_receipts": ("retailer", "receipt_advice"), "supplier_receipts": ("halvorsen", "receipt_advice"),
-        "supplier_invoices": ("halvorsen", "invoice"), "retailer_invoices": ("retailer", "invoice"),
-        "torvale_orders": ("torvale", "torvale_order"), "supplier_torvale_orders": ("halvorsen", "torvale_order"),
-        "supplier_credit_notes": ("halvorsen", "credit_note"), "retailer_credit_notes": ("retailer", "credit_note"),
-        "retailer_remittances": ("retailer", "remittance_advice"), "supplier_remittances": ("halvorsen", "remittance_advice"), "exchange": ("exchange",)}.items()}
-    for d in dirs.values():
-        os.makedirs(d, exist_ok=True)
-        for f in glob.glob(os.path.join(d, "*.xml")):
-            os.remove(f)
+    # each side's records go to one directory per record type (ubl.records.write_records); the exchange holds the UBL documents
+    sides = {name: os.path.join(IMPORT_ROOT, side) for name, side in {
+        "retailer_orders": "retailer", "supplier_orders": "halvorsen", "supplier_responses": "halvorsen", "retailer_responses": "retailer",
+        "supplier_dispatches": "halvorsen", "retailer_dispatches": "retailer", "retailer_receipts": "retailer", "supplier_receipts": "halvorsen",
+        "supplier_invoices": "halvorsen", "retailer_invoices": "retailer", "torvale_orders": "torvale", "supplier_torvale_orders": "halvorsen",
+        "supplier_credit_notes": "halvorsen", "retailer_credit_notes": "retailer", "retailer_remittances": "retailer", "supplier_remittances": "halvorsen"}.items()}
+    dirs = {"exchange": os.path.join(IMPORT_ROOT, "exchange")}
+    os.makedirs(dirs["exchange"], exist_ok=True)
+    for f in glob.glob(os.path.join(IMPORT_ROOT, "*", "*.xml")) + glob.glob(os.path.join(IMPORT_ROOT, "*", "*", "*.xml")):
+        os.remove(f)
     print("=" * 60)
     print(f"HalvorsenDemo generator: {ORDERS} orders, their responses, dispatch advices, receipt advices and invoices, seed {SEED!r}")
     print("=" * 60)
@@ -98,76 +96,77 @@ def main():
     n = 0; lapsed = 0; stale = 0; problems = 0; deposits = 0
     by_receipt = {}   # what the credit note of a settled deduction is written from
     invoices = []     # (invoice header, values) in order, for the payment runs
+    first_kestrel = None
     credit_by_invoice = {}
     for h, values, xml in generate(ORDERS, seed=SEED):
+        first_kestrel = first_kestrel or xml
         # 1. the retailer's order, the system of record; written out as a UBL Order; read in by the supplier
-        write_record(dirs["retailer_orders"], "order", xml, name=h["order_id"].lower())
+        write_records(sides["retailer_orders"], xml, name=h["order_id"].lower())
         ubl = write_order(xml)
         assert not validate_ubl(ubl), (h["order_id"], validate_ubl(ubl)[:2])
         received = read_order(exchange(dirs["exchange"], h["order_id"], ubl))
-        supplier_order = record("Order", received, instance_id=cuid_generator(idrng), document_id=h["order_id"], buyer=h["buyer"], when=f"{h['issued']}T{h['received_time']}",
+        supplier_order = records("Order", received, instance_ids=idrng, document_id=h["order_id"], buyer=h["buyer"], when=f"{h['issued']}T{h['received_time']}",
                                 source=(f"urn:kestrel:order:{h['order_id']}:ubl", f"{h['order_id']}.xml", "The UBL 2.3 Order received from Kestrel Mercantile"),
                                 agent=SUPPLIER_TRANSLATOR, current_state="OrderProcessing")
-        write_record(dirs["supplier_orders"], "order", supplier_order, name=h["order_id"].lower())
+        write_records(sides["supplier_orders"], supplier_order, name=h["order_id"].lower())
         # 2. the supplier's response, its system of record; written out as a UBL OrderResponse; read in by the retailer
         rh, rvalues, rxml = respond(h, values, rng)
-        write_record(dirs["supplier_responses"], "order_response", rxml, name=rh["response_id"].lower())
+        write_records(sides["supplier_responses"], rxml, name=rh["response_id"].lower())
         rubl = write_order_response(rxml)
         assert not validate_ubl_response(rubl), (rh["response_id"], validate_ubl_response(rubl)[:2])
         rreceived = read_order_response(exchange(dirs["exchange"], rh["response_id"], rubl))
-        retailer_response = record("Order Response", rreceived, instance_id=cuid_generator(idrng), document_id=rh["response_id"], buyer=rh["seller"], when=f"{rh['issued']}T{rng.randint(9, 17):02d}:{rng.randint(0, 59):02d}:00",
+        retailer_response = records("Order Response", rreceived, instance_ids=idrng, document_id=rh["response_id"], buyer=rh["seller"], when=f"{rh['issued']}T{rng.randint(9, 17):02d}:{rng.randint(0, 59):02d}:00",
                                    source=(f"urn:halvorsen:response:{rh['response_id']}:ubl", f"{rh['response_id']}.xml", "The UBL 2.3 OrderResponse received from Halvorsen Foods"),
                                    agent=RETAILER_TRANSLATOR, current_state="OrderProcessing")
-        write_record(dirs["retailer_responses"], "order_response", retailer_response, name=rh["response_id"].lower())
+        write_records(sides["retailer_responses"], retailer_response, name=rh["response_id"].lower())
         # 3. the supplier's dispatch advice, from its warehouse system; written out as a UBL DespatchAdvice; read in by the retailer
         dh, dvalues, dxml = dispatch(h, values, rh, rvalues, drng)
-        write_record(dirs["supplier_dispatches"], "despatch_advice", dxml, name=dh["dispatch_id"].lower())
+        write_records(sides["supplier_dispatches"], dxml, name=dh["dispatch_id"].lower())
         dubl = write_dispatch_advice(dxml)
         assert not validate_ubl_dispatch(dubl), (dh["dispatch_id"], validate_ubl_dispatch(dubl)[:2])
         dreceived = read_dispatch_advice(exchange(dirs["exchange"], dh["dispatch_id"], dubl))
-        retailer_dispatch = record("Despatch Advice", dreceived, instance_id=cuid_generator(idrng), document_id=dh["dispatch_id"], buyer=dh["seller"], when=f"{dh['issued']}T{drng.randint(16, 21):02d}:{drng.randint(0, 59):02d}:00",
+        retailer_dispatch = records("Despatch Advice", dreceived, instance_ids=idrng, document_id=dh["dispatch_id"], buyer=dh["seller"], when=f"{dh['issued']}T{drng.randint(16, 21):02d}:{drng.randint(0, 59):02d}:00",
                                    source=(f"urn:halvorsen:dispatch:{dh['dispatch_id']}:ubl", f"{dh['dispatch_id']}.xml", "The UBL 2.3 DespatchAdvice received from Halvorsen Foods"),
                                    agent=RETAILER_TRANSLATOR, current_state="OrderInTransit")
-        write_record(dirs["retailer_dispatches"], "despatch_advice", retailer_dispatch, name=dh["dispatch_id"].lower())
+        write_records(sides["retailer_dispatches"], retailer_dispatch, name=dh["dispatch_id"].lower())
         # 4. the retailer's receipt advice, from its receiving system, every unit checked on the receipt date; written out as a UBL ReceiptAdvice; read in by the supplier
         kh, kvalues, kxml = receive(h, values, dh, dvalues, krng)
-        write_record(dirs["retailer_receipts"], "receipt_advice", kxml, name=kh["receipt_id"].lower())
+        write_records(sides["retailer_receipts"], kxml, name=kh["receipt_id"].lower())
         kubl = write_receipt_advice(kxml)
         assert not validate_ubl_receipt(kubl), (kh["receipt_id"], validate_ubl_receipt(kubl)[:2])
         kreceived = read_receipt_advice(exchange(dirs["exchange"], kh["receipt_id"], kubl))
-        supplier_receipt = record("Receipt Advice", kreceived, instance_id=cuid_generator(idrng), document_id=kh["receipt_id"], buyer=kh["buyer"], when=f"{kh['received']}T{krng.randint(17, 21):02d}:{krng.randint(0, 59):02d}:00",
+        supplier_receipt = records("Receipt Advice", kreceived, instance_ids=idrng, document_id=kh["receipt_id"], buyer=kh["buyer"], when=f"{kh['received']}T{krng.randint(17, 21):02d}:{krng.randint(0, 59):02d}:00",
                                   source=(f"urn:kestrel:receipt:{kh['receipt_id']}:ubl", f"{kh['receipt_id']}.xml", "The UBL 2.3 ReceiptAdvice received from Kestrel Mercantile"),
                                   agent=SUPPLIER_TRANSLATOR, current_state="OrderProblem" if kh["exceptions"] else "OrderDelivered")
-        write_record(dirs["supplier_receipts"], "receipt_advice", supplier_receipt, name=kh["receipt_id"].lower())
+        write_records(sides["supplier_receipts"], supplier_receipt, name=kh["receipt_id"].lower())
         # 5. the supplier's invoice, from its billing system, for what the receipt says arrived; written out as a UBL Invoice; read in by the retailer
         ih, ivalues, ixml = invoice(h, values, rh, rvalues, dh, kh, kvalues, irng)
-        write_record(dirs["supplier_invoices"], "invoice", ixml, name=ih["invoice_id"].lower())
+        write_records(sides["supplier_invoices"], ixml, name=ih["invoice_id"].lower())
         iubl = write_invoice(ixml)
         assert not validate_ubl_invoice(iubl), (ih["invoice_id"], validate_ubl_invoice(iubl)[:2])
         ireceived = read_invoice(exchange(dirs["exchange"], ih["invoice_id"], iubl))
-        retailer_invoice = record("Invoice", ireceived, instance_id=cuid_generator(idrng), document_id=ih["invoice_id"], buyer=ih["seller"], when=f"{ih['issued']}T{irng.randint(17, 21):02d}:{irng.randint(0, 59):02d}:00",
+        retailer_invoice = records("Invoice", ireceived, instance_ids=idrng, document_id=ih["invoice_id"], buyer=ih["seller"], when=f"{ih['issued']}T{irng.randint(17, 21):02d}:{irng.randint(0, 59):02d}:00",
                                   source=(f"urn:halvorsen:invoice:{ih['invoice_id']}:ubl", f"{ih['invoice_id']}.xml", "The UBL 2.3 Invoice received from Halvorsen Foods"),
                                   agent=RETAILER_TRANSLATOR, current_state="OrderPaymentDue")
-        write_record(dirs["retailer_invoices"], "invoice", retailer_invoice, name=ih["invoice_id"].lower())
+        write_records(sides["retailer_invoices"], retailer_invoice, name=ih["invoice_id"].lower())
         lapsed += dh["pallet_lapses"]; stale += dh["pack_stale"]; problems += bool(kh["exceptions"]); deposits += ih["kind"] == "deposit"
         by_receipt[kh["receipt_id"]] = (ih, ivalues, kh, kvalues)
         invoices.append((ih, ivalues))
         n += 1
     # 6. the second retailer: Torvale Markets orders monthly under its own profile of the same components; its record is written
     #    as a UBL 2.3 Order (the requirements in UBL's own places) and read by the supplier's translator into the Torvale Order model
-    first_kestrel = first_torvale = None
+    first_torvale = None
     for th, tvalues, txml in generate_torvale(TORVALE_ORDERS, seed=SEED + ":torvale"):
-        write_record(dirs["torvale_orders"], "torvale_order", txml, name=th["order_id"].lower())
+        write_records(sides["torvale_orders"], txml, name=th["order_id"].lower())
         tubl = write_order(txml)
         assert not validate_ubl(tubl), (th["order_id"], validate_ubl(tubl)[:2])
         treceived = read_order(exchange(dirs["exchange"], th["order_id"], tubl), TORVALE)
-        supplier_torvale = record("Torvale Order", treceived, instance_id=cuid_generator(idrng), document_id=th["order_id"], buyer=th["buyer"], when=f"{th['issued']}T{trng.randint(9, 17):02d}:{trng.randint(0, 59):02d}:00",
+        supplier_torvale = records("Torvale Order", treceived, instance_ids=idrng, document_id=th["order_id"], buyer=th["buyer"], when=f"{th['issued']}T{trng.randint(9, 17):02d}:{trng.randint(0, 59):02d}:00",
                                   source=(f"urn:torvale:order:{th['order_id']}:ubl", f"{th['order_id']}.xml", "The UBL 2.3 Order received from Torvale Markets"),
                                   agent=SUPPLIER_TRANSLATOR, current_state="OrderProcessing")
-        write_record(dirs["supplier_torvale_orders"], "torvale_order", supplier_torvale, name=th["order_id"].lower())
+        write_records(sides["supplier_torvale_orders"], supplier_torvale, name=th["order_id"].lower())
         first_torvale = first_torvale or txml
     # 7. the same order under two models: the first order of each retailer, each as its own document, read into both models
-    first_kestrel = open(sorted(glob.glob(os.path.join(dirs["retailer_orders"], "*.xml")))[0], encoding="utf-8").read()
     exhibit = two_models(first_kestrel, first_torvale)
     os.makedirs(PROFILES_DIR, exist_ok=True)
     with open(os.path.join(PROFILES_DIR, "exhibit.json"), "w", encoding="utf-8") as f:
@@ -184,19 +183,19 @@ def main():
     from settled import index as settlement_index  # noqa: E402
     credited = 0
     for entry in map(norm, settlement_index()):
-        if entry["kind"] != "permit" or entry["decision"] != "PERMIT" or entry["model"] != "Receipt Advice" or entry["document_id"] not in by_receipt:
+        if entry["kind"] != "permit" or entry["decision"] != "PERMIT" or entry["model"] != "Receipt Advice Header" or entry["document_id"] not in by_receipt:
             continue
         ih, iv, kh, kv = by_receipt[entry["document_id"]]
         receipt_urn = f"urn:vsl:receipt:{entry['receipt_id']}"
         ch, cv, cxml = credit_note(ih, iv, kh, kv, crng, source=(receipt_urn, f"{entry['receipt_id']}.json", f"Settlement Receipt {entry['receipt_id']}: the deduction on {entry['document_id']} agreed, {entry['from_state']} to {entry['target_state']}"))
-        write_record(dirs["supplier_credit_notes"], "credit_note", cxml, name=ch["credit_note_id"].lower())
+        write_records(sides["supplier_credit_notes"], cxml, name=ch["credit_note_id"].lower())
         cubl = write_credit_note(cxml)
         assert not validate_ubl_credit_note(cubl), (ch["credit_note_id"], validate_ubl_credit_note(cubl)[:2])
         creceived = read_credit_note(exchange(dirs["exchange"], ch["credit_note_id"], cubl))
-        retailer_credit_note = record("Credit Note", creceived, instance_id=cuid_generator(idrng), document_id=ch["credit_note_id"], buyer=ch["seller"], when=f"{ch['issued']}T{crng.randint(9, 17):02d}:{crng.randint(0, 59):02d}:00",
+        retailer_credit_note = records("Credit Note", creceived, instance_ids=idrng, document_id=ch["credit_note_id"], buyer=ch["seller"], when=f"{ch['issued']}T{crng.randint(9, 17):02d}:{crng.randint(0, 59):02d}:00",
                                       source=(f"urn:halvorsen:credit-note:{ch['credit_note_id']}:ubl", f"{ch['credit_note_id']}.xml", "The UBL 2.3 CreditNote received from Halvorsen Foods"),
                                       agent=RETAILER_TRANSLATOR, current_state="OrderPaymentDue")
-        write_record(dirs["retailer_credit_notes"], "credit_note", retailer_credit_note, name=ch["credit_note_id"].lower())
+        write_records(sides["retailer_credit_notes"], retailer_credit_note, name=ch["credit_note_id"].lower())
         credit_by_invoice[ch["invoice_id"]] = (ch, cv)
         credited += 1
     # 10. the payment, stated: the retailer's payment system pays the invoices due in each month on its last day, each less the
@@ -205,17 +204,18 @@ def main():
     runs = 0
     for seq, (month, items) in enumerate(payment_runs(pairs), start=1):
         mh, mv, mxml = remittance(month, items, seq, rrng)
-        write_record(dirs["retailer_remittances"], "remittance_advice", mxml, name=mh["remittance_id"].lower())
+        write_records(sides["retailer_remittances"], mxml, name=mh["remittance_id"].lower())
         mubl = write_remittance_advice(mxml)
         assert not validate_ubl_remittance_advice(mubl), (mh["remittance_id"], validate_ubl_remittance_advice(mubl)[:2])
         mreceived = read_remittance_advice(exchange(dirs["exchange"], mh["remittance_id"], mubl))
-        supplier_remittance = record("Remittance Advice", mreceived, instance_id=cuid_generator(idrng), document_id=mh["remittance_id"], buyer=mh["payer"], when=f"{mh['paid_on']}T{rrng.randint(9, 17):02d}:{rrng.randint(0, 59):02d}:00",
+        supplier_remittance = records("Remittance Advice", mreceived, instance_ids=idrng, document_id=mh["remittance_id"], buyer=mh["payer"], when=f"{mh['paid_on']}T{rrng.randint(9, 17):02d}:{rrng.randint(0, 59):02d}:00",
                                      source=(f"urn:kestrel:remittance:{mh['remittance_id']}:ubl", f"{mh['remittance_id']}.xml", "The UBL 2.3 RemittanceAdvice received from Kestrel Mercantile"),
                                      agent=SUPPLIER_TRANSLATOR, current_state="OrderDelivered")
-        write_record(dirs["supplier_remittances"], "remittance_advice", supplier_remittance, name=mh["remittance_id"].lower())
+        write_records(sides["supplier_remittances"], supplier_remittance, name=mh["remittance_id"].lower())
         runs += 1
-    for name, d in dirs.items():
-        print(f"  {name:<20} {len(glob.glob(os.path.join(d, '*.xml'))):>6,}   {d}")
+    for d in sorted(glob.glob(os.path.join(IMPORT_ROOT, "*", "*"))) + [dirs["exchange"]]:
+        if os.path.isdir(d):
+            print(f"  {os.path.relpath(d, IMPORT_ROOT):<40} {len(glob.glob(os.path.join(d, '*.xml'))):>6,}")
     print(f"  {n} orders; {lapsed} dispatches with a pallet identifier that lapses on the day of dispatch; {stale} packed to the replaced pack specification; {problems} receipts in OrderProblem; {deposits} invoices with a deposit deducted; {settled} settled records from the Receipts held ({unmatched} not matching); {TORVALE_ORDERS} Torvale orders under the second profile, the exhibit in profiles/exhibit.json; {credited} credit notes for the deductions the Receipts permitted; {runs} payment runs, every invoice paid less its credit note")
     print(f"Completed in {time.time() - t0:.1f}s")
 

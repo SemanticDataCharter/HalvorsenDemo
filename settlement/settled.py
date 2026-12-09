@@ -1,7 +1,8 @@
 """
-The settled records: for every PERMIT Receipt in settlement/, a new record of the same document in the state the
-settlement reached, whose provenance names the Receipt: a receipt advice in the retailer's store, or the Torvale
-order in the supplier's.
+The settled records: for every PERMIT Receipt in settlement/, a new header record of the same document in the state
+the settlement reached, whose provenance names the Receipt: a receipt advice's header in the retailer's store, or the
+Torvale order's header in the supplier's. The document's lines and handling units are not re-written: they are
+chained to the header by the document's identifier, and the Receipt names the header (4.2.0, PRD D2).
 
 A Receipt names the record it settled by the hash of its bytes. The generator is deterministic, so the
 bytes it writes at `make generate` are the bytes the issuer signed; this module checks that before it
@@ -26,12 +27,9 @@ sys.path.insert(0, str(ROOT / "ubl"))
 sys.path.insert(0, str(HERE))
 from entries import norm  # noqa: E402
 from instance import read_tree  # noqa: E402
-from order import TORVALE  # noqa: E402
-from receipt_advice import KR, RECEIPT_CT  # noqa: E402
+from records import app_label  # noqa: E402
 from schema import Schema  # noqa: E402
 from shared import LIBRARY_VERSION, cuid_generator, record, write_record  # noqa: E402
-
-ROOTS = {RECEIPT_CT: KR, TORVALE.ct: TORVALE.root}
 
 
 def settlement_agent(system: str, name: str) -> tuple[str, str, str]:
@@ -57,7 +55,7 @@ def write_settled_records(import_root: str) -> tuple[int, int]:
             continue
         receipt = json.loads((HERE / "receipts" / f"{entry['receipt_id']}.json").read_text(encoding="utf-8"))
         text = path.read_text(encoding="utf-8")
-        root = ROOTS[entry["model_ct"]]
+        root = (f"{entry['model']} Governed Record", entry["model"])   # the header record the Receipt names
         values = read_tree(text, Schema.for_dm(entry["model_ct"])).get(*root).paths(root)
         did = entry["document_id"]
         when = receipt["timestamp"][:19]
@@ -65,9 +63,10 @@ def write_settled_records(import_root: str) -> tuple[int, int]:
                      source=(f"urn:vsl:receipt:{receipt['receipt_id']}", f"{receipt['receipt_id']}.json",
                              f"Settlement Receipt {receipt['receipt_id']}: governance {receipt['governance']['decision']} for {entry['from_state']} to {entry['target_state']}, "
                              f"condition {receipt['settlement']['condition_hash'][:16]}, payload {receipt['payload_hash'][:16]}, {len(receipt['settlement'].get('triggers', []))} triggers"),
-                     agent=settlement_agent(*entry["agent"]), current_state=entry["target_state"], instance_id=cuid_generator(random.Random(receipt["receipt_id"])))
+                     agent=settlement_agent(*entry["agent"]), current_state=entry["target_state"], instance_id=cuid_generator(random.Random(receipt["receipt_id"])),
+                     document=entry["document"])
         # a Receipt chained onto an earlier one settles that one's settled record, so its own needs a name of its own
-        write_record(directory, entry["record_dir"].rsplit("/", 1)[-1], xml, name=entry.get("settled_name") or f"{did.lower()}-settled")
+        write_record(directory, app_label(entry["model"]), xml, name=entry.get("settled_name") or f"{did.lower()}-settled")
         written += 1
     return written, skipped
 

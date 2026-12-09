@@ -26,6 +26,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
 from engine import Quantity  # noqa: E402
 from shared import RETAILER_SYSTEM, cuid_generator, record, write_record  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ubl"))
+from records import records  # noqa: E402  - a document as its header, line and handling-unit records
 
 O = "Order Governed Record/Order/"
 CURRENCY = "USD"
@@ -203,7 +205,7 @@ def generate(orders: int, seed: str = "halvorsen-2026", year: int = 2026):
         values, h = order_values(n, rng, year)
         when = f"{h['issued']}T{rng.randint(7, 17):02d}:{rng.randint(0, 59):02d}:00"
         h["received_time"] = f"{rng.randint(8, 18):02d}:{rng.randint(0, 59):02d}:00"   # when the supplier's translator read the document
-        xml = record("Order", values, document_id=h["order_id"], buyer=h["buyer"], when=when,
+        xml = records("Order", values, document_id=h["order_id"], buyer=h["buyer"], when=when,
                      source=(f"urn:kestrel:order:{h['order_id']}:ubl", f"{h['order_id']}.xml", "The UBL 2.3 Order written from this record for the supplier"),
                      agent=RETAILER_SYSTEM, instance_id=cuid_generator(rng), rng=rng)
         yield h, values, xml

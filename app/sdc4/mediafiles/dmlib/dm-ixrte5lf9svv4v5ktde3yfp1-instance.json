@@ -1,0 +1,831 @@
+{
+  "@context": "https://semanticdatacharter.com/ns/sdc4/",
+  "dm_id": "ixrte5lf9svv4v5ktde3yfp1",
+  "dm_type": "dm-ixrte5lf9svv4v5ktde3yfp1",
+  "metadata": {
+    "dm_language": "en-US",
+    "dm_label": "Received Handling Unit 4.2.0",
+    "dm_encoding": "utf-8",
+    "instance_id": "zjb4lsqgs119vwb74z0wea05",
+    "instance_version": "1.0",
+    "creation_timestamp": "2026-12-08T18:51:32.204817",
+    "current_state": ""
+  },
+  "data": {
+    "component_id": "qmx5pj7397tj3ia7xlaajgn3",
+    "label": "Received Handling Unit Governed Record",
+    "type": "Cluster",
+    "description": "A received handling unit record. The governed record: the unit and the chain that places it, the PROV activity and agent, the document received as the PROV entity the activity used, and the audit event from the ProvGov library by identifier. Members: Received Handling Unit; prov-activity (Provgov); prov-agent (Provgov); prov-entity (Provgov); audit-event (Provgov).",
+    "items": [
+      {
+        "component_id": "xdi5zn4v7qusx3sxuevhn0pz",
+        "label": "Audit Event",
+        "type": "Cluster",
+        "description": "A logged access or custody event as data: what was done, by whom, on what, with what outcome and for what purpose. The audit-only case of sdc5 issue 002; state-changing operations are workflow transitions.",
+        "items": [
+          {
+            "component_id": "lbz0n3t5ggbamot6ktib1vd0",
+            "label": "Audit Agent Reference",
+            "type": "XdString",
+            "description": "The acting agent (FHIR AuditEvent.agent.who). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "dl72d4nnlio02iw0arfyf8b8",
+            "label": "Audit Entity Reference",
+            "type": "XdString",
+            "description": "The entity the event concerns (FHIR AuditEvent.entity.what). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "wajedlimje6qywslsmgjf7yu",
+            "label": "Audit Event Identifier",
+            "type": "XdString",
+            "description": "The identifier of the audit event.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "qu30uaogycv7p18tb58alubk",
+            "label": "Data Subject Reference",
+            "type": "XdString",
+            "description": "The data subject or patient the event concerns (FHIR AuditEvent.patient; SDC DM.subject). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lgam25khvx0jgajxrp2nc5mv",
+            "label": "On Behalf Of Reference",
+            "type": "XdString",
+            "description": "The party on whose behalf the agent acted (FHIR agent.onBehalfOf; prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "cdbzc0blnnj8q2bjxrk5zz5c",
+            "label": "System Identifier",
+            "type": "XdString",
+            "description": "The system that handled the item (FHIR AuditEvent.source.observer; SDC AuditType.system-id).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "eh0rrl3vu0lppj2gsx75bdz2",
+            "label": "System Location Name",
+            "type": "XdString",
+            "description": "The site or facility that handled the item (FHIR AuditEvent.agent.location; prov:atLocation).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "o77vwg7rktjazt7tdxhx7juk",
+            "label": "Audit Event Action",
+            "type": "XdToken",
+            "description": "The operation performed in a logged access event (FHIR AuditEvent.action). Read and Execute change no state and are audit facts, not workflow moves.",
+            "value": "U",
+            "constraints": {
+              "enumerations": [
+                "C",
+                "R",
+                "U",
+                "D",
+                "E"
+              ]
+            }
+          },
+          {
+            "component_id": "orfh3fk40nv9ofmsosafgp1v",
+            "label": "Audit Event Outcome",
+            "type": "XdToken",
+            "description": "The result of an audited event (FHIR AuditEvent.outcome).",
+            "value": "8",
+            "constraints": {
+              "enumerations": [
+                "0",
+                "4",
+                "8",
+                "12"
+              ]
+            }
+          },
+          {
+            "component_id": "x5axon2x8uymw61i9npwjry9",
+            "label": "Confidentiality",
+            "type": "XdToken",
+            "description": "The level of protection the information requires (HL7 v3 Confidentiality). At assembly the value populates a component's act tag.",
+            "value": "V",
+            "constraints": {
+              "enumerations": [
+                "U",
+                "L",
+                "M",
+                "N",
+                "R",
+                "V"
+              ]
+            }
+          },
+          {
+            "component_id": "z8khthbfgqvxxc6jkp6r9mdl",
+            "label": "Provenance Agent Type",
+            "type": "XdToken",
+            "description": "The functional role of an agent in an activity (FHIR Provenance.agent.type).",
+            "value": "verifier",
+            "constraints": {
+              "enumerations": [
+                "enterer",
+                "performer",
+                "author",
+                "editor",
+                "verifier",
+                "legal",
+                "attester",
+                "informant",
+                "custodian",
+                "transmitter",
+                "assembler",
+                "transformer",
+                "composer"
+              ]
+            }
+          },
+          {
+            "component_id": "q1dmrnj9tdcoxcvjd0348mpr",
+            "label": "Purpose of Use",
+            "type": "XdToken",
+            "description": "Why the information was used (HL7 v3 ActReason purpose of use). Activity context, not an access-control tag.",
+            "value": "HLEGAL",
+            "constraints": {
+              "enumerations": [
+                "TREAT",
+                "ETREAT",
+                "COC",
+                "HPAYMT",
+                "HOPERAT",
+                "HRESCH",
+                "CLINTRCH",
+                "PUBHLTH",
+                "PATRQT",
+                "HLEGAL",
+                "HMARKT"
+              ]
+            }
+          },
+          {
+            "component_id": "xhwniq5a43lg0f3e8yu7bydv",
+            "label": "Audit Recorded At",
+            "type": "XdTemporal",
+            "description": "When the audit event was recorded (FHIR AuditEvent.recorded).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "u6vp5b222b9jcd63wovly6rj",
+        "label": "PROV Activity",
+        "type": "Cluster",
+        "description": "A PROV activity: what it was, when it ran, its status, and the entities, activities, agent and plan it relates to.",
+        "items": [
+          {
+            "component_id": "urbto5aks1vceh8evrhzziep",
+            "label": "Activity Description",
+            "type": "XdString",
+            "description": "A description of what the activity does and why.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "yfhcn4ujfgqko6zd1j0iodjz",
+            "label": "Activity Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV activity: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "xtl5i6u2xoz0f2eelyv5rmg0",
+            "label": "Activity Label",
+            "type": "XdString",
+            "description": "A human-readable label for a PROV activity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ap28gmkpaudhgotuoug0ufzv",
+            "label": "Activity Location",
+            "type": "XdString",
+            "description": "Where the activity took place (prov:atLocation), as text.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "rroiv41j2gljpn25ivl25i02",
+            "label": "Activity Type",
+            "type": "XdString",
+            "description": "The kind of activity, in the vocabulary of the domain (prov:type).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ithawno454b9s0icatoz70kg",
+            "label": "Error Message",
+            "type": "XdString",
+            "description": "The error the activity reported, if it failed.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "y6gmgdstub2r1k1rm565awtk",
+            "label": "Had Plan Reference",
+            "type": "XdString",
+            "description": "The plan the activity followed (prov:hadPlan). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "vutnulo7rwl7cjvmbj1adprz",
+            "label": "Used Entity Reference",
+            "type": "XdString",
+            "description": "An entity the activity used (prov:used). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "e81q10qaepnka2jia3apted1",
+            "label": "Was Associated With Reference",
+            "type": "XdString",
+            "description": "The agent associated with the activity (prov:wasAssociatedWith). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "vebq05x1azwstngz1fiuipxe",
+            "label": "Was Ended By Reference",
+            "type": "XdString",
+            "description": "The entity that ended the activity (prov:wasEndedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "xuup8sfy7ed8noq4ilzsdzql",
+            "label": "Was Informed By Reference",
+            "type": "XdString",
+            "description": "An activity that informed this one (prov:wasInformedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "z6b6bm8vwva4qxaylwunz5im",
+            "label": "Was Started By Reference",
+            "type": "XdString",
+            "description": "The entity that started the activity (prov:wasStartedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lt8gq0d1x5bdff7zrs7zz4ew",
+            "label": "Activity Status",
+            "type": "XdToken",
+            "description": "The state of an activity, from the Data Privacy Vocabulary activity status concepts.",
+            "value": "ActivityProposed",
+            "constraints": {
+              "enumerations": [
+                "ActivityProposed",
+                "ActivityPlanned",
+                "ActivityOngoing",
+                "ActivityHalted",
+                "ActivityCompleted",
+                "ActivityNotCompleted"
+              ]
+            }
+          },
+          {
+            "component_id": "fwffccxv8esthcgff02lf1z3",
+            "label": "Ended At",
+            "type": "XdTemporal",
+            "description": "When the activity ended (prov:endedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          },
+          {
+            "component_id": "jzo85vycye8l4vdshgrgpbm1",
+            "label": "Started At",
+            "type": "XdTemporal",
+            "description": "When the activity started (prov:startedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "s7h1g0a5mndprwfk38ypflwu",
+        "label": "PROV Agent",
+        "type": "Cluster",
+        "description": "A PROV agent: a person, organization or software agent, with its identity, contact and delegation.",
+        "items": [
+          {
+            "component_id": "g59d6kmh6yzt1o2ljjbwd1m1",
+            "label": "Acted On Behalf Of Reference",
+            "type": "XdString",
+            "description": "The agent on whose behalf this agent acted (prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "lhttl1j5dijqwitqrsiwf3n2",
+            "label": "Agent Description",
+            "type": "XdString",
+            "description": "A description of the agent and its responsibilities.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "bvxa7u1gx89nrlyjl4l0x4rb",
+            "label": "Agent Email",
+            "type": "XdString",
+            "description": "The agent's email address (foaf:mbox).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "e2oitaxu8qmc3tmv354ytkz7",
+            "label": "Agent Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV agent: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "zgnshka17odaq1oroprf59uq",
+            "label": "Agent Name",
+            "type": "XdString",
+            "description": "The name of the agent (foaf:name).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "diazzuoyvp2ahyt34za2oct8",
+            "label": "Agent Organization Name",
+            "type": "XdString",
+            "description": "The organization the agent belongs to or is.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "z11a8fxljsa85hl9vya7oxds",
+            "label": "Software Name",
+            "type": "XdString",
+            "description": "The name of a software agent.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "tyqb17v2attbuu35cvpd07vy",
+            "label": "Software Version",
+            "type": "XdString",
+            "description": "The version of a software agent.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 60
+            }
+          },
+          {
+            "component_id": "qnu4571wlhiqe1w451vjqix2",
+            "label": "PROV Agent Type",
+            "type": "XdToken",
+            "description": "The kind of PROV agent: person, organization or software agent.",
+            "value": "Organization",
+            "constraints": {
+              "enumerations": [
+                "Person",
+                "Organization",
+                "SoftwareAgent"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "component_id": "dltz1k3pbo4kr1q5af4x1rve",
+        "label": "PROV Entity",
+        "type": "Cluster",
+        "description": "A PROV entity: what it is, its value and location, when it was generated and invalidated, and the entities, activity and agent it relates to.",
+        "items": [
+          {
+            "component_id": "q287pmgxn4ygobkbh1wcev9g",
+            "label": "Entity Description",
+            "type": "XdString",
+            "description": "A description of a PROV entity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "yes677e94e1eiv1nwlx17m31",
+            "label": "Entity Identifier",
+            "type": "XdString",
+            "description": "The identifier of a PROV entity: a URI or another globally unique identifier.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "e7khcmjdtfyoodwedqo7l40w",
+            "label": "Entity Label",
+            "type": "XdString",
+            "description": "A human-readable label for a PROV entity.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "ejepwousbt51jztcyj82ot8f",
+            "label": "Entity Location",
+            "type": "XdString",
+            "description": "Where a PROV entity is (prov:atLocation), as text.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 255
+            }
+          },
+          {
+            "component_id": "m6vgb61t22i8o3920xxf07uc",
+            "label": "Entity Value",
+            "type": "XdString",
+            "description": "The value of a PROV entity, or a reference to where its content can be found (prov:value).",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 4000
+            }
+          },
+          {
+            "component_id": "cu2zk746kf1dr6jyksz8qqji",
+            "label": "Had Primary Source Reference",
+            "type": "XdString",
+            "description": "The primary source of this entity (prov:hadPrimarySource). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "oa9ri67mkfd2nnk9gqh1q7d0",
+            "label": "Was Attributed To Reference",
+            "type": "XdString",
+            "description": "The agent this entity is attributed to (prov:wasAttributedTo). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "s8glan51q6x9dcug4s5oltac",
+            "label": "Was Derived From Reference",
+            "type": "XdString",
+            "description": "The entity this entity was derived from (prov:wasDerivedFrom). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "oz59t7nut6zzmunszsky27j4",
+            "label": "Was Generated By Reference",
+            "type": "XdString",
+            "description": "The activity that generated this entity (prov:wasGeneratedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "mb9j6ajcjhkvcnok0sronarx",
+            "label": "Was Invalidated By Reference",
+            "type": "XdString",
+            "description": "The activity that invalidated this entity (prov:wasInvalidatedBy). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "bx666qlerasl4b5apel9l5u6",
+            "label": "Was Quoted From Reference",
+            "type": "XdString",
+            "description": "The entity this entity quotes (prov:wasQuotedFrom). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "uqeh9hkwd3a9ty77n1gvopxg",
+            "label": "Was Revision Of Reference",
+            "type": "XdString",
+            "description": "The entity this entity revises (prov:wasRevisionOf). Holds the IRI of the referenced thing.",
+            "value": "DefaultString",
+            "constraints": {
+              "max_length": 2000
+            }
+          },
+          {
+            "component_id": "quojfccbkk4sp20pdk76vsgn",
+            "label": "PROV Derivation Type",
+            "type": "XdToken",
+            "description": "How one entity was derived from another: a general derivation, a revision, a quotation or a primary source.",
+            "value": "Derivation",
+            "constraints": {
+              "enumerations": [
+                "Derivation",
+                "Revision",
+                "Quotation",
+                "PrimarySource"
+              ]
+            }
+          },
+          {
+            "component_id": "nl0mwmfibpkq2gbworew99fb",
+            "label": "PROV Entity Type",
+            "type": "XdToken",
+            "description": "The kind of PROV entity: a plain entity, a collection, an empty collection, a bundle or a plan.",
+            "value": "Bundle",
+            "constraints": {
+              "enumerations": [
+                "Entity",
+                "Collection",
+                "EmptyCollection",
+                "Bundle",
+                "Plan"
+              ]
+            }
+          },
+          {
+            "component_id": "luytlavs40g71vp1hsf12ve0",
+            "label": "Generated At",
+            "type": "XdTemporal",
+            "description": "When the entity was generated (prov:generatedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          },
+          {
+            "component_id": "yej7nef77lfjfljpm36w5fx7",
+            "label": "Invalidated At",
+            "type": "XdTemporal",
+            "description": "When the entity ceased to be usable (prov:invalidatedAtTime).",
+            "value": "2024-01-01T00:00:00"
+          }
+        ]
+      },
+      {
+        "component_id": "jz8wplq1snqfskmlzs3jlw85",
+        "label": "Received Handling Unit",
+        "type": "Cluster",
+        "description": "One handling unit of a receipt advice's shipment, as a record of its own: the document identifier and the sequence that place it, and the unit as UBL defines it. Members: Document ID; Sequence In Parent; Received Handling Unit. Required: Document ID; Sequence In Parent; Received Handling Unit.",
+        "items": [
+          {
+            "component_id": "ai1bibkyo0l3d22a17ybj3xj",
+            "label": "Document ID",
+            "type": "XdString",
+            "description": "The identifier of the document a line or a handling unit belongs to, as the document's header carries it (the order, invoice, despatch advice or other document identifier): the chain by which a reader reassembles a document from its header record and its line records.",
+            "value": "DefaultString",
+            "constraints": {
+              "min_length": 1,
+              "max_length": 100
+            }
+          },
+          {
+            "component_id": "k4ro846xghuknbc78bwidkoq",
+            "label": "Sequence In Parent",
+            "type": "XdCount",
+            "description": "The position of this record among its siblings under its document, counting from 1, in the order the document carries them: the identity of a part UBL gives no identifier of its own (a handling unit of a shipment).",
+            "value": 66,
+            "units": {
+              "label": "Items",
+              "value": "Default : Items"
+            }
+          },
+          {
+            "component_id": "bne7rbl5hoo886hsm0zmrqux",
+            "label": "Received Handling Unit",
+            "type": "Cluster",
+            "description": "One unit of the shipment as received: its serial shipping container code, the pallet identifier and validity period as the despatch advice stated them, when it was received, whether the identifier was valid that day, the pack specification version it was packed to, the version in force that day, whether the two agree, and the receiver's decision with its exception. The notice's two facts, held against the receipt date. Members: Transport Handling Unit ID; Pallet Identification; Received Date; Received Time; Pallet ID Valid on Receipt; Pack Specification Version; Pack Specification in Force; Pack Specification Compliant; Receiving Condition; Exception Description.",
+            "items": [
+              {
+                "component_id": "wrnl8gyzup8j3i8s00oh9n8y",
+                "label": "Pack Specification Compliant",
+                "type": "XdBoolean",
+                "description": "Whether the version the unit was packed to is the version in force on the date it was received.",
+                "value": true,
+                "constraints": {
+                  "true_values": [
+                    "true"
+                  ],
+                  "false_values": [
+                    "false"
+                  ]
+                }
+              },
+              {
+                "component_id": "o4tzku1fyzr7n78h4p64mvnx",
+                "label": "Pallet ID Valid on Receipt",
+                "type": "XdBoolean",
+                "description": "Whether the pallet identifier the despatch advice stated was within its validity period on the date the unit was received.",
+                "value": true,
+                "constraints": {
+                  "true_values": [
+                    "true"
+                  ],
+                  "false_values": [
+                    "false"
+                  ]
+                }
+              },
+              {
+                "component_id": "o7r5owhb0cttxg1au8yx25xq",
+                "label": "Exception Description",
+                "type": "XdString",
+                "description": "The exception the receiver raised on the unit, as text: what was found, and against which rule.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 1000
+                }
+              },
+              {
+                "component_id": "snrk1kq42pk5wfxfm7ld7ca6",
+                "label": "Pack Specification in Force",
+                "type": "XdString",
+                "description": "The version of the receiver's pack specification in force on the date the unit was received, as the receiver publishes it.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 100
+                }
+              },
+              {
+                "component_id": "e0zwi2ve986taa3bs5os4t0f",
+                "label": "Pack Specification Version",
+                "type": "XdString",
+                "description": "The version of the receiver's pack specification the unit was packed to, as the receiver publishes it.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 1,
+                  "max_length": 100
+                }
+              },
+              {
+                "component_id": "z17vx93w20qy47e5tw9uyg07",
+                "label": "Transport Handling Unit ID",
+                "type": "XdString",
+                "description": "The identifier of the transport handling unit: GS1's Serial Shipping Container Code, eighteen digits with the check digit last.",
+                "value": "DefaultString",
+                "constraints": {
+                  "min_length": 18,
+                  "max_length": 18
+                }
+              },
+              {
+                "component_id": "dmuobrd4i28u9973ci9f2p2q",
+                "label": "Receiving Condition",
+                "type": "XdToken",
+                "description": "What the receiver decided for the unit: accepted, accepted with an exception the description states, or refused. UBL carries a unit's status as a condition code; these are this library's values.",
+                "value": "Accepted with exception",
+                "constraints": {
+                  "enumerations": [
+                    "Accepted",
+                    "Accepted with exception",
+                    "Refused"
+                  ]
+                }
+              },
+              {
+                "component_id": "bz1zdp2ste0iert7d7a811ci",
+                "label": "Received Date",
+                "type": "XdTemporal",
+                "description": "The date the goods were received. The date the receiver's rule and the pallet identifier's validity are held against.",
+                "value": "2024-01-01T00:00:00"
+              },
+              {
+                "component_id": "owzj2sus8x2ao3xs5opxh3le",
+                "label": "Received Time",
+                "type": "XdTemporal",
+                "description": "The time of day the goods were received.",
+                "value": "2024-01-01T00:00:00"
+              },
+              {
+                "component_id": "me6sgtzz3ot2qyu9exagsftm",
+                "label": "Pallet Identification",
+                "type": "Cluster",
+                "description": "The pallet as an asset: its identifier, the scheme it belongs to, and the period the identifier is valid for. A notice sent inside the period and received outside it is the story this library was built to make examinable. Members: Pallet ID; Pallet ID Scheme; date-range (Default).",
+                "items": [
+                  {
+                    "component_id": "d4yfm8g9h4wlstq6b5cq9hlg",
+                    "label": "Pallet ID",
+                    "type": "XdString",
+                    "description": "The identifier of the pallet as an asset the parties track: the returnable pallet's own number in the scheme the record names, distinct from the shipping container code of the load it carries.",
+                    "value": "DefaultString",
+                    "constraints": {
+                      "min_length": 1,
+                      "max_length": 50
+                    }
+                  },
+                  {
+                    "component_id": "mie07g2oe6x8jhjxpv3le8i0",
+                    "label": "Pallet ID Scheme",
+                    "type": "XdToken",
+                    "description": "The scheme the pallet identifier belongs to: GS1's Global Returnable Asset Identifier, a pool operator's number, the shipper's own, or one the parties agreed.",
+                    "value": "Global Returnable Asset Identifier (GS1)",
+                    "constraints": {
+                      "enumerations": [
+                        "Global Returnable Asset Identifier (GS1)",
+                        "Pool operator number",
+                        "Shipper's number",
+                        "Mutually agreed"
+                      ]
+                    }
+                  },
+                  {
+                    "component_id": "nxiuv7e6yfeqkjnn1jo4aagb",
+                    "label": "Date Range",
+                    "type": "Cluster",
+                    "description": "A period bounded by a start date and an end date.",
+                    "items": [
+                      {
+                        "component_id": "itmu8xin6e1vxch30756p01u",
+                        "label": "Date Range End",
+                        "type": "XdTemporal",
+                        "description": "The last date of a period.",
+                        "value": "2024-01-01T00:00:00"
+                      },
+                      {
+                        "component_id": "pcon2g4gfrv41d8j2qu0p1mj",
+                        "label": "Date Range Start",
+                        "type": "XdTemporal",
+                        "description": "The first date of a period.",
+                        "value": "2024-01-01T00:00:00"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

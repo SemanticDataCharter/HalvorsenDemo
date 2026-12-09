@@ -50,15 +50,14 @@ sys.path.insert(0, str(ROOT / "datagen"))
 sys.path.insert(0, str(ROOT / "ubl"))
 sys.path.insert(0, str(HERE))
 from entries import norm  # noqa: E402
-from invoice import INVOICE_CT, IR  # noqa: E402
+from invoice import IR  # noqa: E402
 from order import TORVALE  # noqa: E402
-from profiles import requirements_of  # noqa: E402
-from receipt_advice import KR, RECEIPT_CT  # noqa: E402
-from instance import read_tree  # noqa: E402
-from schema import Schema  # noqa: E402
-from shared import IMPORT_ROOT  # noqa: E402
+from profiles import header_ct, requirements_of  # noqa: E402
+from receipt_advice import KR  # noqa: E402
+from records import load_records, tree  # noqa: E402
+from shared import IMPORT_ROOT, LIBRARY_VERSION, model_ct  # noqa: E402
 from sdcreceipt import issue  # noqa: E402
-from sdcreceipt.party import generate_key, key_document, load_private_key, sign_trigger, write_private_key  # noqa: E402
+from sdcreceipt.party import generate_key, key_document, load_key_set, load_private_key, sign_trigger, write_private_key  # noqa: E402
 
 ENDPOINT = os.environ.get("HALVORSEN_SETTLE_ENDPOINT", "https://sdcstudio.axius-sdc.com/api/v1/vsl/settle")
 BASE = ENDPOINT.rsplit("/settle", 1)[0]
@@ -99,22 +98,32 @@ def party_keys() -> dict:
     return out
 
 
+RETAILER = os.path.join(IMPORT_ROOT, "retailer")
+SUPPLIER = os.path.join(IMPORT_ROOT, "halvorsen")
+
+
 def problem_records() -> list[Path]:
-    files = sorted(glob.glob(os.path.join(IMPORT_ROOT, "retailer", "receipt_advice", "receipt_advice-*.xml")))
+    """The retailer's receipt advice header records in OrderProblem: the records the deduction Receipts name (PRD D2)."""
+    files = sorted(glob.glob(os.path.join(RETAILER, "receipt_advice_header", "receipt_advice_header-*.xml")))
     return [Path(f) for f in files if "-settled" not in f and "<current-state>OrderProblem</current-state>" in Path(f).read_text(encoding="utf-8")]
 
 
+def _name(path: Path, prefix: str) -> str:
+    """The document's name as write_records wrote it: "receipt_advice_header-km-ra-2026-000005.xml" -> "km-ra-2026-000005"."""
+    return path.name[len(prefix) + 1:-len(".xml")]
+
+
 def invoice_for(receipt_id: str):
-    for f in sorted(glob.glob(os.path.join(IMPORT_ROOT, "retailer", "invoice", "invoice-*.xml"))):
-        text = Path(f).read_text(encoding="utf-8")
-        if f">{receipt_id}<" in text:
-            return read_tree(text, Schema.for_dm(INVOICE_CT)).get(*IR)
+    """The retailer's invoice for a receipt advice, read from its records as the document it is."""
+    for f in sorted(glob.glob(os.path.join(RETAILER, "invoice_header", "invoice_header-*.xml"))):
+        if f">{receipt_id}<" in Path(f).read_text(encoding="utf-8"):
+            return tree("Invoice", load_records(RETAILER, "Invoice", _name(Path(f), "invoice_header"))).get(*IR)
     return None
 
 
-def deduction_notice(record_text: str) -> dict:
-    """The condition: what the retailer deducts, against which pallets and rules, on the record's own facts."""
-    k = read_tree(record_text, Schema.for_dm(RECEIPT_CT)).get(*KR)
+def deduction_notice(record_path: Path) -> dict:
+    """The condition: what the retailer deducts, against which pallets and rules, on the facts of the receipt advice's records."""
+    k = tree("Receipt Advice", load_records(RETAILER, "Receipt Advice", _name(record_path, "receipt_advice_header"))).get(*KR)
     receipt_id = k.leaf("Receipt Advice Document", "Receipt Advice ID")
     inv = invoice_for(receipt_id)
     payable = inv.leaf("Legal Monetary Total", "Payable Amount") if inv is not None else None
@@ -143,14 +152,19 @@ def deduction_notice(record_text: str) -> dict:
     }
 
 
-def release_notice(record_text: str) -> dict:
+def _torvale(header_file: str):
+    """The supplier's Torvale order, its header from ``header_file`` (the original or the settled one) and its lines."""
+    return tree("Torvale Order", load_records(SUPPLIER, "Torvale Order", TORVALE_ORDER.lower(), header_file=header_file)).get(*TORVALE.root)
+
+
+def release_notice(header_file: str) -> dict:
     """The condition on a Torvale order: released to transit under the profile the record carries, and what that profile requires."""
-    t = read_tree(record_text, Schema.for_dm(TORVALE.ct)).get(*TORVALE.root)
+    t = _torvale(header_file)
     window = t.leaf("Torvale Order Requirements", "Torvale Delivery Window Days")
     return {
         "notice": "Release to transit", "issued_by": "Torvale Markets, Inc.", "to": "Halvorsen Foods, Inc.",
         "order_id": t.leaf("Order Document", "Order ID"), "issued_on": t.leaf("Order Document", "Issue Date"),
-        "profile": {"model": "Torvale Order", "model_ct": TORVALE.ct,
+        "profile": {"model": "Torvale Order Header", "model_ct": header_ct(TORVALE),
                     "delivery_terms": t.leaf("Torvale Delivery Terms", "Torvale Delivery Terms Code"),
                     "pack_specification_version": t.leaf("Torvale Order Requirements", "Torvale Pack Specification Version"),
                     "delivery_window_days": {"magnitude": window.magnitude, "unit": window.unit},
@@ -159,14 +173,14 @@ def release_notice(record_text: str) -> dict:
     }
 
 
-def delivery_notice(record_text: str, previous_receipt_id: str) -> dict:
+def delivery_notice(header_file: str, previous_receipt_id: str) -> dict:
     """The condition on the settled Torvale order: delivered under the profile it carries, after the release the previous Receipt attests."""
-    t = read_tree(record_text, Schema.for_dm(TORVALE.ct)).get(*TORVALE.root)
+    t = _torvale(header_file)
     window = t.leaf("Torvale Order Requirements", "Torvale Delivery Window Days")
     return {
         "notice": "Delivery confirmed", "issued_by": "Torvale Markets, Inc.", "to": "Halvorsen Foods, Inc.",
         "order_id": t.leaf("Order Document", "Order ID"), "released_by_receipt": previous_receipt_id,
-        "profile": {"model": "Torvale Order", "model_ct": TORVALE.ct,
+        "profile": {"model": "Torvale Order Header", "model_ct": header_ct(TORVALE),
                     "delivery_terms": t.leaf("Torvale Delivery Terms", "Torvale Delivery Terms Code"),
                     "delivery_window_days": {"magnitude": window.magnitude, "unit": window.unit}},
         "resolution": "Torvale confirms the order released to transit under its profile has been delivered; the order moves from OrderInTransit to OrderDelivered.",
@@ -174,7 +188,7 @@ def delivery_notice(record_text: str, previous_receipt_id: str) -> dict:
 
 
 def settle_one(text: str, *, tok: str, kind: str, current_state: str, target: str, condition: dict, parties: list[str], keys: dict, label: str,
-               previous_receipt_id: str = "") -> dict | None:
+               previous_receipt_id: str = "", issuer_keys=None) -> dict | None:
     """One settlement, live: the Receipt as issued, both parties' triggers, the Receipt as it finally stands; None on a refusal the issuer explains."""
     try:
         response = issue.settle(text, endpoint=ENDPOINT, token=tok, current_state=current_state, target_state=target, condition=condition, parties=parties,
@@ -191,7 +205,7 @@ def settle_one(text: str, *, tok: str, kind: str, current_state: str, target: st
     (RECEIPTS / f"{receipt_id}.json").write_text(json.dumps(receipt, indent=2) + "\n")   # as issued, before any trigger
     if settleable:
         for kid, key in keys.values():
-            post_json(f"{BASE}/trigger", sign_trigger(key, receipt, kid))
+            post_json(f"{BASE}/trigger", sign_trigger(key, receipt, kid, issuer_keys=issuer_keys))   # sdcreceipt 4.7: signed only for a Receipt that verifies
         final = get_json(f"{BASE}/receipt/{receipt_id}")
         receipt = final.get("receipt", final) if isinstance(final, dict) else receipt
     (RECEIPTS / f"{receipt_id}.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -216,7 +230,20 @@ def get_json(url: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
+def records_are_current() -> None:
+    """Refuse to issue on records generated under another data version: the generate step after this run rewrites them,
+    and every Receipt issued on the old bytes would name bytes that no longer exist (8 December 2026: ten Receipts paid
+    for twice that way). Regenerate first, then settle."""
+    sample = sorted(glob.glob(os.path.join(RETAILER, "receipt_advice_header", "receipt_advice_header-*.xml")))[:1]
+    if not sample:
+        raise SystemExit("no receipt advice header records: run `make generate` first")
+    if f":{LIBRARY_VERSION}<" not in Path(sample[0]).read_text(encoding="utf-8"):
+        raise SystemExit(f"the records under {IMPORT_ROOT} were not generated at data version {LIBRARY_VERSION}: "
+                         "run `make generate`, then settle; a Receipt names its record's bytes")
+
+
 def main() -> int:
+    records_are_current()
     tok = token()
     for d in (CONDITIONS, RECEIPTS, RESPONSES):
         d.mkdir(exist_ok=True)
@@ -224,6 +251,7 @@ def main() -> int:
     pair = {n: keys[n] for n in ("kestrel", "halvorsen")}
     parties = [kid for kid, _ in pair.values()]
     (HERE / "issuer-keys.json").write_text(json.dumps(get_json(f"{ORIGIN}/.well-known/sdcstudio-signing-keys.json"), indent=2) + "\n")
+    issuer = load_key_set(json.loads((HERE / "issuer-keys.json").read_text(encoding="utf-8")))
     print(f"issuer {ORIGIN}: signing keys saved; parties {', '.join(kid for kid, _ in keys.values())}")
     index_path = HERE / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
@@ -233,49 +261,49 @@ def main() -> int:
     for i, path in enumerate(records):
         text = path.read_text(encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        condition = deduction_notice(text)
+        condition = deduction_notice(path)
         rid = condition["receipt_id"]
         (CONDITIONS / f"{rid}.json").write_text(json.dumps(condition, indent=2) + "\n")
         asks = [("permit", "OrderProcessing")] + ([("deny", "OrderDelivered")] if i == 0 else [])
         for kind, target in asks:
             if (sha, kind) in done:
                 continue
-            got = settle_one(text, tok=tok, kind=kind, current_state="OrderProblem", target=target, condition=condition, parties=parties, keys=pair, label=rid)
+            got = settle_one(text, tok=tok, kind=kind, current_state="OrderProblem", target=target, condition=condition, parties=parties, keys=pair, label=rid, issuer_keys=issuer)
             if got is None:
                 continue
             index.append({"receipt_advice_id": rid, "order_id": condition["order_id"], "invoice_id": condition["invoice_id"], "record_file": path.name, "record_sha256": sha,
                           "condition_file": f"conditions/{rid}.json", **got})
             index_path.write_text(json.dumps(index, indent=2) + "\n")
     # the second retailer's profile: one Receipt naming the Torvale Order model
-    tpath = Path(IMPORT_ROOT) / "halvorsen" / "torvale_order" / f"torvale_order-{TORVALE_ORDER.lower()}.xml"
+    tpath = Path(SUPPLIER) / "torvale_order_header" / f"torvale_order_header-{TORVALE_ORDER.lower()}.xml"
     if tpath.exists():
         text = tpath.read_text(encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if (sha, "permit") not in done:
-            condition = release_notice(text)
+            condition = release_notice(tpath.name)
             (CONDITIONS / f"{TORVALE_ORDER}.json").write_text(json.dumps(condition, indent=2) + "\n")
             tpair = {n: keys[n] for n in ("torvale", "halvorsen")}
-            got = settle_one(text, tok=tok, kind="permit", current_state="OrderProcessing", target="OrderInTransit", condition=condition, parties=[kid for kid, _ in tpair.values()], keys=tpair, label=TORVALE_ORDER)
+            got = settle_one(text, tok=tok, kind="permit", current_state="OrderProcessing", target="OrderInTransit", condition=condition, parties=[kid for kid, _ in tpair.values()], keys=tpair, label=TORVALE_ORDER, issuer_keys=issuer)
             if got is not None:
-                index.append({"document_id": TORVALE_ORDER, "model_ct": TORVALE.ct, "model": "Torvale Order", "record_dir": "halvorsen/torvale_order", "from_state": "OrderProcessing",
+                index.append({"document_id": TORVALE_ORDER, "model_ct": header_ct(TORVALE), "model": "Torvale Order Header", "record_dir": "halvorsen/torvale_order_header", "from_state": "OrderProcessing",
                               "order_id": TORVALE_ORDER, "invoice_id": None, "record_file": tpath.name, "record_sha256": sha, "condition_file": f"conditions/{TORVALE_ORDER}.json", **got})
                 index_path.write_text(json.dumps(index, indent=2) + "\n")
     else:
         print(f"  no {tpath.name} under {IMPORT_ROOT}: run the generator first for the Torvale settlement")
     # the same order, delivered: chained onto the release Receipt, settling the record that Receipt produced
     released = next((e for e in index if e.get("document_id") == TORVALE_ORDER and e.get("target_state") == "OrderInTransit" and e.get("decision") == "PERMIT"), None)
-    spath = Path(IMPORT_ROOT) / "halvorsen" / "torvale_order" / f"torvale_order-{TORVALE_ORDER.lower()}-settled.xml"
+    spath = Path(SUPPLIER) / "torvale_order_header" / f"torvale_order_header-{TORVALE_ORDER.lower()}-settled.xml"
     if released and spath.exists():
         text = spath.read_text(encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if (sha, "permit") not in done:
-            condition = delivery_notice(text, released["receipt_id"])
+            condition = delivery_notice(spath.name, released["receipt_id"])
             (CONDITIONS / f"{TORVALE_ORDER}-delivered.json").write_text(json.dumps(condition, indent=2) + "\n")
             tpair = {n: keys[n] for n in ("torvale", "halvorsen")}
             got = settle_one(text, tok=tok, kind="permit", current_state="OrderInTransit", target="OrderDelivered", condition=condition,
-                             parties=[kid for kid, _ in tpair.values()], keys=tpair, label=f"{TORVALE_ORDER}-delivered", previous_receipt_id=released["receipt_id"])
+                             parties=[kid for kid, _ in tpair.values()], keys=tpair, label=f"{TORVALE_ORDER}-delivered", previous_receipt_id=released["receipt_id"], issuer_keys=issuer)
             if got is not None:
-                index.append({"document_id": TORVALE_ORDER, "model_ct": TORVALE.ct, "model": "Torvale Order", "record_dir": "halvorsen/torvale_order", "from_state": "OrderInTransit",
+                index.append({"document_id": TORVALE_ORDER, "model_ct": header_ct(TORVALE), "model": "Torvale Order Header", "record_dir": "halvorsen/torvale_order_header", "from_state": "OrderInTransit",
                               "order_id": TORVALE_ORDER, "invoice_id": None, "record_file": spath.name, "record_sha256": sha, "condition_file": f"conditions/{TORVALE_ORDER}-delivered.json",
                               "previous_receipt_id": released["receipt_id"], "settled_name": f"{TORVALE_ORDER.lower()}-delivered-settled", **got})
                 index_path.write_text(json.dumps(index, indent=2) + "\n")
