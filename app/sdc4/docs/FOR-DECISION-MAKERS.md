@@ -10,6 +10,8 @@ Two stacks on one machine. The retailer, Kestrel Mercantile, also fictitious, ge
 
 Open the same order on both sides. The values are the same. What differs is the provenance each record carries: the retailer's says its order system generated it; the supplier's names the document it was read from, the translator that read it, and when. Neither side mapped anything. The model is the agreement.
 
+Since release 4.2.0 a document is held as several records, not one: the header is a record, every line is a record, and every pallet is a record, each naming the document it belongs to. A record is the smallest unit that means something on its own, so the store can answer which line was cut and which pallet failed, not only which document. The documents the two companies exchange are the same kinds of standard document as before; only how each side holds them changed. Every settlement was issued again against the new records, and every one verifies.
+
 ## The eight points this release makes
 
 1. **The document is a projection of the record.** The retailer's system of record is the Governed Data Record, not the file. The file is written from it, checked against the standard's own schema, and read back into an identical record. If the standard changes, the projection changes; the record does not.
