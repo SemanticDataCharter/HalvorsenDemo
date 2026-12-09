@@ -4,7 +4,9 @@ Halvorsen Foods is a fictitious food manufacturer. It shipped a mixed pallet to 
 
 This is the demonstration in which the verdict survives a question. Two stacks on one machine, the supplier and the retailer, exchange business documents as Governed Data Records composed from the published component libraries and the business documents library built from the OASIS Universal Business Language and GS1 identifiers, with the document written on the way out of one stack and read on the way in to the other. Every record carries its provenance and the model that governs it. The document is a projection of the record.
 
-**Released 6 October 2026, ahead of the first-quarter 2027 schedule.** This is release 4.1.13: seven documents, the exchange in both directions from the order to the payment, the deductions settled with Settlement Receipts that verify offline and credited against the invoice, a second retailer's order profile as a model on the same components, its first order's release and delivery settled as a chain of two Receipts, and eleven beats. Built on the CordovaOS 4.4.2 skeleton, the way the FAIR Data Demo was.
+**Released 6 October 2026, ahead of the first-quarter 2027 schedule.** This is release 4.1.14: seven documents, the exchange in both directions from the order to the payment, the deductions settled with Settlement Receipts that verify offline and credited against the invoice, a second retailer's order profile as a model on the same components, its first order's release and delivery settled as a chain of two Receipts, and eleven beats. Built on the CordovaOS 4.4.2 skeleton, the way the FAIR Data Demo was.
+
+4.1.14 is a maintenance release on the 4.1 line: `make up` creates the two import folders before it starts the stacks, so `make demo` works from a fresh clone on Linux. Before, Docker created them as root and `make generate` could not write into them. The data and the Receipts are byte-identical to 4.1.12 and 4.1.13. The current release is 4.2.1.
 
 ## Two guides, depending on why you are here
 
