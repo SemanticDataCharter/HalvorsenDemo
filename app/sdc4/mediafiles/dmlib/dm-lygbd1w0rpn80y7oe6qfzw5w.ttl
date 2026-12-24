@@ -1,547 +1,552 @@
 @base <https://semanticdatacharter.com/ns/sdc4/dm-lygbd1w0rpn80y7oe6qfzw5w> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix sdc4: <https://semanticdatacharter.com/ns/sdc4/> .
 @prefix sdc4-meta: <https://semanticdatacharter.com/ontology/sdc4-meta/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-bvz91uwa2c28sr0k5u85zx04/xdstring-value/%2525> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-bvz91uwa2c28sr0k5u85zx04/xdstring-value/%25> a rdfs:Class ;
     rdfs:label "%" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/PERCENT" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/PERCENT> ;
     rdfs:subPropertyOf sdc4:mc-bvz91uwa2c28sr0k5u85zx04 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-c3ycqqk7ns1bvmsc0ricnsbn/xdstring-value/items> a rdfs:Class ;
     rdfs:label "items" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/NUM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/NUM> ;
     rdfs:subPropertyOf sdc4:mc-c3ycqqk7ns1bvmsc0ricnsbn .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Buyer%2527s%2520item%2520number> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Buyer%27s%20item%20number> a rdfs:Class ;
     rdfs:label "Buyer's item number" ;
-    rdfs:isDefinedBy "https://schema.org/productID" ;
+    rdfs:isDefinedBy schema:productID ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Catalogue%2520item%2520number> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Catalogue%20item%20number> a rdfs:Class ;
     rdfs:label "Catalogue item number" ;
-    rdfs:isDefinedBy "https://schema.org/productID" ;
+    rdfs:isDefinedBy schema:productID ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Global%2520Trade%2520Item%2520Number%2520%2528GS1%2529> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Global%20Trade%20Item%20Number%20%28GS1%29> a rdfs:Class ;
     rdfs:label "Global Trade Item Number (GS1)" ;
-    rdfs:isDefinedBy "https://www.gs1.org/standards/id-keys" ;
+    rdfs:isDefinedBy <https://www.gs1.org/standards/id-keys> ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Manufacturer%2527s%2520item%2520number> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Manufacturer%27s%20item%20number> a rdfs:Class ;
     rdfs:label "Manufacturer's item number" ;
-    rdfs:isDefinedBy "https://schema.org/mpn" ;
+    rdfs:isDefinedBy schema:mpn ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Mutually%2520agreed> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Mutually%20agreed> a rdfs:Class ;
     rdfs:label "Mutually agreed" ;
-    rdfs:isDefinedBy "https://schema.org/productID" ;
+    rdfs:isDefinedBy schema:productID ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Seller%2527s%2520item%2520number> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-cmwrz6e805qd068upq58egqu/xdtoken-value/Seller%27s%20item%20number> a rdfs:Class ;
     rdfs:label "Seller's item number" ;
-    rdfs:isDefinedBy "https://schema.org/sku" ;
+    rdfs:isDefinedBy schema:sku ;
     rdfs:subPropertyOf sdc4:mc-cmwrz6e805qd068upq58egqu .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-g7gz7adgd2fh6egkt84jnx7m/xdstring-value/cm> a rdfs:Class ;
     rdfs:label "cm" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/CentiM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/CentiM> ;
     rdfs:subPropertyOf sdc4:mc-g7gz7adgd2fh6egkt84jnx7m .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-g7gz7adgd2fh6egkt84jnx7m/xdstring-value/km> a rdfs:Class ;
     rdfs:label "km" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/KiloM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/KiloM> ;
     rdfs:subPropertyOf sdc4:mc-g7gz7adgd2fh6egkt84jnx7m .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-g7gz7adgd2fh6egkt84jnx7m/xdstring-value/m> a rdfs:Class ;
     rdfs:label "m" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/M" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/M> ;
     rdfs:subPropertyOf sdc4:mc-g7gz7adgd2fh6egkt84jnx7m .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-g7gz7adgd2fh6egkt84jnx7m/xdstring-value/mm> a rdfs:Class ;
     rdfs:label "mm" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/MilliM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/MilliM> ;
     rdfs:subPropertyOf sdc4:mc-g7gz7adgd2fh6egkt84jnx7m .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Catalogue> a rdfs:Class ;
     rdfs:label "Catalogue" ;
-    rdfs:isDefinedBy "https://schema.org/DigitalDocument" ;
+    rdfs:isDefinedBy schema:DigitalDocument ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Contract> a rdfs:Class ;
     rdfs:label "Contract" ;
-    rdfs:isDefinedBy "https://schema.org/DigitalDocument" ;
+    rdfs:isDefinedBy schema:DigitalDocument ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Order> a rdfs:Class ;
     rdfs:label "Order" ;
-    rdfs:isDefinedBy "https://schema.org/Order" ;
+    rdfs:isDefinedBy schema:Order ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Originator%2520document> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Originator%20document> a rdfs:Class ;
     rdfs:label "Originator document" ;
-    rdfs:isDefinedBy "https://schema.org/DigitalDocument" ;
+    rdfs:isDefinedBy schema:DigitalDocument ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Other%2520document> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Other%20document> a rdfs:Class ;
     rdfs:label "Other document" ;
-    rdfs:isDefinedBy "https://schema.org/DigitalDocument" ;
+    rdfs:isDefinedBy schema:DigitalDocument ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l11s54pevcclh5gf57j356oy/xdtoken-value/Quotation> a rdfs:Class ;
     rdfs:label "Quotation" ;
-    rdfs:isDefinedBy "https://schema.org/Quotation" ;
+    rdfs:isDefinedBy schema:Quotation ;
     rdfs:subPropertyOf sdc4:mc-l11s54pevcclh5gf57j356oy .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/Added> a rdfs:Class ;
     rdfs:label "Added" ;
-    rdfs:isDefinedBy "https://schema.org/OrderStatus" ;
+    rdfs:isDefinedBy schema:OrderStatus ;
     rdfs:subPropertyOf sdc4:mc-l7duxm1yylt169um01wfni3h .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/Cancelled> a rdfs:Class ;
     rdfs:label "Cancelled" ;
-    rdfs:isDefinedBy "https://schema.org/OrderCancelled" ;
+    rdfs:isDefinedBy schema:OrderCancelled ;
     rdfs:subPropertyOf sdc4:mc-l7duxm1yylt169um01wfni3h .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/Disputed> a rdfs:Class ;
     rdfs:label "Disputed" ;
-    rdfs:isDefinedBy "https://schema.org/OrderProblem" ;
+    rdfs:isDefinedBy schema:OrderProblem ;
     rdfs:subPropertyOf sdc4:mc-l7duxm1yylt169um01wfni3h .
 
-<https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/No%2520status> a rdfs:Class ;
+<https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/No%20status> a rdfs:Class ;
     rdfs:label "No status" ;
-    rdfs:isDefinedBy "https://schema.org/OrderStatus" ;
+    rdfs:isDefinedBy schema:OrderStatus ;
     rdfs:subPropertyOf sdc4:mc-l7duxm1yylt169um01wfni3h .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-l7duxm1yylt169um01wfni3h/xdtoken-value/Revised> a rdfs:Class ;
     rdfs:label "Revised" ;
-    rdfs:isDefinedBy "https://schema.org/OrderStatus" ;
+    rdfs:isDefinedBy schema:OrderStatus ;
     rdfs:subPropertyOf sdc4:mc-l7duxm1yylt169um01wfni3h .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lnp7izhoh1fxop40bhzwancq/xdstring-value/L> a rdfs:Class ;
     rdfs:label "L" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/L" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/L> ;
     rdfs:subPropertyOf sdc4:mc-lnp7izhoh1fxop40bhzwancq .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lnp7izhoh1fxop40bhzwancq/xdstring-value/mL> a rdfs:Class ;
     rdfs:label "mL" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/MilliL" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/MilliL> ;
     rdfs:subPropertyOf sdc4:mc-lnp7izhoh1fxop40bhzwancq .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityCompleted> a rdfs:Class ;
     rdfs:label "ActivityCompleted" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityCompleted" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityCompleted> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityHalted> a rdfs:Class ;
     rdfs:label "ActivityHalted" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityHalted" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityHalted> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityNotCompleted> a rdfs:Class ;
     rdfs:label "ActivityNotCompleted" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityNotCompleted" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityNotCompleted> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityOngoing> a rdfs:Class ;
     rdfs:label "ActivityOngoing" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityOngoing" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityOngoing> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityPlanned> a rdfs:Class ;
     rdfs:label "ActivityPlanned" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityPlanned" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityPlanned> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew/xdtoken-value/ActivityProposed> a rdfs:Class ;
     rdfs:label "ActivityProposed" ;
-    rdfs:isDefinedBy "https://w3id.org/dpv#ActivityProposed" ;
+    rdfs:isDefinedBy <https://w3id.org/dpv#ActivityProposed> ;
     rdfs:subPropertyOf sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-n7s7hcgef4pxius8a0l6r5qp/xdstring-value/g> a rdfs:Class ;
     rdfs:label "g" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/GM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/GM> ;
     rdfs:subPropertyOf sdc4:mc-n7s7hcgef4pxius8a0l6r5qp .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-n7s7hcgef4pxius8a0l6r5qp/xdstring-value/kg> a rdfs:Class ;
     rdfs:label "kg" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/KiloGM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/KiloGM> ;
     rdfs:subPropertyOf sdc4:mc-n7s7hcgef4pxius8a0l6r5qp .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-n7s7hcgef4pxius8a0l6r5qp/xdstring-value/mg> a rdfs:Class ;
     rdfs:label "mg" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/MilliGM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/MilliGM> ;
     rdfs:subPropertyOf sdc4:mc-n7s7hcgef4pxius8a0l6r5qp .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb/xdtoken-value/Bundle> a rdfs:Class ;
     rdfs:label "Bundle" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Bundle" ;
+    rdfs:isDefinedBy prov:Bundle ;
     rdfs:subPropertyOf sdc4:mc-nl0mwmfibpkq2gbworew99fb .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb/xdtoken-value/Collection> a rdfs:Class ;
     rdfs:label "Collection" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Collection" ;
+    rdfs:isDefinedBy prov:Collection ;
     rdfs:subPropertyOf sdc4:mc-nl0mwmfibpkq2gbworew99fb .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb/xdtoken-value/EmptyCollection> a rdfs:Class ;
     rdfs:label "EmptyCollection" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#EmptyCollection" ;
+    rdfs:isDefinedBy prov:EmptyCollection ;
     rdfs:subPropertyOf sdc4:mc-nl0mwmfibpkq2gbworew99fb .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb/xdtoken-value/Entity> a rdfs:Class ;
     rdfs:label "Entity" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Entity" ;
+    rdfs:isDefinedBy prov:Entity ;
     rdfs:subPropertyOf sdc4:mc-nl0mwmfibpkq2gbworew99fb .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb/xdtoken-value/Plan> a rdfs:Class ;
     rdfs:label "Plan" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Plan" ;
+    rdfs:isDefinedBy prov:Plan ;
     rdfs:subPropertyOf sdc4:mc-nl0mwmfibpkq2gbworew99fb .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/BX> a rdfs:Class ;
     rdfs:label "BX" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#BX" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#BX> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/CMT> a rdfs:Class ;
     rdfs:label "CMT" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/CentiM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/CentiM> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/CS> a rdfs:Class ;
     rdfs:label "CS" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#CS" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#CS> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/CT> a rdfs:Class ;
     rdfs:label "CT" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#CT" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#CT> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/DZN> a rdfs:Class ;
     rdfs:label "DZN" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#DZN" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#DZN> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/EA> a rdfs:Class ;
     rdfs:label "EA" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#EA" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#EA> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/FOT> a rdfs:Class ;
     rdfs:label "FOT" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/FT" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/FT> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/GLL> a rdfs:Class ;
     rdfs:label "GLL" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/GAL_US" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/GAL_US> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/GRM> a rdfs:Class ;
     rdfs:label "GRM" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/GM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/GM> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/INH> a rdfs:Class ;
     rdfs:label "INH" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/IN" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/IN> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/KGM> a rdfs:Class ;
     rdfs:label "KGM" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/KiloGM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/KiloGM> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/LBR> a rdfs:Class ;
     rdfs:label "LBR" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/LB" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/LB> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/LTR> a rdfs:Class ;
     rdfs:label "LTR" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/L" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/L> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/MLT> a rdfs:Class ;
     rdfs:label "MLT" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/MilliL" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/MilliL> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/MMT> a rdfs:Class ;
     rdfs:label "MMT" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/MilliM" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/MilliM> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/MTK> a rdfs:Class ;
     rdfs:label "MTK" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/M2" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/M2> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/MTQ> a rdfs:Class ;
     rdfs:label "MTQ" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/M3" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/M3> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/MTR> a rdfs:Class ;
     rdfs:label "MTR" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/M" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/M> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/ONZ> a rdfs:Class ;
     rdfs:label "ONZ" ;
-    rdfs:isDefinedBy "http://qudt.org/vocab/unit/OZ" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/OZ> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/PF> a rdfs:Class ;
     rdfs:label "PF" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#PF" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#PF> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/PK> a rdfs:Class ;
     rdfs:label "PK" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#PK" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#PK> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/PR> a rdfs:Class ;
     rdfs:label "PR" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#PR" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#PR> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-ntkkz1y6mcw04pswtx7ghkn4/xdstring-value/SET> a rdfs:Class ;
     rdfs:label "SET" ;
-    rdfs:isDefinedBy "https://unece.org/trade/uncefact/cl-recommendations#SET" ;
+    rdfs:isDefinedBy <https://unece.org/trade/uncefact/cl-recommendations#SET> ;
     rdfs:subPropertyOf sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk/xdtoken-value/C> a rdfs:Class ;
     rdfs:label "C" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-action#C" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-action#C> ;
     rdfs:subPropertyOf sdc4:mc-o77vwg7rktjazt7tdxhx7juk .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk/xdtoken-value/D> a rdfs:Class ;
     rdfs:label "D" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-action#D" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-action#D> ;
     rdfs:subPropertyOf sdc4:mc-o77vwg7rktjazt7tdxhx7juk .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk/xdtoken-value/E> a rdfs:Class ;
     rdfs:label "E" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-action#E" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-action#E> ;
     rdfs:subPropertyOf sdc4:mc-o77vwg7rktjazt7tdxhx7juk .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk/xdtoken-value/R> a rdfs:Class ;
     rdfs:label "R" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-action#R" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-action#R> ;
     rdfs:subPropertyOf sdc4:mc-o77vwg7rktjazt7tdxhx7juk .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk/xdtoken-value/U> a rdfs:Class ;
     rdfs:label "U" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-action#U" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-action#U> ;
     rdfs:subPropertyOf sdc4:mc-o77vwg7rktjazt7tdxhx7juk .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v/xdtoken-value/0> a rdfs:Class ;
     rdfs:label "0" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-outcome#0" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-outcome#0> ;
     rdfs:subPropertyOf sdc4:mc-orfh3fk40nv9ofmsosafgp1v .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v/xdtoken-value/12> a rdfs:Class ;
     rdfs:label "12" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-outcome#12" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-outcome#12> ;
     rdfs:subPropertyOf sdc4:mc-orfh3fk40nv9ofmsosafgp1v .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v/xdtoken-value/4> a rdfs:Class ;
     rdfs:label "4" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-outcome#4" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-outcome#4> ;
     rdfs:subPropertyOf sdc4:mc-orfh3fk40nv9ofmsosafgp1v .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v/xdtoken-value/8> a rdfs:Class ;
     rdfs:label "8" ;
-    rdfs:isDefinedBy "http://hl7.org/fhir/audit-event-outcome#8" ;
+    rdfs:isDefinedBy <http://hl7.org/fhir/audit-event-outcome#8> ;
     rdfs:subPropertyOf sdc4:mc-orfh3fk40nv9ofmsosafgp1v .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/CLINTRCH> a rdfs:Class ;
     rdfs:label "CLINTRCH" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#CLINTRCH" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#CLINTRCH> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/COC> a rdfs:Class ;
     rdfs:label "COC" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#COC" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#COC> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/ETREAT> a rdfs:Class ;
     rdfs:label "ETREAT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#ETREAT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#ETREAT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/HLEGAL> a rdfs:Class ;
     rdfs:label "HLEGAL" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#HLEGAL" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#HLEGAL> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/HMARKT> a rdfs:Class ;
     rdfs:label "HMARKT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#HMARKT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#HMARKT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/HOPERAT> a rdfs:Class ;
     rdfs:label "HOPERAT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#HOPERAT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#HOPERAT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/HPAYMT> a rdfs:Class ;
     rdfs:label "HPAYMT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/HRESCH> a rdfs:Class ;
     rdfs:label "HRESCH" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#HRESCH" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#HRESCH> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/PATRQT> a rdfs:Class ;
     rdfs:label "PATRQT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#PATRQT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#PATRQT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/PUBHLTH> a rdfs:Class ;
     rdfs:label "PUBHLTH" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#PUBHLTH" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#PUBHLTH> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr/xdtoken-value/TREAT> a rdfs:Class ;
     rdfs:label "TREAT" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT> ;
     rdfs:subPropertyOf sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-qnu4571wlhiqe1w451vjqix2/xdtoken-value/Organization> a rdfs:Class ;
     rdfs:label "Organization" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Organization" ;
+    rdfs:isDefinedBy prov:Organization ;
     rdfs:subPropertyOf sdc4:mc-qnu4571wlhiqe1w451vjqix2 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-qnu4571wlhiqe1w451vjqix2/xdtoken-value/Person> a rdfs:Class ;
     rdfs:label "Person" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Person" ;
+    rdfs:isDefinedBy prov:Person ;
     rdfs:subPropertyOf sdc4:mc-qnu4571wlhiqe1w451vjqix2 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-qnu4571wlhiqe1w451vjqix2/xdtoken-value/SoftwareAgent> a rdfs:Class ;
     rdfs:label "SoftwareAgent" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#SoftwareAgent" ;
+    rdfs:isDefinedBy prov:SoftwareAgent ;
     rdfs:subPropertyOf sdc4:mc-qnu4571wlhiqe1w451vjqix2 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn/xdtoken-value/Derivation> a rdfs:Class ;
     rdfs:label "Derivation" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Derivation" ;
+    rdfs:isDefinedBy prov:Derivation ;
     rdfs:subPropertyOf sdc4:mc-quojfccbkk4sp20pdk76vsgn .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn/xdtoken-value/PrimarySource> a rdfs:Class ;
     rdfs:label "PrimarySource" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#PrimarySource" ;
+    rdfs:isDefinedBy prov:PrimarySource ;
     rdfs:subPropertyOf sdc4:mc-quojfccbkk4sp20pdk76vsgn .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn/xdtoken-value/Quotation> a rdfs:Class ;
     rdfs:label "Quotation" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Quotation" ;
+    rdfs:isDefinedBy prov:Quotation ;
     rdfs:subPropertyOf sdc4:mc-quojfccbkk4sp20pdk76vsgn .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn/xdtoken-value/Revision> a rdfs:Class ;
     rdfs:label "Revision" ;
-    rdfs:isDefinedBy "http://www.w3.org/ns/prov#Revision" ;
+    rdfs:isDefinedBy prov:Revision ;
     rdfs:subPropertyOf sdc4:mc-quojfccbkk4sp20pdk76vsgn .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/L> a rdfs:Class ;
     rdfs:label "L" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#L" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#L> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/M> a rdfs:Class ;
     rdfs:label "M" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#M" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#M> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/N> a rdfs:Class ;
     rdfs:label "N" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/R> a rdfs:Class ;
     rdfs:label "R" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/U> a rdfs:Class ;
     rdfs:label "U" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#U" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#U> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9/xdtoken-value/V> a rdfs:Class ;
     rdfs:label "V" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#V" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/v3-Confidentiality#V> ;
     rdfs:subPropertyOf sdc4:mc-x5axon2x8uymw61i9npwjry9 .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/assembler> a rdfs:Class ;
     rdfs:label "assembler" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#assembler" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#assembler> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/attester> a rdfs:Class ;
     rdfs:label "attester" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#attester" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#attester> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/author> a rdfs:Class ;
     rdfs:label "author" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#author" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#author> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/composer> a rdfs:Class ;
     rdfs:label "composer" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#composer" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#composer> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/custodian> a rdfs:Class ;
     rdfs:label "custodian" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#custodian" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#custodian> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/editor> a rdfs:Class ;
     rdfs:label "editor" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#editor" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#editor> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/enterer> a rdfs:Class ;
     rdfs:label "enterer" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#enterer" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#enterer> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/informant> a rdfs:Class ;
     rdfs:label "informant" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#informant" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#informant> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/legal> a rdfs:Class ;
     rdfs:label "legal" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#legal" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#legal> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/performer> a rdfs:Class ;
     rdfs:label "performer" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#performer" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#performer> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/transformer> a rdfs:Class ;
     rdfs:label "transformer" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#transformer" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#transformer> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/transmitter> a rdfs:Class ;
     rdfs:label "transmitter" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#transmitter" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#transmitter> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl/xdtoken-value/verifier> a rdfs:Class ;
     rdfs:label "verifier" ;
-    rdfs:isDefinedBy "http://terminology.hl7.org/CodeSystem/provenance-participant-type#verifier" ;
+    rdfs:isDefinedBy <http://terminology.hl7.org/CodeSystem/provenance-participant-type#verifier> ;
     rdfs:subPropertyOf sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl .
 
 <> dc:coverage "Universal" ;
@@ -559,191 +564,364 @@
 
 sdc4:mc-ai1bibkyo0l3d22a17ybj3xj a sdc4-meta:ModelComponent ;
     rdfs:label "Document ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the document a line or a handling unit belongs to, as the document's header carries it (the order, invoice, despatch advice or other document identifier): the chain by which a reader reassembles a document from its header record and its line records." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT> ;
+    prov:wasRevisionOf sdc4:mc-nj62bh0uwn0yhd3x9dhletvw ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-akgigqwkipaba538bi7bmesn a sdc4-meta:ModelComponent ;
     rdfs:label "Standard Item Identification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/standard-item-identification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:gtin ;
+    prov:wasRevisionOf sdc4:mc-y4wy0qhkvx503a4llnzx1fg2 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-ap28gmkpaudhgotuoug0ufzv a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Location" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-location> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "Where the activity took place (prov:atLocation), as text." ;
+    skos:exactMatch prov:atLocation ;
+    prov:wasRevisionOf sdc4:mc-uzai5uey5p1fnn9ezj9u6vor ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-bt0v8oep98yap83g5ttc6uhn a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Scheme Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-scheme-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The name of the taxation scheme." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TAX-SCHEME> ;
+    prov:wasRevisionOf sdc4:mc-g7952fbwz8uh2ig9uidu9877 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-bvxa7u1gx89nrlyjl4l0x4rb a sdc4-meta:ModelComponent ;
     rdfs:label "Agent Email" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/agent-email> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The agent's email address (foaf:mbox)." ;
+    skos:exactMatch foaf:mbox ;
+    prov:wasRevisionOf sdc4:mc-qb90a0sp9vvb6c5cbcf236ys ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-bx666qlerasl4b5apel9l5u6 a sdc4-meta:ModelComponent ;
     rdfs:label "Was Quoted From Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-quoted-from-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The entity this entity quotes (prov:wasQuotedFrom). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasQuotedFrom ;
+    prov:wasRevisionOf sdc4:mc-mjl0vv39zsbigqiuyqm66fkv ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-cdbzc0blnnj8q2bjxrk5zz5c a sdc4-meta:ModelComponent ;
     rdfs:label "System Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/system-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The system that handled the item (FHIR AuditEvent.source.observer; SDC AuditType.system-id)." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.source.observer> ;
+    prov:wasRevisionOf sdc4:mc-h3kdbvdtyalpvik97saaf0an ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-cdw750c96g6tsswx1w9szeic a sdc4-meta:ModelComponent ;
     rdfs:label "Backorder Quantity" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/backorder-quantity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The quantity of the line placed on back order, in the unit stated." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DESPATCH-LINE> ;
+    prov:wasRevisionOf sdc4:mc-sw6gj527nymh29rbpk2p03oc ;
     sdc4-meta:hasUnit sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-cu2zk746kf1dr6jyksz8qqji a sdc4-meta:ModelComponent ;
     rdfs:label "Had Primary Source Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/had-primary-source-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The primary source of this entity (prov:hadPrimarySource). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:hadPrimarySource ;
+    prov:wasRevisionOf sdc4:mc-phus5105uw30xejqs7baamyx ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-d9cn11u8ucoc9ji7gwwrsip5 a sdc4-meta:ModelComponent ;
     rdfs:label "Despatch Line Governed Record" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/despatch-line-record-governed-record> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch prov:Entity ;
+    prov:wasRevisionOf sdc4:mc-ahk67sglikqjuiotm927r823 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-diazzuoyvp2ahyt34za2oct8 a sdc4-meta:ModelComponent ;
     rdfs:label "Agent Organization Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/agent-organization-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source schema: ;
     rdfs:comment "The organization the agent belongs to or is." ;
+    skos:exactMatch schema:legalName ;
+    prov:wasRevisionOf sdc4:mc-eftvwi5byq6cdtd931qyxzw0 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-dl72d4nnlio02iw0arfyf8b8 a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Entity Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-entity-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The entity the event concerns (FHIR AuditEvent.entity.what). Holds the IRI of the referenced thing." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.entity.what> ;
+    prov:wasRevisionOf sdc4:mc-gcjyjrnp0wsfoelcp4m05c67 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-dltz1k3pbo4kr1q5af4x1rve a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Entity" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-entity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:exactMatch prov:Entity ;
+    prov:wasRevisionOf sdc4:mc-q0ckidtsg1x3iav6nrt8fo0l ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-dsn8yg6a3fh9ljteqtzt3jqh a sdc4-meta:ModelComponent ;
     rdfs:label "Outstanding Quantity" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/outstanding-quantity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The quantity of the line still outstanding after this despatch, in the unit stated." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DESPATCH-LINE> ;
+    prov:wasRevisionOf sdc4:mc-j4eujkbstsjx6pbbbmejajxg ;
     sdc4-meta:hasUnit sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-e2oitaxu8qmc3tmv354ytkz7 a sdc4-meta:ModelComponent ;
     rdfs:label "Agent Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/agent-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The identifier of a PROV agent: a URI or another globally unique identifier." ;
+    skos:exactMatch dcterms:identifier ;
+    prov:wasRevisionOf sdc4:mc-w2ruemcfy35rw60jl1t9dew2 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-e797xqjh4m89oy6onkez1kdi a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Scheme ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-scheme-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the taxation scheme, such as VAT, GST or a sales tax, as the parties' jurisdiction names it." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TAX-SCHEME> ;
+    prov:wasRevisionOf sdc4:mc-mexx9mfi4rglmgi71nqf37ux ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-e7khcmjdtfyoodwedqo7l40w a sdc4-meta:ModelComponent ;
     rdfs:label "Entity Label" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/entity-label> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "A human-readable label for a PROV entity." ;
+    skos:exactMatch rdfs:label ;
+    prov:wasRevisionOf sdc4:mc-m9minyaug6ypyzt52zfxlyyi ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-e81q10qaepnka2jia3apted1 a sdc4-meta:ModelComponent ;
     rdfs:label "Was Associated With Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-associated-with-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The agent associated with the activity (prov:wasAssociatedWith). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasAssociatedWith ;
+    prov:wasRevisionOf sdc4:mc-r48alj7hc3797qfjnf2uj71n ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-eh0rrl3vu0lppj2gsx75bdz2 a sdc4-meta:ModelComponent ;
     rdfs:label "System Location Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/system-location-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The site or facility that handled the item (FHIR AuditEvent.agent.location; prov:atLocation)." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.location> ;
+    prov:wasRevisionOf sdc4:mc-ujir739mf1g8ajeczs9nzh9m ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ejepwousbt51jztcyj82ot8f a sdc4-meta:ModelComponent ;
     rdfs:label "Entity Location" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/entity-location> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "Where a PROV entity is (prov:atLocation), as text." ;
+    skos:exactMatch prov:atLocation ;
+    prov:wasRevisionOf sdc4:mc-wn77qo3b1xjwc4dudtyme2io ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-eka6tf6qqbkthz5amfe8hk6f a sdc4-meta:ModelComponent ;
     rdfs:label "Length/Distance" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/length-distance> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "A length or distance, in SI length units." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Length> ;
+    prov:wasRevisionOf sdc4:mc-vl0xhkn7z4gkgq5j2psifiil ;
     sdc4-meta:hasUnit sdc4:mc-g7gz7adgd2fh6egkt84jnx7m ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-erjtbcazte0lc4hrfc0vjxyi a sdc4-meta:ModelComponent ;
     rdfs:label "Note" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/note> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source schema: ;
     rdfs:comment "Free text: a comment, remark or note attached to a record, up to 4000 characters." ;
+    skos:closeMatch schema:comment ;
+    skos:exactMatch <http://purl.obolibrary.org/obo/NCIT_C42619> ;
+    prov:wasRevisionOf sdc4:mc-zvkk8ztob9gmrvvkzyibyrzk ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr a sdc4-meta:ModelComponent ;
     rdfs:label "Document Reference ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-reference-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the referenced document." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT-REFERENCE> ;
+    prov:wasRevisionOf sdc4:mc-k153quyn7i9ravd1b3c61ad9 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-fcj7ep5bnwrwpon1ewwbmiaj a sdc4-meta:ModelComponent ;
     rdfs:label "Item Description" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-description> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "Free text describing the item of trade." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-k0n1pwt88vd4e97alxtobizg ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ff6ftxz8q6lmtqh7s1v4zi50 a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Scheme" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-scheme> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:Tax ;
+    prov:wasRevisionOf sdc4:mc-u23p2mgw0aw90lu5eh3o2ix0 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-fwffccxv8esthcgff02lf1z3 a sdc4-meta:ModelComponent ;
     rdfs:label "Ended At" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/ended-at-time> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "When the activity ended (prov:endedAtTime)." ;
+    skos:exactMatch prov:endedAtTime ;
+    prov:wasRevisionOf sdc4:mc-a5scyosu6j84vz350mqyrzl2 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-g1iich14xlg8nmc2t8ol9mt2 a sdc4-meta:ModelComponent ;
     rdfs:label "Business Document Audit" ;
     rdfs:comment "The audit of a business document record: the translator or application that produced it, its user, and the document it was read from (the ProvGov PROV entity)." ;
+    prov:wasRevisionOf sdc4:mc-vjsb1sede0row0dzz9hobson ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#AuditType> .
 
 sdc4:mc-g59d6kmh6yzt1o2ljjbwd1m1 a sdc4-meta:ModelComponent ;
     rdfs:label "Acted On Behalf Of Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/acted-on-behalf-of-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The agent on whose behalf this agent acted (prov:actedOnBehalfOf). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:actedOnBehalfOf ;
+    prov:wasRevisionOf sdc4:mc-og08xf6bu928uuz6t3y0e23f ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-hrennqf5mdq997d5lucb0g85 a sdc4-meta:ModelComponent ;
     rdfs:label "Business Document Translator Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/business-document-translator-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://github.com/Axius-SDC/BusinessDocumentsLibrary> ;
     rdfs:comment "The identifier of the translator or application that produced the record from a document received, or wrote a document from it (PROV agent identifier; the audit's system id)." ;
+    skos:closeMatch prov:SoftwareAgent ;
+    prov:wasRevisionOf sdc4:mc-q6n61ognf4b5e9dur9r6o26y ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-hru3sf69iqr164qu3tsun97s a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Category" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-category> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:Tax ;
+    prov:wasRevisionOf sdc4:mc-f3hxcmvvq1jtowruh5y3evhc ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-igzta7hy3pn0lshgw4ydrgyf a sdc4-meta:ModelComponent ;
     rdfs:label "Backorder Reason" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/backorder-reason> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "Why part of the line is on back order, as text." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DESPATCH-LINE> ;
+    prov:wasRevisionOf sdc4:mc-awg0cpwmv5a9e4cfgadwja8n ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ithawno454b9s0icatoz70kg a sdc4-meta:ModelComponent ;
     rdfs:label "Error Message" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/error-message> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source schema: ;
     rdfs:comment "The error the activity reported, if it failed." ;
+    skos:exactMatch schema:error ;
+    prov:wasRevisionOf sdc4:mc-xlgjqdpwdbn2re3mdh5yy2rk ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-j4hrkwshchhd7y2aeqlckn4o a sdc4-meta:ModelComponent ;
     rdfs:label "Manufacturer's Item Identification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/manufacturers-item-identification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:mpn ;
+    prov:wasRevisionOf sdc4:mc-u7d337s016i2dotve10nec4c ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-j4l7qg19zaa6fy1yy9y6t1bf a sdc4-meta:ModelComponent ;
     rdfs:label "Brand Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/brand-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The brand name of the item." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-z2hiu8mpip80cq23km4fggwr ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-jzo85vycye8l4vdshgrgpbm1 a sdc4-meta:ModelComponent ;
     rdfs:label "Started At" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/started-at-time> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "When the activity started (prov:startedAtTime)." ;
+    skos:exactMatch prov:startedAtTime ;
+    prov:wasRevisionOf sdc4:mc-sa4nl1kbpdr842fkucvfjkpq ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-kencxywhlf5dqqaa3ob04w4e a sdc4-meta:ModelComponent ;
     rdfs:label "Seller's Item Identification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/sellers-item-identification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:sku ;
+    prov:wasRevisionOf sdc4:mc-q597i0tjhythg66t0hrgzuny ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-kp5criptfbjemn1yckj9p3r4 a sdc4-meta:ModelComponent ;
     rdfs:label "Business Document Source" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/business-document-source> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://github.com/Axius-SDC/BusinessDocumentsLibrary> ;
+    skos:exactMatch prov:Entity ;
+    prov:wasRevisionOf sdc4:mc-ali2fmphdiyr4rsjmwhma86i ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-l5h02gaq8wqxkse6odny5ugr a sdc4-meta:ModelComponent ;
@@ -753,409 +931,778 @@ sdc4:mc-l5h02gaq8wqxkse6odny5ugr a sdc4-meta:ModelComponent ;
 
 sdc4:mc-l5kk93k1en42uj19onj3bvby a sdc4-meta:ModelComponent ;
     rdfs:label "Despatch Line" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/despatch-line-record> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:OrderItem ;
+    prov:wasRevisionOf sdc4:mc-siqapdkkf6hxhbai0mvgov02 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-l9l271jbrebo8sdd9zsrt8yi a sdc4-meta:ModelComponent ;
     rdfs:label "Document Description" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-description> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "Free text describing the referenced document for a reader." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT-REFERENCE> ;
+    prov:wasRevisionOf sdc4:mc-z181ta9jftxc7k63rv4nz1zv ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-lbz0n3t5ggbamot6ktib1vd0 a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Agent Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-agent-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The acting agent (FHIR AuditEvent.agent.who). Holds the IRI of the referenced thing." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.who> ;
+    prov:wasRevisionOf sdc4:mc-dkc2ccj5te35z9gd4bu1blcq ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-lgam25khvx0jgajxrp2nc5mv a sdc4-meta:ModelComponent ;
     rdfs:label "On Behalf Of Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/on-behalf-of-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The party on whose behalf the agent acted (FHIR agent.onBehalfOf; prov:actedOnBehalfOf). Holds the IRI of the referenced thing." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/provenance-definitions.html#Provenance.agent.onBehalfOf> ;
+    prov:wasRevisionOf sdc4:mc-nf1air1zbj8v9w66jozdxmyl ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-lh7ell6qgobztgr04gb1cwfc a sdc4-meta:ModelComponent ;
     rdfs:label "Item Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "A short name of the item, such as its catalogue name." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-iz74r6dn6ud4wqb2jsr8b82y ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-lhttl1j5dijqwitqrsiwf3n2 a sdc4-meta:ModelComponent ;
     rdfs:label "Agent Description" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/agent-description> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "A description of the agent and its responsibilities." ;
+    skos:exactMatch dcterms:description ;
+    prov:wasRevisionOf sdc4:mc-gb78cmuyo72hqs5apymdki7l ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-luytlavs40g71vp1hsf12ve0 a sdc4-meta:ModelComponent ;
     rdfs:label "Generated At" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/generated-at-time> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "When the entity was generated (prov:generatedAtTime)." ;
+    skos:exactMatch prov:generatedAtTime ;
+    prov:wasRevisionOf sdc4:mc-yk5nrxndulhebpi3hiywk8u8 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-lygbd1w0rpn80y7oe6qfzw5w a sdc4-meta:ModelComponent ;
     rdfs:label "Despatch Line 4.2.0" ;
+    prov:wasRevisionOf sdc4:mc-pgtnknyc9mx5o45d68yv0yef ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#DMType> .
 
 sdc4:mc-m6vgb61t22i8o3920xxf07uc a sdc4-meta:ModelComponent ;
     rdfs:label "Entity Value" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/entity-value> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The value of a PROV entity, or a reference to where its content can be found (prov:value)." ;
+    skos:exactMatch prov:value ;
+    prov:wasRevisionOf sdc4:mc-kmcck093437mfdlnxnrzm0xw ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-mb9j6ajcjhkvcnok0sronarx a sdc4-meta:ModelComponent ;
     rdfs:label "Was Invalidated By Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-invalidated-by-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The activity that invalidated this entity (prov:wasInvalidatedBy). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasInvalidatedBy ;
+    prov:wasRevisionOf sdc4:mc-h1vwqq8ulrb27qpl6zuzppnf ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-nim0o4dg8oomut6050siuhte a sdc4-meta:ModelComponent ;
     rdfs:label "Item Identification Value" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-identification-value> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the item, in the scheme the record names." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM-IDENTIFICATION> ;
+    prov:wasRevisionOf sdc4:mc-db1bt3xlh3m1jpvnmesx480v ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-nrfb1yx8e26j3y53x9bzusbt a sdc4-meta:ModelComponent ;
     rdfs:label "Sales Order Line ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/sales-order-line-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the referenced order line as the seller assigned it." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ORDER-LINE-REFERENCE> ;
+    prov:wasRevisionOf sdc4:mc-vzzejwis0nptpcqf5t5rb9sl ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-oa9ri67mkfd2nnk9gqh1q7d0 a sdc4-meta:ModelComponent ;
     rdfs:label "Was Attributed To Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-attributed-to-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The agent this entity is attributed to (prov:wasAttributedTo). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasAttributedTo ;
+    prov:wasRevisionOf sdc4:mc-kqlatg3rz00z58muv7j8toyl ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-of7yi7ml2oeq6w2p1jn1jera a sdc4-meta:ModelComponent ;
     rdfs:label "Item Extended ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-extended-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "An extended identifier that identifies the item with specific properties, such as a colour or a size, beyond its base identifier." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM-IDENTIFICATION> ;
+    prov:wasRevisionOf sdc4:mc-span8j8v0dghr4rjnit4s5uh ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-offk2y2k41w9prkt0cmisu5k a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Category ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-category-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier of the tax category within its scheme, as the jurisdiction codes it." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TAX-CATEGORY> ;
+    prov:wasRevisionOf sdc4:mc-p6c7q343dafqwvcq6m1ffz5i ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-oz59t7nut6zzmunszsky27j4 a sdc4-meta:ModelComponent ;
     rdfs:label "Was Generated By Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-generated-by-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The activity that generated this entity (prov:wasGeneratedBy). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasGeneratedBy ;
+    prov:wasRevisionOf sdc4:mc-bfn83x3fw1cyuqriuoquu9t1 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-pgbtu5x8ejicnpb4uk1fa6lp a sdc4-meta:ModelComponent ;
     rdfs:label "Volume" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/volume> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "A volume, in metric liquid units." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Volume> ;
+    prov:wasRevisionOf sdc4:mc-pkye7oq6g55daxxjtbiwe7uv ;
     sdc4-meta:hasUnit sdc4:mc-lnp7izhoh1fxop40bhzwancq ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-pynnt866960k13404b9rcmar a sdc4-meta:ModelComponent ;
     rdfs:label "Line ID" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/line-id> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identifier the buyer assigned to the line within the order." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-LINE-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-qnymhn26y7zfy7jav1pi3dqi ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-q287pmgxn4ygobkbh1wcev9g a sdc4-meta:ModelComponent ;
     rdfs:label "Entity Description" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/entity-description> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "A description of a PROV entity." ;
+    skos:exactMatch dcterms:description ;
+    prov:wasRevisionOf sdc4:mc-abub2eah26yd2uzni3p9l58i ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-qs8g053w9v9lf64crq9afu4v a sdc4-meta:ModelComponent ;
     rdfs:label "Item Dimensions" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-dimensions> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:size ;
+    prov:wasRevisionOf sdc4:mc-mnrjznltm3hkmgtepxraj8ix ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-qswjiompams5sp6jk53cgs3c a sdc4-meta:ModelComponent ;
     rdfs:label "Despatch Line" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/despatch-line> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:OrderItem ;
+    prov:wasRevisionOf sdc4:mc-adukypipz0oo5fmgsza5rbca ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-qu30uaogycv7p18tb58alubk a sdc4-meta:ModelComponent ;
     rdfs:label "Data Subject Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/data-subject-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The data subject or patient the event concerns (FHIR AuditEvent.patient; SDC DM.subject). Holds the IRI of the referenced thing." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.patient> ;
+    prov:wasRevisionOf sdc4:mc-sndpbhm3xbd6qtbyxmvh3i0e ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-rbnexawlj1rz0s5tukfu5z7n a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Category Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-category-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The name of the tax category." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TAX-CATEGORY> ;
+    prov:wasRevisionOf sdc4:mc-ehh24wvyu4fsa3rbeheft3kj ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-rroiv41j2gljpn25ivl25i02 a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The kind of activity, in the vocabulary of the domain (prov:type)." ;
+    skos:exactMatch prov:type ;
+    prov:wasRevisionOf sdc4:mc-jjzmhdxvbt97pq81iwqubtxk ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-rtlqu57koig23snek3ydnykp a sdc4-meta:ModelComponent ;
     rdfs:label "Pack Size" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/pack-size> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The number of items in a pack of the item." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-zf1gwuh6jx7iyy2w0aam4plx ;
     sdc4-meta:hasUnit sdc4:mc-c3ycqqk7ns1bvmsc0ricnsbn ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdCountType> .
 
 sdc4:mc-ryjbunjixav7pr6en8ifpw81 a sdc4-meta:ModelComponent ;
     rdfs:label "Tax Percent" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/tax-percent> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The rate of the tax category, as a percentage." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TAX-CATEGORY> ;
+    prov:wasRevisionOf sdc4:mc-v4zn5xtqlkni8qr3ly7e2j1a ;
     sdc4-meta:hasUnit sdc4:mc-bvz91uwa2c28sr0k5u85zx04 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-s7h1g0a5mndprwfk38ypflwu a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Agent" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-agent> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:exactMatch prov:Agent ;
+    prov:wasRevisionOf sdc4:mc-c179ilk2ns15cd5rzzdfd6f6 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-s8glan51q6x9dcug4s5oltac a sdc4-meta:ModelComponent ;
     rdfs:label "Was Derived From Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-derived-from-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The entity this entity was derived from (prov:wasDerivedFrom). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasDerivedFrom ;
+    prov:wasRevisionOf sdc4:mc-credrxhz4hg4c42sihm0wb6s ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-siuk4y7z9cnbehji4kl29il0 a sdc4-meta:ModelComponent ;
     rdfs:label "Item Identification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-identification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:productID ;
+    prov:wasRevisionOf sdc4:mc-cqqaghmjayj4vo9qv1xv2ezv ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-ti4iz125zfmn96ks9tfon530 a sdc4-meta:ModelComponent ;
     rdfs:label "Model Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/model-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The model name of the item." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-lgcfrui3pdx1rhceu488rxyy ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-tyqb17v2attbuu35cvpd07vy a sdc4-meta:ModelComponent ;
     rdfs:label "Software Version" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/software-version> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source schema: ;
     rdfs:comment "The version of a software agent." ;
+    skos:exactMatch schema:softwareVersion ;
+    prov:wasRevisionOf sdc4:mc-x0lebwtobgaelj5pev3258sd ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-u6vp5b222b9jcd63wovly6rj a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Activity" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-activity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:exactMatch prov:Activity ;
+    prov:wasRevisionOf sdc4:mc-vmikfu0irht9fmq7q02t3oqs ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-uqeh9hkwd3a9ty77n1gvopxg a sdc4-meta:ModelComponent ;
     rdfs:label "Was Revision Of Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-revision-of-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The entity this entity revises (prov:wasRevisionOf). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasRevisionOf ;
+    prov:wasRevisionOf sdc4:mc-lghqkvp7vapqk10l248kzqs8 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-urbto5aks1vceh8evrhzziep a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Description" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-description> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "A description of what the activity does and why." ;
+    skos:exactMatch dcterms:description ;
+    prov:wasRevisionOf sdc4:mc-hhusuzzig19rs46ngz23k5g7 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ux3hsxfihx3lnwgkem1oi50i a sdc4-meta:ModelComponent ;
     rdfs:label "Item Classification Code" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-classification-code> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The trade classification code of the item, in the classification the parties use." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-COMMODITY-CLASSIFICATION> ;
+    prov:wasRevisionOf sdc4:mc-aeu7ruba5it242eejjc653r9 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-vebq05x1azwstngz1fiuipxe a sdc4-meta:ModelComponent ;
     rdfs:label "Was Ended By Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-ended-by-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The entity that ended the activity (prov:wasEndedBy). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasEndedBy ;
+    prov:wasRevisionOf sdc4:mc-ueb5g1ojzlwwt0mnds5zb6wl ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-vqhfwctv4nhdjys1g9roguy7 a sdc4-meta:ModelComponent ;
     rdfs:label "Item" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:Product ;
+    prov:wasRevisionOf sdc4:mc-g1mdkay36qkfgmtv4lvsqe4x ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-vutnulo7rwl7cjvmbj1adprz a sdc4-meta:ModelComponent ;
     rdfs:label "Used Entity Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/used-entity-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "An entity the activity used (prov:used). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:used ;
+    prov:wasRevisionOf sdc4:mc-t0whhrqtnb54te4mk48i1ooj ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-vyukn425r2ro7kjvn57qop2u a sdc4-meta:ModelComponent ;
     rdfs:label "Commodity Classification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/commodity-classification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:category ;
+    prov:wasRevisionOf sdc4:mc-ku29eiis39dbz3td95f2x5ng ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-wajedlimje6qywslsmgjf7yu a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Event Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-event-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The identifier of the audit event." ;
+    skos:exactMatch dcterms:identifier ;
+    prov:wasRevisionOf sdc4:mc-fjhgr5fyqxt2crmg2cb5c513 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-wmx3tc9b10pka9v0yif371hi a sdc4-meta:ModelComponent ;
     rdfs:label "Document Reference Issue Date" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-reference-issue-date> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The date the referenced document was issued, as its sender assigned it." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT-REFERENCE> ;
+    prov:wasRevisionOf sdc4:mc-ncxchb14dkm790w4rnuzafju ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-x7k6a0gvzgzlehm8vqtnc0hf a sdc4-meta:ModelComponent ;
     rdfs:label "Commodity Code" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/commodity-code> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The harmonized international commodity code of the item, for customs and trade statistics." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-COMMODITY-CLASSIFICATION> ;
+    prov:wasRevisionOf sdc4:mc-lx0s1wl1avkrf61p5j3135bn ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-xdi5zn4v7qusx3sxuevhn0pz a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Event" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-event> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
+    skos:exactMatch <http://hl7.org/fhir/StructureDefinition/AuditEvent> ;
+    prov:wasRevisionOf sdc4:mc-t2tvd3wylxrstdeu5aw6gkw1 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-xhwniq5a43lg0f3e8yu7bydv a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Recorded At" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-recorded-at> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "When the audit event was recorded (FHIR AuditEvent.recorded)." ;
+    skos:exactMatch <http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.recorded> ;
+    prov:wasRevisionOf sdc4:mc-uwiosm2q9ym3ewr4de910s70 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0 a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Label" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-label> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "A human-readable label for a PROV activity." ;
+    skos:exactMatch rdfs:label ;
+    prov:wasRevisionOf sdc4:mc-r6hkunjm2q0hlxiknlc9ljix ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-xuup8sfy7ed8noq4ilzsdzql a sdc4-meta:ModelComponent ;
     rdfs:label "Was Informed By Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-informed-by-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "An activity that informed this one (prov:wasInformedBy). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasInformedBy ;
+    prov:wasRevisionOf sdc4:mc-qh84jdzp1kxt85aq4ilo0svk ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-y3r6ojmqhhfo6xyx91324x5s a sdc4-meta:ModelComponent ;
     rdfs:label "Weight" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/weight> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "The weight or mass of a person or object, in SI mass units." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Mass> ;
+    prov:wasRevisionOf sdc4:mc-cc2p4vt57qgbdttxkngwhv93 ;
     sdc4-meta:hasUnit sdc4:mc-n7s7hcgef4pxius8a0l6r5qp ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-y410oalhbjou8xqgxrk4yzt0 a sdc4-meta:ModelComponent ;
     rdfs:label "Buyer's Item Identification" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/buyers-item-identification> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:productID ;
+    prov:wasRevisionOf sdc4:mc-a80v6wq587y2fbws71tku996 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-y6gmgdstub2r1k1rm565awtk a sdc4-meta:ModelComponent ;
     rdfs:label "Had Plan Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/had-plan-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The plan the activity followed (prov:hadPlan). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:hadPlan ;
+    prov:wasRevisionOf sdc4:mc-vhezo2cckpe92x4c3j2memeh ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-y6sbjsh8hdgru235gej391yy a sdc4-meta:ModelComponent ;
     rdfs:label "Pack Quantity" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/pack-quantity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The unit packaging quantity: the number of subunits making up the item." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-reydo3ozx3ie5sit1rfwsoc4 ;
     sdc4-meta:hasUnit sdc4:mc-c3ycqqk7ns1bvmsc0ricnsbn ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdCountType> .
 
 sdc4:mc-y7wzdsm4365l5vpwb0btqo4y a sdc4-meta:ModelComponent ;
     rdfs:label "Delivered Quantity" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/delivered-quantity> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The quantity despatched on the line, in the unit stated." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DESPATCH-LINE> ;
+    prov:wasRevisionOf sdc4:mc-zcscx4615uj8lj0mhwlfcb41 ;
     sdc4-meta:hasUnit sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdQuantityType> .
 
 sdc4:mc-ybxc5m17ym3ictmkskphr8kl a sdc4-meta:ModelComponent ;
     rdfs:label "Line Document Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/line-document-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:DigitalDocument ;
+    prov:wasRevisionOf sdc4:mc-ed2ps98xb93s24el1z94lx7x ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-yej7nef77lfjfljpm36w5fx7 a sdc4-meta:ModelComponent ;
     rdfs:label "Invalidated At" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/invalidated-at-time> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "When the entity ceased to be usable (prov:invalidatedAtTime)." ;
+    skos:exactMatch prov:invalidatedAtTime ;
+    prov:wasRevisionOf sdc4:mc-hswapeutuik067dokidnbv88 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType> .
 
 sdc4:mc-yes677e94e1eiv1nwlx17m31 a sdc4-meta:ModelComponent ;
     rdfs:label "Entity Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/entity-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The identifier of a PROV entity: a URI or another globally unique identifier." ;
+    skos:exactMatch dcterms:identifier ;
+    prov:wasRevisionOf sdc4:mc-i1defiugxfdcwfb9rqv4p5tz ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-yfhcn4ujfgqko6zd1j0iodjz a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Identifier" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-identifier> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The identifier of a PROV activity: a URI or another globally unique identifier." ;
+    skos:exactMatch dcterms:identifier ;
+    prov:wasRevisionOf sdc4:mc-wr06h54xqqw2q9id8i9673jy ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-ywguxqvl4z0ch6tnqw76lcyz a sdc4-meta:ModelComponent ;
     rdfs:label "Document Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:DigitalDocument ;
+    prov:wasRevisionOf sdc4:mc-uk03ahua6zv9d0i5tqq5qzmh ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-ywmoet9vtwdswhwplyl8dkez a sdc4-meta:ModelComponent ;
     rdfs:label "Order Line Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/order-line-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
+    skos:exactMatch schema:OrderItem ;
+    prov:wasRevisionOf sdc4:mc-c3qfzlybvce95akizb8gcbtw ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType> .
 
 sdc4:mc-z11a8fxljsa85hl9vya7oxds a sdc4-meta:ModelComponent ;
     rdfs:label "Software Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/software-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source schema: ;
     rdfs:comment "The name of a software agent." ;
+    skos:exactMatch schema:SoftwareApplication ;
+    prov:wasRevisionOf sdc4:mc-aa663ivutjf2fs4757t0bbzy ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-z4nm96h08ariy3oqkszq09o8 a sdc4-meta:ModelComponent ;
     rdfs:label "Outstanding Reason" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/outstanding-reason> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "Why part of the line is outstanding, as text." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DESPATCH-LINE> ;
+    prov:wasRevisionOf sdc4:mc-lmd7tnh359upc16za6rqyv9g ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-z6b6bm8vwva4qxaylwunz5im a sdc4-meta:ModelComponent ;
     rdfs:label "Was Started By Reference" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/was-started-by-reference> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The entity that started the activity (prov:wasStartedBy). Holds the IRI of the referenced thing." ;
+    skos:exactMatch prov:wasStartedBy ;
+    prov:wasRevisionOf sdc4:mc-ginfqbk7q59ld2r4us8sjnv1 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-zgnshka17odaq1oroprf59uq a sdc4-meta:ModelComponent ;
     rdfs:label "Agent Name" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/agent-name> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The name of the agent (foaf:name)." ;
+    skos:exactMatch foaf:name ;
+    prov:wasRevisionOf sdc4:mc-xxe21o9ojzmy9wxxky1tnmog ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-bvz91uwa2c28sr0k5u85zx04 a sdc4-meta:ModelComponent ;
     rdfs:label "Percentage" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/units-percentage> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "Parts per hundred." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    prov:wasRevisionOf sdc4:mc-ilfau3iljz8esc037oud0mzh ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-c3ycqqk7ns1bvmsc0ricnsbn a sdc4-meta:ModelComponent ;
     rdfs:label "Items" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/units-items> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "A count of discrete things, with no dimension." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Dimensionless> ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-lnp7izhoh1fxop40bhzwancq a sdc4-meta:ModelComponent ;
     rdfs:label "Volume/Liquid Capacity (SI - Metric)" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/units-volume-liquid-si> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "Metric units of liquid volume: millilitre, litre." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Volume> ;
+    prov:wasRevisionOf sdc4:mc-mqbcbxwpxl11gebwk7fc30il ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-qnu4571wlhiqe1w451vjqix2 a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Agent Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-agent-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The kind of PROV agent: person, organization or software agent." ;
+    skos:exactMatch prov:Agent ;
+    prov:wasRevisionOf sdc4:mc-i16vqj89it3db7d3c5qjko9p ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-n7s7hcgef4pxius8a0l6r5qp a sdc4-meta:ModelComponent ;
     rdfs:label "Mass/Weight (SI - Metric)" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/units-mass-si> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "SI units of mass: milligram, gram, kilogram." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Mass> ;
+    prov:wasRevisionOf sdc4:mc-tjxxdsd6idyzqygrncojauxn ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-orfh3fk40nv9ofmsosafgp1v a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Event Outcome" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-event-outcome> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The result of an audited event (FHIR AuditEvent.outcome)." ;
+    skos:exactMatch <http://hl7.org/fhir/audit-event-outcome> ;
+    prov:wasRevisionOf sdc4:mc-rpz1czz06jhpahmfz30rblvp ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-quojfccbkk4sp20pdk76vsgn a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Derivation Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-derivation-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "How one entity was derived from another: a general derivation, a revision, a quotation or a primary source." ;
+    skos:exactMatch prov:Derivation ;
+    prov:wasRevisionOf sdc4:mc-g2xnh3uhnlrnqlo7ki2s0fs3 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-g7gz7adgd2fh6egkt84jnx7m a sdc4-meta:ModelComponent ;
     rdfs:label "Length/Distance (SI - Metric)" ;
+    dcterms:identifier <https://axius-sdc.com/library/default/units-length-si> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://qudt.org/> ;
     rdfs:comment "SI units of length: millimetre, centimetre, metre, kilometre." ;
+    skos:exactMatch <http://qudt.org/vocab/quantitykind/Length> ;
+    prov:wasRevisionOf sdc4:mc-y28mhe3jdzi9b8ztn3fxodtf ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
 sdc4:mc-l7duxm1yylt169um01wfni3h a sdc4-meta:ModelComponent ;
     rdfs:label "Line Status" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/line-status> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The status of the line with respect to its original state: added, revised, cancelled, disputed, or no change of status." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-LINE-ITEM> ;
+    prov:wasRevisionOf sdc4:mc-sb5gat3jakjg1j6m78nq79in ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-nl0mwmfibpkq2gbworew99fb a sdc4-meta:ModelComponent ;
     rdfs:label "PROV Entity Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/prov-entity-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:comment "The kind of PROV entity: a plain entity, a collection, an empty collection, a bundle or a plan." ;
+    skos:exactMatch prov:Entity ;
+    prov:wasRevisionOf sdc4:mc-i4e2nod7ss9d4cumhn2pah8b ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-o77vwg7rktjazt7tdxhx7juk a sdc4-meta:ModelComponent ;
     rdfs:label "Audit Event Action" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/audit-event-action> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The operation performed in a logged access event (FHIR AuditEvent.action). Read and Execute change no state and are audit facts, not workflow moves." ;
+    skos:exactMatch <http://hl7.org/fhir/audit-event-action> ;
+    prov:wasRevisionOf sdc4:mc-ce1c8sydkov8bkv4dgdmwe5x ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-cmwrz6e805qd068upq58egqu a sdc4-meta:ModelComponent ;
     rdfs:label "Item Identification Scheme" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/item-identification-scheme> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "The identification system an item identifier belongs to: a GS1 Global Trade Item Number, the buyer's item number, the seller's item number, the manufacturer's item number, a catalogue item number, or a system the parties agreed between themselves. A GTIN is GS1's and a buyer's item number is the buyer's; the record says which." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-ITEM-IDENTIFICATION> ;
+    prov:wasRevisionOf sdc4:mc-k84kh4trdynaoi242c268lat ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-l11s54pevcclh5gf57j356oy a sdc4-meta:ModelComponent ;
     rdfs:label "Document Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/document-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> ;
     rdfs:comment "What kind of document is referenced: a quotation, a contract, a catalogue, the originator's document, an earlier order, or another document." ;
     rdfs:seeAlso <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT-REFERENCE> ;
+    prov:wasRevisionOf sdc4:mc-hyw1higymybzar9tv2ze77xa ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-lt8gq0d1x5bdff7zrs7zz4ew a sdc4-meta:ModelComponent ;
     rdfs:label "Activity Status" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/activity-status> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://w3id.org/dpv> ;
     rdfs:comment "The state of an activity, from the Data Privacy Vocabulary activity status concepts." ;
+    skos:closeMatch <https://w3id.org/dpv#ActivityStatus> ;
+    prov:wasRevisionOf sdc4:mc-wl6j4ekcmu4hvt2m12zw4zp8 ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-x5axon2x8uymw61i9npwjry9 a sdc4-meta:ModelComponent ;
     rdfs:label "Confidentiality" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/confidentiality> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://terminology.hl7.org/> ;
     rdfs:comment "The level of protection the information requires (HL7 v3 Confidentiality). At assembly the value populates a component's act tag." ;
+    skos:exactMatch <http://terminology.hl7.org/CodeSystem/v3-Confidentiality> ;
+    prov:wasRevisionOf sdc4:mc-vbctgmdcwps5b3r3l6sboa6y ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-q1dmrnj9tdcoxcvjd0348mpr a sdc4-meta:ModelComponent ;
     rdfs:label "Purpose of Use" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/purpose-of-use> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://terminology.hl7.org/> ;
     rdfs:comment "Why the information was used (HL7 v3 ActReason purpose of use). Activity context, not an access-control tag." ;
+    skos:exactMatch <http://terminology.hl7.org/CodeSystem/v3-ActReason> ;
+    prov:wasRevisionOf sdc4:mc-d1evlz8yvdlwt6ia9fjq4pgj ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-z8khthbfgqvxxc6jkp6r9mdl a sdc4-meta:ModelComponent ;
     rdfs:label "Provenance Agent Type" ;
+    dcterms:identifier <https://axius-sdc.com/library/provgov/provenance-agent-type> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <http://hl7.org/fhir/R4/> ;
     rdfs:comment "The functional role of an agent in an activity (FHIR Provenance.agent.type)." ;
+    skos:exactMatch <http://terminology.hl7.org/CodeSystem/provenance-participant-type> ;
+    prov:wasRevisionOf sdc4:mc-jujsdur1igws8orw6tvvlqco ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType> .
 
 sdc4:mc-ntkkz1y6mcw04pswtx7ghkn4 a sdc4-meta:ModelComponent ;
     rdfs:label "Trade Units" ;
+    dcterms:identifier <https://axius-sdc.com/library/business/units-trade> ;
+    dcterms:publisher <https://axius-sdc.com> ;
+    dcterms:source <https://unece.org/trade/uncefact/cl-recommendations> ;
     rdfs:comment "The units a business document line is ordered, priced, delivered or packed in: the UN/ECE Recommendation 20 codes for discrete packaging (each, case, pack, pallet, box, carton, dozen) and the dimensional units in common use, each defined by the Recommendation 20 entry or the QUDT unit it means. The complete list of 1,732 codes is domain content and stays in data/codes." ;
     rdfs:seeAlso <https://unece.org/trade/uncefact/cl-recommendations> ;
+    skos:closeMatch <http://qudt.org/schema/qudt/Unit> ;
     sdc4-meta:isConstrainedByRmComponent <https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType> .
 
