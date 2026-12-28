@@ -65,6 +65,33 @@ class VersionTests(SimpleTestCase):
 
 
 @PLAIN_STATIC
+class HeaderTests(SimpleTestCase):
+    """The console's header names the party whose stack it is."""
+
+    def page(self):
+        return render('console/index.html', {'domains': [], 'stated': [], 'total_records': 0})
+
+    def test_each_stack_names_its_own_party(self):
+        for name, party, other in (('halvorsen', 'Halvorsen Foods', 'Kestrel Mercantile'),
+                                   ('retailer', 'Kestrel Mercantile', 'Halvorsen Foods')):
+            with self.settings(STACK_NAME=name):
+                page = self.page()
+            self.assertIn(party, page)
+            self.assertNotIn(other, page)
+
+    def test_a_stack_under_another_name_claims_no_party(self):
+        with self.settings(STACK_NAME='trial'):
+            page = self.page()
+        self.assertIn('HalvorsenDemo', page)
+        self.assertNotIn('Halvorsen Foods', page)
+
+    def test_nothing_is_left_of_the_skeleton_it_came_from(self):
+        page = self.page()
+        self.assertNotIn('National', page)
+        self.assertNotIn('>RC<', page)
+
+
+@PLAIN_STATIC
 class FrontPageTests(SimpleTestCase):
     """The front page says what a record with a gap is: they state an absence, and they pass."""
 

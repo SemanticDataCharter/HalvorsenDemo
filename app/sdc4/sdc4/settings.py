@@ -17,6 +17,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # that does not match it.
 APP_VERSION = (BASE_DIR / 'VERSION').read_text(encoding='utf-8').strip()
 
+# Whose stack this is: APP_NAME, from env/<name>.env. The console's header names the party.
+STACK_NAME = config('APP_NAME', default='halvorsen')
+
 
 def _discover_local_apps():
     """Auto-discover installed DM apps by scanning for directories with apps.py."""
@@ -113,6 +116,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'sdc4.context_processors.app_version',
+                'sdc4.context_processors.stack',
             ],
         },
     },

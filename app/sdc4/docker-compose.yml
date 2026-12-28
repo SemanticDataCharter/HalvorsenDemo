@@ -173,6 +173,8 @@ services:
       DEBUG: "${DEBUG:-True}"
       ALLOWED_HOSTS: "${ALLOWED_HOSTS:-localhost,127.0.0.1}"
       # Enterprise Stack Indicator
+      # Which party's stack this is; the console's header names it
+      APP_NAME: ${APP_NAME:-halvorsen}
       SDC4_STACK: enterprise
 
   celery:

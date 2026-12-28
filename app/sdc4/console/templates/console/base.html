@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Record{% endblock %} &middot; National Data Platform</title>
+<title>{% block title %}Record{% endblock %} &middot; {{ stack.party }}</title>
 <link rel="stylesheet" href="{% static 'console/console.css' %}">
 {% comment %}
   Vendored, not from a CDN: this stack is meant to clone and run on a machine
@@ -16,9 +16,9 @@
 
 <div class="topbar">
   <div class="crest">
-    <div class="seal">RC</div>
-    <div class="name">Halvorsen Foods and Kestrel Mercantile</div>
-    <div class="sys">National Data Platform</div>
+    <div class="seal">{{ stack.seal }}</div>
+    <div class="name">{{ stack.party }}</div>
+    <div class="sys">{{ stack.role }}</div>
   </div>
   <div class="who">{% block role %}Demonstration environment{% endblock %}</div>
 </div>
