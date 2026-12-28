@@ -27,7 +27,7 @@ the two are one chain: `verify --chain` follows it, and `settlement/verify_all.p
 links. The payment documents are not chained: the Order workflow the models bind has no state an invoice, credit note
 or remittance moves to that means paid.
 
-Each Receipt costs the issuer's account one credit. The parties' private keys stay in settlement/keys/
+Each Receipt costs the issuer's account 1,000 credits ($1.00). The parties' private keys stay in settlement/keys/
 and are not committed; their key documents are.
 """
 from __future__ import annotations

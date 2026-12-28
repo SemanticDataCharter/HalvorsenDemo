@@ -21,7 +21,7 @@ help:
 	@echo "  make generate        Generate the records and the UBL documents on the host (writes app/sdc4/import_data/)."
 	@echo "  make load            Load the retailer's records, then the supplier's."
 	@echo "  make test            Run the datagen and round-trip tests on the host."
-	@echo "  make settle          Settle the deductions, and the Torvale order's release, live against the issuer (needs SDCRECEIPT_TOKEN or settlement/.token; one credit a Receipt)."
+	@echo "  make settle          Settle the deductions, and the Torvale order's release, live against the issuer (needs SDCRECEIPT_TOKEN or settlement/.token; 1,000 credits, one dollar, a Receipt)."
 	@echo "  make verify-settlements  Verify the Receipts held in settlement/ offline, against the record and schema bytes here."
 	@echo ""
 	@echo "  $(RETAILER_URL)/console/    the retailer's records (Kestrel Mercantile)"
