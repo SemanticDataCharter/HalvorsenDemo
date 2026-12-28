@@ -6,7 +6,7 @@ own bytes as the generator writes them.
 
     python settlement/verify_all.py            # after make generate
 
-Prints one line per Receipt and exits non-zero if any fails. This is what the demo page runs, and what
+Prints one line per Receipt and exits non-zero if any fails, or if a record it names is not generated yet. This is what the demo page runs, and what
 `make verify-settlements` runs.
 """
 from __future__ import annotations
@@ -67,16 +67,26 @@ def main() -> int:
         print("no settlements yet: run settlement/settle.py with an issuer token")
         return 0
     keys = key_documents()
-    bad = 0
+    bad = absent = 0
     for entry in json.loads(index_path.read_text(encoding="utf-8")):
         r = check(entry, keys)
         ok = r["verified"] and r["payload_matches"] and r["schema_matches"]
-        bad += not ok
-        print(f"{'VERIFIED' if ok else 'FAILED  '} {r['receipt_advice_id']} {r['decision']:<6} receipt {r['receipt_id']} triggers {r['triggers']} payload {'ok' if r['payload_matches'] else 'MISMATCH'} schema {'ok' if r['schema_matches'] else 'MISMATCH'}"
+        # the record is generated, not committed: absent is not the same as changed
+        no_record = not r["payload_present"] and r["verified"] and r["schema_matches"]
+        absent += no_record
+        bad += not ok and not no_record
+        word = "VERIFIED" if ok else "NO RECORD" if no_record else "FAILED"
+        payload = "ok" if r["payload_matches"] else "MISMATCH" if r["payload_present"] else "absent"
+        print(f"{word:<9} {r['receipt_advice_id']} {r['decision']:<6} receipt {r['receipt_id']} triggers {r['triggers']} payload {payload} schema {'ok' if r['schema_matches'] else 'MISMATCH'}"
               + (f" chain of {r['chain']}, after {r['previous_receipt_id']}" if r["chain"] > 1 else "")
               + (f"  {r['failures']}" if r["failures"] else ""))
-    print(f"{bad} failed" if bad else "every Receipt verifies against the record bytes and the schema bytes held here")
-    return 1 if bad else 0
+    if bad:
+        print(f"{bad} failed")
+    if absent:
+        print(f"{absent} not checked against a record: the records are not generated yet. Run `make generate`, then this again.")
+    if not bad and not absent:
+        print("every Receipt verifies against the record bytes and the schema bytes held here")
+    return 1 if bad or absent else 0
 
 
 if __name__ == "__main__":

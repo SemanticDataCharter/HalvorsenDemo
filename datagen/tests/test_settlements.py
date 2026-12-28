@@ -60,3 +60,26 @@ def test_every_receipt_verifies_offline_against_the_record_and_schema_bytes(tmp_
             assert r["decision"] == "PERMIT" and r["triggers"] == 2
         else:
             assert r["decision"] == "DENY"
+
+
+def run_verify_all(import_root):
+    import subprocess
+    env = dict(os.environ, HALVORSEN_IMPORT_DIR=str(import_root))
+    return subprocess.run([sys.executable, os.path.join(ROOT, "settlement", "verify_all.py")], env=env, capture_output=True, text=True)
+
+
+def test_a_record_not_generated_yet_is_not_called_a_mismatch(tmp_path):
+    out = run_verify_all(tmp_path)
+    assert out.returncode == 1   # nothing was checked against a record, so it does not pass either
+    assert "make generate" in out.stdout and "NO RECORD" in out.stdout
+    assert "MISMATCH" not in out.stdout and "FAILED" not in out.stdout and "failed" not in out.stdout
+
+
+def test_a_changed_record_still_fails(tmp_path):
+    e = norm(entries()[0])
+    path = tmp_path.joinpath(*e["record_dir"].split("/")) / e["record_file"]
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"<changed/>")
+    out = run_verify_all(tmp_path)
+    line = next(x for x in out.stdout.splitlines() if e["receipt_id"] in x)
+    assert out.returncode == 1 and line.startswith("FAILED") and "payload MISMATCH" in line
