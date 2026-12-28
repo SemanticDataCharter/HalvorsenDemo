@@ -26,7 +26,7 @@ class ReceiptAdviceHeaderInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: gz2fyz3zinewabwfuh1r04rc
+    DM CT_ID: emt5mcix52bbtdvwibdusmo3
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class ReceiptAdviceHeaderInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'gz2fyz3zinewabwfuh1r04rc'
+    DM_CT_ID = 'emt5mcix52bbtdvwibdusmo3'
     DM_LABEL = 'ReceiptAdviceHeader'
 
     class Meta:

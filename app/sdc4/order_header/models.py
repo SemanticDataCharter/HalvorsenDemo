@@ -26,7 +26,7 @@ class OrderHeaderInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: h03uuodjmkqxq1cg6rck0qkd
+    DM CT_ID: fpksu9fhrs62jtjl4pht89ao
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class OrderHeaderInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'h03uuodjmkqxq1cg6rck0qkd'
+    DM_CT_ID = 'fpksu9fhrs62jtjl4pht89ao'
     DM_LABEL = 'OrderHeader'
 
     class Meta:
