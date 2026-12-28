@@ -90,6 +90,9 @@ class HeaderTests(SimpleTestCase):
         self.assertNotIn('National', page)
         self.assertNotIn('>RC<', page)
 
+    def test_every_menu_item_leads_somewhere(self):
+        self.assertNotIn('href="#"', self.page())
+
 
 @PLAIN_STATIC
 class FrontPageTests(SimpleTestCase):
