@@ -7,11 +7,11 @@
     "tool": "pip install sdcreceipt",
     "command": "sdcreceipt verify receipt.json --issuer-keys sdcstudio-signing-keys.json --party-keys <each party's key document>",
     "keys_url": "https://sdcstudio.axius-sdc.com/.well-known/sdcstudio-signing-keys.json",
-    "schema_url": "https://semanticdatacharter.com/dmlib/dm-gz2fyz3zinewabwfuh1r04rc.xsd",
-    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-gz2fyz3zinewabwfuh1r04rc.xsd?sha256=3936a49318293515559804a7422a146ebd04a80b75acd86bb382f9b5ab5cb095"
+    "schema_url": "https://semanticdatacharter.com/dmlib/dm-ewwu3kd3hpkdj8e5e2a2hrhe.xsd",
+    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-ewwu3kd3hpkdj8e5e2a2hrhe.xsd?sha256=d89bc017635013194c526e2c77bed72633e1a9f7b0bc034b5d31ab5ff300c5ed"
   },
   "wallet": {
     "charged": "1.00",
-    "balance": "290.0000"
+    "balance": "247.8000"
   }
 }

@@ -8,15 +8,15 @@
         "target_symbol": "OrderProcessing",
         "target_label": "Order: orderproblem orderprocessing states",
         "target_ordinal": 1.0,
-        "target_component_id": "mc-wchjtpjshozfm3pwzpp4lu5s",
+        "target_component_id": "mc-g4fepsjosqrb9dkoapagd4ax",
         "paths": [
-          "mc-wchjtpjshozfm3pwzpp4lu5s"
+          "mc-g4fepsjosqrb9dkoapagd4ax"
         ]
       }
     ],
     "workflow": [
       {
-        "path": "mc-r3ptl4b9w3uoeryziruyyr0g",
+        "path": "mc-yjq9jx44ojnwlal0und8gnzb",
         "states": [
           "OrderPaymentDue",
           "OrderProcessing",
@@ -25,49 +25,49 @@
         ]
       },
       {
-        "path": "mc-nwm9jgu4xn7k4de1ccvi0ls9",
+        "path": "mc-vwibwnrpic50z49srqtds8u5",
         "states": [
           "OrderDelivered",
           "OrderReturned"
         ]
       },
       {
-        "path": "mc-kk7748z9xt41jyg406y8qr73",
+        "path": "mc-uiyrmdg36ugshzspkru2q36a",
         "states": [
           "OrderInTransit",
           "OrderProblem"
         ]
       },
       {
-        "path": "mc-i73y73c1wb9rleqbf86olf8w",
+        "path": "mc-iblr7nqtw9y14df0mcmel10g",
         "states": [
           "OrderPaymentDue",
           "OrderCancelled"
         ]
       },
       {
-        "path": "mc-wchjtpjshozfm3pwzpp4lu5s",
+        "path": "mc-g4fepsjosqrb9dkoapagd4ax",
         "states": [
           "OrderProblem",
           "OrderProcessing"
         ]
       },
       {
-        "path": "mc-ljk2wd9f30r9oftbcilg32ur",
+        "path": "mc-mtxupcl8ni4e7xerofu8gf2i",
         "states": [
           "OrderProcessing",
           "OrderCancelled"
         ]
       },
       {
-        "path": "mc-jbbwrh34rewkegfgw8w622o1",
+        "path": "mc-vq0kg0rkj2yos3lz7gws9b28",
         "states": [
           "OrderProcessing",
           "OrderProblem"
         ]
       },
       {
-        "path": "mc-xgf58rmpjqu8obiclzadb7av",
+        "path": "mc-d4wwzm8pbfg1ybojgtsazgmo",
         "states": [
           "OrderProcessing",
           "OrderPickupAvailable",
@@ -81,11 +81,11 @@
     "tool": "pip install sdcreceipt",
     "command": "sdcreceipt verify receipt.json --issuer-keys sdcstudio-signing-keys.json --party-keys <each party's key document>",
     "keys_url": "https://sdcstudio.axius-sdc.com/.well-known/sdcstudio-signing-keys.json",
-    "schema_url": "https://semanticdatacharter.com/dmlib/dm-gz2fyz3zinewabwfuh1r04rc.xsd",
-    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-gz2fyz3zinewabwfuh1r04rc.xsd?sha256=3936a49318293515559804a7422a146ebd04a80b75acd86bb382f9b5ab5cb095"
+    "schema_url": "https://semanticdatacharter.com/dmlib/dm-emt5mcix52bbtdvwibdusmo3.xsd",
+    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-emt5mcix52bbtdvwibdusmo3.xsd?sha256=703ac2e92920b0c0dda4eac9d627c8af9c503df5eedd381f99dbd4b5f5a133d5"
   },
   "wallet": {
     "charged": "1.00",
-    "balance": "294.0000"
+    "balance": "256.8000"
   }
 }

@@ -3,10 +3,10 @@
   "issued_by": "Torvale Markets, Inc.",
   "to": "Halvorsen Foods, Inc.",
   "order_id": "TV-PO-2026-000001",
-  "released_by_receipt": "kylqj62nqcfyw7487wa48bcj",
+  "released_by_receipt": "pn0f9e14p49mdyqhx4gj9hb9",
   "profile": {
     "model": "Torvale Order Header",
-    "model_ct": "v2sxi102cbslfzof0xr1b86d",
+    "model_ct": "ewwu3kd3hpkdj8e5e2a2hrhe",
     "delivery_terms": "DDP",
     "delivery_window_days": {
       "magnitude": "2",
