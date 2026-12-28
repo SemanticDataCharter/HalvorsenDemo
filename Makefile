@@ -8,11 +8,12 @@
 #   make demo        # both stacks up, the year of orders generated, both sides loaded
 # then open http://localhost:18300/console/ (the retailer) and http://localhost:18200/console/ (the supplier)
 COMPOSE_FILE := app/sdc4/docker-compose.yml
+IMAGE := ghcr.io/semanticdatacharter/halvorsendemo:$(or $(IMAGE_TAG),local)
 HALVORSEN := docker compose -p halvorsen --env-file env/halvorsen.env -f $(COMPOSE_FILE)
 RETAILER  := docker compose -p retailer  --env-file env/retailer.env  -f $(COMPOSE_FILE)
 HALVORSEN_URL := http://localhost:18200
 RETAILER_URL  := http://localhost:18300
-.PHONY: help up down demo generate load load-halvorsen load-retailer wait test clean version release-check pull build settle verify-settlements
+.PHONY: help image up down demo generate load load-halvorsen load-retailer wait test clean version release-check pull build settle verify-settlements
 
 help:
 	@echo "HalvorsenDemo quickstart:"
@@ -31,7 +32,12 @@ help:
 # would make them root-owned on Linux, and the host-side generate could not write into them.
 IMPORT_DIRS := app/sdc4/import_data/halvorsen app/sdc4/import_data/retailer
 
-up:
+# The web and celery services share one image. Built here first: left to `up`, a first run builds it twice at once and
+# the second build fails because the name is taken.
+image:
+	@docker image inspect $(IMAGE) >/dev/null 2>&1 || $(RETAILER) build web
+
+up: image
 	mkdir -p $(IMPORT_DIRS)
 	$(RETAILER) up -d
 	$(HALVORSEN) up -d
