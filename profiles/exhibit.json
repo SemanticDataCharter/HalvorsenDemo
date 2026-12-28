@@ -3,13 +3,13 @@
     {
       "model": "Order Header",
       "retailer": "Kestrel Mercantile",
-      "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
+      "ct_id": "fpksu9fhrs62jtjl4pht89ao",
       "requirements": []
     },
     {
       "model": "Torvale Order Header",
       "retailer": "Torvale Markets",
-      "ct_id": "v2sxi102cbslfzof0xr1b86d",
+      "ct_id": "ewwu3kd3hpkdj8e5e2a2hrhe",
       "requirements": [
         {
           "cluster": "Torvale Order Header",
@@ -49,14 +49,14 @@
         {
           "model": "Order Header",
           "retailer": "Kestrel Mercantile",
-          "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
+          "ct_id": "fpksu9fhrs62jtjl4pht89ao",
           "values": 254,
           "refused": []
         },
         {
           "model": "Torvale Order Header",
           "retailer": "Torvale Markets",
-          "ct_id": "v2sxi102cbslfzof0xr1b86d",
+          "ct_id": "ewwu3kd3hpkdj8e5e2a2hrhe",
           "values": 254,
           "refused": [
             "'DAP' is not in the list ['DDP']",
@@ -73,7 +73,7 @@
         {
           "model": "Order Header",
           "retailer": "Kestrel Mercantile",
-          "ct_id": "h03uuodjmkqxq1cg6rck0qkd",
+          "ct_id": "fpksu9fhrs62jtjl4pht89ao",
           "values": 143,
           "refused": [
             "'Pack specification' is not in the list ['Quotation', 'Request for quotation', 'Contract', 'Catalogue', 'Originator document', ...]"
@@ -82,7 +82,7 @@
         {
           "model": "Torvale Order Header",
           "retailer": "Torvale Markets",
-          "ct_id": "v2sxi102cbslfzof0xr1b86d",
+          "ct_id": "ewwu3kd3hpkdj8e5e2a2hrhe",
           "values": 143,
           "refused": []
         }

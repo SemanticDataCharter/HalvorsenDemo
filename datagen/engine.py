@@ -26,7 +26,7 @@ datetime, year, year-month, duration) and XdFile (a URI); ``Quantity(magnitude, 
 XdQuantity and XdCount; a bool, or the literal the model enumerates, for XdBoolean;
 ``(ordinal, symbol)`` for XdOrdinal; ``bytes`` for an XdFile whose model carries the
 content (base64 in ``media-content``), a URI string for one that references it; ``EV(code)`` for an ISO 21090 null flavor in place of
-a required value (the instance is then invalid on purpose, as the console explains).
+a value (the models allow it, so the record validates and says why the value is missing).
 """
 from __future__ import annotations
 

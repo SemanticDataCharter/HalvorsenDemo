@@ -26,7 +26,7 @@ class TransportHandlingUnitInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: l5diuji3s4kzvy2syk9vz1im
+    DM CT_ID: wlwx73k0ytpq972oumi0butl
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class TransportHandlingUnitInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'l5diuji3s4kzvy2syk9vz1im'
+    DM_CT_ID = 'wlwx73k0ytpq972oumi0butl'
     DM_LABEL = 'TransportHandlingUnit'
 
     class Meta:

@@ -10,16 +10,16 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?receipt_id ?dispatch_id ?received_on ?pallet_valid ?compliant ?condition ?exception ?inst ?inst_2 ?unit WHERE {
-  ?kd rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-dfd4q31x1uvm4xnv7t6ufj4e ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p1 ?dispatch_id>> .
-  ?kr rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-gz2fyz3zinewabwfuh1r04rc ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p2 ?dispatch_id>> .
+  ?kd rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-bpze2usif7etmo5iglqf7qum ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p1 ?dispatch_id>> .
+  ?kr rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-emt5mcix52bbtdvwibdusmo3 ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p2 ?dispatch_id>> .
   ?ri rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p3 ?receipt_id>> .
   ?made rdfs:label "Activity Label" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0 ?pm ?made_by>> .
   FILTER(!STRSTARTS(STR(?made_by), "Settled"))   # the receipt as received, not the settled record of it (beat 8)
-  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-ixrte5lf9svv4v5ktde3yfp1 ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?receipt_id>> .
+  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-tjyrm4th8byuqxz0oq8n00m1 ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?receipt_id>> .
   ?d rdfs:label "Received Date" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-bz1zdp2ste0iert7d7a811ci ?p4 ?received_on>> .
   ?v rdfs:label "Pallet ID Valid on Receipt" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-o4tzku1fyzr7n78h4p64mvnx ?p5 ?pallet_valid>> .
   ?c rdfs:label "Pack Specification Compliant" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-wrnl8gyzup8j3i8s00oh9n8y ?p6 ?compliant>> .
-  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-dmuobrd4i28u9973ci9f2p2q ?p7 ?condition>> .
+  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-vuukez1xu7ciq1kgynqx6avw ?p7 ?condition>> .
   OPTIONAL { ?e rdfs:label "Exception Description" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-o7r5owhb0cttxg1au8yx25xq ?p8 ?exception>> . }
 }
 ORDER BY ?receipt_id ?unit

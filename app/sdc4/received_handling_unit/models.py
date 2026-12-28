@@ -26,7 +26,7 @@ class ReceivedHandlingUnitInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: ixrte5lf9svv4v5ktde3yfp1
+    DM CT_ID: tjyrm4th8byuqxz0oq8n00m1
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class ReceivedHandlingUnitInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'ixrte5lf9svv4v5ktde3yfp1'
+    DM_CT_ID = 'tjyrm4th8byuqxz0oq8n00m1'
     DM_LABEL = 'ReceivedHandlingUnit'
 
     class Meta:

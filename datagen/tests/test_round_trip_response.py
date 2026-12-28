@@ -23,7 +23,7 @@ CASES = [(h, v, x, *respond(h, v, rng)) for h, v, x in generate(24, seed="round-
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
+    return RecordsSchema()   # every record of a document, each under its 4.6.1 model
 
 
 def response_values(xml):

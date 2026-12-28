@@ -118,6 +118,13 @@ def parse_text(text: str, builtin: str):
     return True, text
 
 
+def boolean_word(shape: Dict[str, Any], value: bool) -> str:
+    """The word a boolean is written as: true or false, or the first the model allows when it does not allow that."""
+    plain = 'true' if value else 'false'
+    allowed = shape.get('values', [[], []])[0 if value else 1]
+    return plain if plain in allowed or not allowed else allowed[0]
+
+
 class Projector:
     def __init__(self, model: Dict[str, Any], components: Dict[str, Any]):
         self.model = model
@@ -129,6 +136,11 @@ class Projector:
         c = self.components.get(f'mc-{ct_id}')
         if c is None:
             raise RecordShapeError(f'component {ct_id} is not in this structure')
+        # The model's words for true and for false, when it names them.
+        values = self.model.get('booleans', {}).get(ct_id)
+        if values:
+            return {**c, 'members': [{**m, 'shape': {**m['shape'], 'values': values}} if m['shape']['kind'] == 'boolean' else m
+                                     for m in c['members']]}
         return c
 
     def matches(self, m: Dict[str, Any], el: ET.Element) -> bool:
@@ -182,8 +194,8 @@ class Projector:
             return value
         if kind == 'boolean':
             value = el.tag == s['elements'][0]
-            # A recovered record may keep text its element does not allow (<true-value>maybe</true-value>).
-            if text_of(el) != ('true' if value else 'false'):
+            # Another word the model allows, or, in a recovered record, text it does not (<true-value>maybe</true-value>).
+            if text_of(el) != boolean_word(s, value):
                 holder['rawValue'] = text_of(el)
             return value
         if kind == 'temporal':
@@ -195,7 +207,11 @@ class Projector:
                 return UNDEFINED
             return text
         if kind == 'units':
-            return self.members(self.component(s['component'])['members'], list(el), f'{where}/units').get('value', UNDEFINED)
+            units = self.members(self.component(s['component'])['members'], list(el), f'{where}/units')
+            # QA finding F10: an Exceptional Value on the units stands beside them, as a value's does.
+            if 'ev' in units:
+                holder[f"{m['key']}Ev"] = units['ev']
+            return units.get('value', UNDEFINED)
         if kind == 'ev':
             return local_of(el.tag)
         if kind == 'component':

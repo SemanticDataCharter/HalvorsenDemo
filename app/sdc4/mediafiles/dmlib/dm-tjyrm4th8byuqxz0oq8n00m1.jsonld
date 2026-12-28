@@ -1,0 +1,5607 @@
+{
+  "@context": {
+    "@vocab": "https://semanticdatacharter.com/ns/sdc4/",
+    "sdc4": "https://semanticdatacharter.com/ns/sdc4/",
+    "sdc4-meta": "https://semanticdatacharter.com/ontology/sdc4-meta/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "label": "rdfs:label",
+    "description": "rdfs:comment",
+    "type": "@type",
+    "id": "@id",
+    "values": {
+      "@reverse": "rdfs:subPropertyOf"
+    },
+    "semanticLinks": null
+  },
+  "@type": "DataModel",
+  "@id": "sdc4:dm-tjyrm4th8byuqxz0oq8n00m1",
+  "identifier": "tjyrm4th8byuqxz0oq8n00m1",
+  "label": "Received Handling Unit 4.6.1",
+  "description": "A received handling unit record. The governed record: the unit and the chain that places it, the PROV activity and agent, the document received as the PROV entity the activity used, and the audit event from the ProvGov library by identifier. A governed record on the Semantic Data Charter component library; a conformant UBL document is assembled from a header record and its line records.",
+  "metadata": {
+    "dc:title": "Received Handling Unit 4.6.1",
+    "dc:creator": "Timothy Cook",
+    "dc:contributor": [],
+    "dc:subject": "receipt advice; receiving; business document; supply chain",
+    "dc:source": "",
+    "dc:rights": "CC-BY http://creativecommons.org/licenses/by/3.0/",
+    "dc:relation": "None",
+    "dc:coverage": "Universal",
+    "dc:type": "SDC Data Model (DM)",
+    "dc:identifier": "dm-tjyrm4th8byuqxz0oq8n00m1",
+    "dc:description": "A received handling unit record. The governed record: the unit and the chain that places it, the PROV activity and agent, the document received as the PROV entity the activity used, and the audit event from the ProvGov library by identifier. A governed record on the Semantic Data Charter component library; a conformant UBL document is assembled from a header record and its line records.",
+    "dc:publisher": "",
+    "dc:date": "2026-12-28T03:05:57.997064+00:00",
+    "dc:format": "text/xml",
+    "dc:language": "en-US"
+  },
+  "components": [
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-lbz0n3t5ggbamot6ktib1vd0",
+      "label": "Audit Agent Reference",
+      "description": "The acting agent (FHIR AuditEvent.agent.who). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-agent-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.who"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-dkc2ccj5te35z9gd4bu1blcq"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-agent-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.who"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-dkc2ccj5te35z9gd4bu1blcq"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-dl72d4nnlio02iw0arfyf8b8",
+      "label": "Audit Entity Reference",
+      "description": "The entity the event concerns (FHIR AuditEvent.entity.what). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-entity-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.entity.what"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-gcjyjrnp0wsfoelcp4m05c67"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-entity-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.entity.what"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-gcjyjrnp0wsfoelcp4m05c67"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-wajedlimje6qywslsmgjf7yu",
+      "label": "Audit Event Identifier",
+      "description": "The identifier of the audit event.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-event-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-fjhgr5fyqxt2crmg2cb5c513"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-event-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/identifier"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-fjhgr5fyqxt2crmg2cb5c513"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-qu30uaogycv7p18tb58alubk",
+      "label": "Data Subject Reference",
+      "description": "The data subject or patient the event concerns (FHIR AuditEvent.patient; SDC DM.subject). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/data-subject-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.patient"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-sndpbhm3xbd6qtbyxmvh3i0e"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/data-subject-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.patient"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-sndpbhm3xbd6qtbyxmvh3i0e"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-lgam25khvx0jgajxrp2nc5mv",
+      "label": "On Behalf Of Reference",
+      "description": "The party on whose behalf the agent acted (FHIR agent.onBehalfOf; prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/on-behalf-of-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/provenance-definitions.html#Provenance.agent.onBehalfOf"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-nf1air1zbj8v9w66jozdxmyl"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/on-behalf-of-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/provenance-definitions.html#Provenance.agent.onBehalfOf"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-nf1air1zbj8v9w66jozdxmyl"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-cdbzc0blnnj8q2bjxrk5zz5c",
+      "label": "System Identifier",
+      "description": "The system that handled the item (FHIR AuditEvent.source.observer; SDC AuditType.system-id).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/system-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.source.observer"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-h3kdbvdtyalpvik97saaf0an"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/system-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.source.observer"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-h3kdbvdtyalpvik97saaf0an"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-eh0rrl3vu0lppj2gsx75bdz2",
+      "label": "System Location Name",
+      "description": "The site or facility that handled the item (FHIR AuditEvent.agent.location; prov:atLocation).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/system-location-name"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.location"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-ujir739mf1g8ajeczs9nzh9m"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/system-location-name"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.agent.location"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ujir739mf1g8ajeczs9nzh9m"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-onf0uh541aijlr6j5b2q05l3",
+      "label": "Audit Event Action",
+      "description": "The operation performed in a logged access event (FHIR AuditEvent.action). Read and Execute change no state and are audit facts, not workflow moves.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "C",
+          "R",
+          "U",
+          "D",
+          "E"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-event-action"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/audit-event-action"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-event-action"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/audit-event-action"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-o77vwg7rktjazt7tdxhx7juk"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-onf0uh541aijlr6j5b2q05l3/xdtoken-value/C",
+          "label": "C",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-action#C"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-onf0uh541aijlr6j5b2q05l3/xdtoken-value/D",
+          "label": "D",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-action#D"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-onf0uh541aijlr6j5b2q05l3/xdtoken-value/E",
+          "label": "E",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-action#E"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-onf0uh541aijlr6j5b2q05l3/xdtoken-value/R",
+          "label": "R",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-action#R"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-onf0uh541aijlr6j5b2q05l3/xdtoken-value/U",
+          "label": "U",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-action#U"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-ksobwkqrx6rblj6czeahefbp",
+      "label": "Audit Event Outcome",
+      "description": "The result of an audited event (FHIR AuditEvent.outcome).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "0",
+          "4",
+          "8",
+          "12"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-event-outcome"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/audit-event-outcome"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-event-outcome"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/audit-event-outcome"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-orfh3fk40nv9ofmsosafgp1v"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ksobwkqrx6rblj6czeahefbp/xdtoken-value/0",
+          "label": "0",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-outcome#0"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ksobwkqrx6rblj6czeahefbp/xdtoken-value/12",
+          "label": "12",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-outcome#12"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ksobwkqrx6rblj6czeahefbp/xdtoken-value/4",
+          "label": "4",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-outcome#4"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ksobwkqrx6rblj6czeahefbp/xdtoken-value/8",
+          "label": "8",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://hl7.org/fhir/audit-event-outcome#8"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-yncglp51maok8xs5qsppaomb",
+      "label": "Confidentiality",
+      "description": "The level of protection the information requires (HL7 v3 Confidentiality). At assembly the value populates a component's act tag.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "U",
+          "L",
+          "M",
+          "N",
+          "R",
+          "V"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://terminology.hl7.org/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/confidentiality"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/confidentiality"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://terminology.hl7.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-x5axon2x8uymw61i9npwjry9"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/L",
+          "label": "L",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#L"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/M",
+          "label": "M",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#M"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/N",
+          "label": "N",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/R",
+          "label": "R",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/U",
+          "label": "U",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#U"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yncglp51maok8xs5qsppaomb/xdtoken-value/V",
+          "label": "V",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality#V"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-cf1cwvvronw7zbzjor4mu4fd",
+      "label": "Provenance Agent Type",
+      "description": "The functional role of an agent in an activity (FHIR Provenance.agent.type).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "enterer",
+          "performer",
+          "author",
+          "editor",
+          "verifier",
+          "legal",
+          "attester",
+          "informant",
+          "custodian",
+          "transmitter",
+          "assembler",
+          "transformer",
+          "composer"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/provenance-agent-type"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/provenance-agent-type"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-z8khthbfgqvxxc6jkp6r9mdl"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/assembler",
+          "label": "assembler",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#assembler"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/attester",
+          "label": "attester",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#attester"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/author",
+          "label": "author",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#author"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/composer",
+          "label": "composer",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#composer"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/custodian",
+          "label": "custodian",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#custodian"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/editor",
+          "label": "editor",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#editor"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/enterer",
+          "label": "enterer",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#enterer"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/informant",
+          "label": "informant",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#informant"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/legal",
+          "label": "legal",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#legal"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/performer",
+          "label": "performer",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#performer"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/transformer",
+          "label": "transformer",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#transformer"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/transmitter",
+          "label": "transmitter",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#transmitter"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cf1cwvvronw7zbzjor4mu4fd/xdtoken-value/verifier",
+          "label": "verifier",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/provenance-participant-type#verifier"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-xy4wnrskgkbpj03g519g6yqh",
+      "label": "Purpose of Use",
+      "description": "Why the information was used (HL7 v3 ActReason purpose of use). Activity context, not an access-control tag.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "TREAT",
+          "ETREAT",
+          "COC",
+          "HPAYMT",
+          "HOPERAT",
+          "HRESCH",
+          "CLINTRCH",
+          "PUBHLTH",
+          "PATRQT",
+          "HLEGAL",
+          "HMARKT"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://terminology.hl7.org/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/purpose-of-use"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://terminology.hl7.org/CodeSystem/v3-ActReason"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/purpose-of-use"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://terminology.hl7.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-q1dmrnj9tdcoxcvjd0348mpr"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/CLINTRCH",
+          "label": "CLINTRCH",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#CLINTRCH"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/COC",
+          "label": "COC",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#COC"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/ETREAT",
+          "label": "ETREAT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#ETREAT"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/HLEGAL",
+          "label": "HLEGAL",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#HLEGAL"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/HMARKT",
+          "label": "HMARKT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#HMARKT"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/HOPERAT",
+          "label": "HOPERAT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#HOPERAT"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/HPAYMT",
+          "label": "HPAYMT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/HRESCH",
+          "label": "HRESCH",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#HRESCH"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/PATRQT",
+          "label": "PATRQT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#PATRQT"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/PUBHLTH",
+          "label": "PUBHLTH",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#PUBHLTH"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xy4wnrskgkbpj03g519g6yqh/xdtoken-value/TREAT",
+          "label": "TREAT",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-xhwniq5a43lg0f3e8yu7bydv",
+      "label": "Audit Recorded At",
+      "description": "When the audit event was recorded (FHIR AuditEvent.recorded).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-recorded-at"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.recorded"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-uwiosm2q9ym3ewr4de910s70"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-recorded-at"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/R4/auditevent-definitions.html#AuditEvent.recorded"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-uwiosm2q9ym3ewr4de910s70"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-urbto5aks1vceh8evrhzziep",
+      "label": "Activity Description",
+      "description": "A description of what the activity does and why.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 4000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-description"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/description"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-hhusuzzig19rs46ngz23k5g7"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-description"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/description"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-hhusuzzig19rs46ngz23k5g7"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-yfhcn4ujfgqko6zd1j0iodjz",
+      "label": "Activity Identifier",
+      "description": "The identifier of a PROV activity: a URI or another globally unique identifier.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/identifier"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-wr06h54xqqw2q9id8i9673jy"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/identifier"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-wr06h54xqqw2q9id8i9673jy"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0",
+      "label": "Activity Label",
+      "description": "A human-readable label for a PROV activity.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-label"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-r6hkunjm2q0hlxiknlc9ljix"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-label"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-r6hkunjm2q0hlxiknlc9ljix"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-ap28gmkpaudhgotuoug0ufzv",
+      "label": "Activity Location",
+      "description": "Where the activity took place (prov:atLocation), as text.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-location"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#atLocation"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-uzai5uey5p1fnn9ezj9u6vor"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-location"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#atLocation"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-uzai5uey5p1fnn9ezj9u6vor"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-rroiv41j2gljpn25ivl25i02",
+      "label": "Activity Type",
+      "description": "The kind of activity, in the vocabulary of the domain (prov:type).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-type"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#type"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-jjzmhdxvbt97pq81iwqubtxk"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-type"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#type"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-jjzmhdxvbt97pq81iwqubtxk"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-ithawno454b9s0icatoz70kg",
+      "label": "Error Message",
+      "description": "The error the activity reported, if it failed.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 4000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/error-message"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/error"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-xlgjqdpwdbn2re3mdh5yy2rk"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/error-message"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/error"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xlgjqdpwdbn2re3mdh5yy2rk"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-y6gmgdstub2r1k1rm565awtk",
+      "label": "Had Plan Reference",
+      "description": "The plan the activity followed (prov:hadPlan). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/had-plan-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#hadPlan"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-vhezo2cckpe92x4c3j2memeh"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/had-plan-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#hadPlan"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-vhezo2cckpe92x4c3j2memeh"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-vutnulo7rwl7cjvmbj1adprz",
+      "label": "Used Entity Reference",
+      "description": "An entity the activity used (prov:used). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/used-entity-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#used"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-t0whhrqtnb54te4mk48i1ooj"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/used-entity-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#used"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-t0whhrqtnb54te4mk48i1ooj"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-e81q10qaepnka2jia3apted1",
+      "label": "Was Associated With Reference",
+      "description": "The agent associated with the activity (prov:wasAssociatedWith). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-associated-with-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasAssociatedWith"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-r48alj7hc3797qfjnf2uj71n"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-associated-with-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasAssociatedWith"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-r48alj7hc3797qfjnf2uj71n"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-vebq05x1azwstngz1fiuipxe",
+      "label": "Was Ended By Reference",
+      "description": "The entity that ended the activity (prov:wasEndedBy). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-ended-by-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasEndedBy"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-ueb5g1ojzlwwt0mnds5zb6wl"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-ended-by-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasEndedBy"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ueb5g1ojzlwwt0mnds5zb6wl"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-xuup8sfy7ed8noq4ilzsdzql",
+      "label": "Was Informed By Reference",
+      "description": "An activity that informed this one (prov:wasInformedBy). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-informed-by-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasInformedBy"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-qh84jdzp1kxt85aq4ilo0svk"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-informed-by-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasInformedBy"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-qh84jdzp1kxt85aq4ilo0svk"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-z6b6bm8vwva4qxaylwunz5im",
+      "label": "Was Started By Reference",
+      "description": "The entity that started the activity (prov:wasStartedBy). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-started-by-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasStartedBy"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-ginfqbk7q59ld2r4us8sjnv1"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-started-by-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasStartedBy"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ginfqbk7q59ld2r4us8sjnv1"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-ekmosaqqds7ibefqlxfms6pr",
+      "label": "Activity Status",
+      "description": "The state of an activity, from the Data Privacy Vocabulary activity status concepts.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "ActivityProposed",
+          "ActivityPlanned",
+          "ActivityOngoing",
+          "ActivityHalted",
+          "ActivityCompleted",
+          "ActivityNotCompleted"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://w3id.org/dpv"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/activity-status"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#closeMatch",
+          "object": "https://w3id.org/dpv#ActivityStatus"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/activity-status"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://w3id.org/dpv"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:closeMatch": {
+        "@id": "https://w3id.org/dpv#ActivityStatus"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-lt8gq0d1x5bdff7zrs7zz4ew"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityCompleted",
+          "label": "ActivityCompleted",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityCompleted"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityHalted",
+          "label": "ActivityHalted",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityHalted"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityNotCompleted",
+          "label": "ActivityNotCompleted",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityNotCompleted"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityOngoing",
+          "label": "ActivityOngoing",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityOngoing"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityPlanned",
+          "label": "ActivityPlanned",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityPlanned"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ekmosaqqds7ibefqlxfms6pr/xdtoken-value/ActivityProposed",
+          "label": "ActivityProposed",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://w3id.org/dpv#ActivityProposed"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-fwffccxv8esthcgff02lf1z3",
+      "label": "Ended At",
+      "description": "When the activity ended (prov:endedAtTime).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/ended-at-time"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#endedAtTime"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-a5scyosu6j84vz350mqyrzl2"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/ended-at-time"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#endedAtTime"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-a5scyosu6j84vz350mqyrzl2"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-jzo85vycye8l4vdshgrgpbm1",
+      "label": "Started At",
+      "description": "When the activity started (prov:startedAtTime).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/started-at-time"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#startedAtTime"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-sa4nl1kbpdr842fkucvfjkpq"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/started-at-time"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#startedAtTime"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-sa4nl1kbpdr842fkucvfjkpq"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-g59d6kmh6yzt1o2ljjbwd1m1",
+      "label": "Acted On Behalf Of Reference",
+      "description": "The agent on whose behalf this agent acted (prov:actedOnBehalfOf). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/acted-on-behalf-of-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#actedOnBehalfOf"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-og08xf6bu928uuz6t3y0e23f"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/acted-on-behalf-of-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#actedOnBehalfOf"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-og08xf6bu928uuz6t3y0e23f"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-lhttl1j5dijqwitqrsiwf3n2",
+      "label": "Agent Description",
+      "description": "A description of the agent and its responsibilities.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 4000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/agent-description"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/description"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-gb78cmuyo72hqs5apymdki7l"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/agent-description"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/description"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-gb78cmuyo72hqs5apymdki7l"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-bvxa7u1gx89nrlyjl4l0x4rb",
+      "label": "Agent Email",
+      "description": "The agent's email address (foaf:mbox).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/agent-email"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://xmlns.com/foaf/0.1/mbox"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-qb90a0sp9vvb6c5cbcf236ys"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/agent-email"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://xmlns.com/foaf/0.1/mbox"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-qb90a0sp9vvb6c5cbcf236ys"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-e2oitaxu8qmc3tmv354ytkz7",
+      "label": "Agent Identifier",
+      "description": "The identifier of a PROV agent: a URI or another globally unique identifier.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/agent-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/identifier"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-w2ruemcfy35rw60jl1t9dew2"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/agent-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/identifier"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-w2ruemcfy35rw60jl1t9dew2"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-zgnshka17odaq1oroprf59uq",
+      "label": "Agent Name",
+      "description": "The name of the agent (foaf:name).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/agent-name"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://xmlns.com/foaf/0.1/name"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-xxe21o9ojzmy9wxxky1tnmog"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/agent-name"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://xmlns.com/foaf/0.1/name"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xxe21o9ojzmy9wxxky1tnmog"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-diazzuoyvp2ahyt34za2oct8",
+      "label": "Agent Organization Name",
+      "description": "The organization the agent belongs to or is.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/agent-organization-name"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/legalName"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-eftvwi5byq6cdtd931qyxzw0"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/agent-organization-name"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/legalName"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-eftvwi5byq6cdtd931qyxzw0"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-z11a8fxljsa85hl9vya7oxds",
+      "label": "Software Name",
+      "description": "The name of a software agent.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/software-name"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/SoftwareApplication"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-aa663ivutjf2fs4757t0bbzy"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/software-name"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/SoftwareApplication"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-aa663ivutjf2fs4757t0bbzy"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-tyqb17v2attbuu35cvpd07vy",
+      "label": "Software Version",
+      "description": "The version of a software agent.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 60
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/software-version"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/softwareVersion"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-x0lebwtobgaelj5pev3258sd"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/software-version"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/softwareVersion"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-x0lebwtobgaelj5pev3258sd"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-zqe8l1nwljmettzojqus9hut",
+      "label": "PROV Agent Type",
+      "description": "The kind of PROV agent: person, organization or software agent.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "Person",
+          "Organization",
+          "SoftwareAgent"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-agent-type"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Agent"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-qnu4571wlhiqe1w451vjqix2"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-agent-type"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Agent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-qnu4571wlhiqe1w451vjqix2"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-zqe8l1nwljmettzojqus9hut/xdtoken-value/Organization",
+          "label": "Organization",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Organization"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-zqe8l1nwljmettzojqus9hut/xdtoken-value/Person",
+          "label": "Person",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Person"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-zqe8l1nwljmettzojqus9hut/xdtoken-value/SoftwareAgent",
+          "label": "SoftwareAgent",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#SoftwareAgent"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-q287pmgxn4ygobkbh1wcev9g",
+      "label": "Entity Description",
+      "description": "A description of a PROV entity.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 4000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/entity-description"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/description"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-abub2eah26yd2uzni3p9l58i"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/entity-description"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/description"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-abub2eah26yd2uzni3p9l58i"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-yes677e94e1eiv1nwlx17m31",
+      "label": "Entity Identifier",
+      "description": "The identifier of a PROV entity: a URI or another globally unique identifier.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/entity-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://purl.org/dc/terms/identifier"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-i1defiugxfdcwfb9rqv4p5tz"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/entity-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://purl.org/dc/terms/identifier"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-i1defiugxfdcwfb9rqv4p5tz"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-e7khcmjdtfyoodwedqo7l40w",
+      "label": "Entity Label",
+      "description": "A human-readable label for a PROV entity.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/entity-label"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-m9minyaug6ypyzt52zfxlyyi"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/entity-label"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-m9minyaug6ypyzt52zfxlyyi"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-ejepwousbt51jztcyj82ot8f",
+      "label": "Entity Location",
+      "description": "Where a PROV entity is (prov:atLocation), as text.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 255
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/entity-location"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#atLocation"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-wn77qo3b1xjwc4dudtyme2io"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/entity-location"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#atLocation"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-wn77qo3b1xjwc4dudtyme2io"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-m6vgb61t22i8o3920xxf07uc",
+      "label": "Entity Value",
+      "description": "The value of a PROV entity, or a reference to where its content can be found (prov:value).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "maxLength": 4000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/entity-value"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#value"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-kmcck093437mfdlnxnrzm0xw"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/entity-value"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#value"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-kmcck093437mfdlnxnrzm0xw"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-cu2zk746kf1dr6jyksz8qqji",
+      "label": "Had Primary Source Reference",
+      "description": "The primary source of this entity (prov:hadPrimarySource). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/had-primary-source-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#hadPrimarySource"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-phus5105uw30xejqs7baamyx"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/had-primary-source-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#hadPrimarySource"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-phus5105uw30xejqs7baamyx"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-oa9ri67mkfd2nnk9gqh1q7d0",
+      "label": "Was Attributed To Reference",
+      "description": "The agent this entity is attributed to (prov:wasAttributedTo). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-attributed-to-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasAttributedTo"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-kqlatg3rz00z58muv7j8toyl"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-attributed-to-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasAttributedTo"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-kqlatg3rz00z58muv7j8toyl"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-s8glan51q6x9dcug4s5oltac",
+      "label": "Was Derived From Reference",
+      "description": "The entity this entity was derived from (prov:wasDerivedFrom). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-derived-from-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-credrxhz4hg4c42sihm0wb6s"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-derived-from-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasDerivedFrom"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-credrxhz4hg4c42sihm0wb6s"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-oz59t7nut6zzmunszsky27j4",
+      "label": "Was Generated By Reference",
+      "description": "The activity that generated this entity (prov:wasGeneratedBy). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-generated-by-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasGeneratedBy"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-bfn83x3fw1cyuqriuoquu9t1"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-generated-by-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasGeneratedBy"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-bfn83x3fw1cyuqriuoquu9t1"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-mb9j6ajcjhkvcnok0sronarx",
+      "label": "Was Invalidated By Reference",
+      "description": "The activity that invalidated this entity (prov:wasInvalidatedBy). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-invalidated-by-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasInvalidatedBy"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-h1vwqq8ulrb27qpl6zuzppnf"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-invalidated-by-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasInvalidatedBy"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-h1vwqq8ulrb27qpl6zuzppnf"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-bx666qlerasl4b5apel9l5u6",
+      "label": "Was Quoted From Reference",
+      "description": "The entity this entity quotes (prov:wasQuotedFrom). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-quoted-from-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasQuotedFrom"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-mjl0vv39zsbigqiuyqm66fkv"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-quoted-from-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasQuotedFrom"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-mjl0vv39zsbigqiuyqm66fkv"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-uqeh9hkwd3a9ty77n1gvopxg",
+      "label": "Was Revision Of Reference",
+      "description": "The entity this entity revises (prov:wasRevisionOf). Holds the IRI of the referenced thing.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "\\S+"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/was-revision-of-reference"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#wasRevisionOf"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-lghqkvp7vapqk10l248kzqs8"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/was-revision-of-reference"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#wasRevisionOf"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-lghqkvp7vapqk10l248kzqs8"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-whr6oh3hvsifyabbwwrsgfk5",
+      "label": "PROV Derivation Type",
+      "description": "How one entity was derived from another: a general derivation, a revision, a quotation or a primary source.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "Derivation",
+          "Revision",
+          "Quotation",
+          "PrimarySource"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-derivation-type"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Derivation"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-derivation-type"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Derivation"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-quojfccbkk4sp20pdk76vsgn"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-whr6oh3hvsifyabbwwrsgfk5/xdtoken-value/Derivation",
+          "label": "Derivation",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Derivation"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-whr6oh3hvsifyabbwwrsgfk5/xdtoken-value/PrimarySource",
+          "label": "PrimarySource",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#PrimarySource"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-whr6oh3hvsifyabbwwrsgfk5/xdtoken-value/Quotation",
+          "label": "Quotation",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Quotation"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-whr6oh3hvsifyabbwwrsgfk5/xdtoken-value/Revision",
+          "label": "Revision",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Revision"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-cu6r2jl5mabr3o3q8pza6omb",
+      "label": "PROV Entity Type",
+      "description": "The kind of PROV entity: a plain entity, a collection, an empty collection, a bundle or a plan.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "Entity",
+          "Collection",
+          "EmptyCollection",
+          "Bundle",
+          "Plan"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-entity-type"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Entity"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-entity-type"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Entity"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-nl0mwmfibpkq2gbworew99fb"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cu6r2jl5mabr3o3q8pza6omb/xdtoken-value/Bundle",
+          "label": "Bundle",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Bundle"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cu6r2jl5mabr3o3q8pza6omb/xdtoken-value/Collection",
+          "label": "Collection",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Collection"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cu6r2jl5mabr3o3q8pza6omb/xdtoken-value/EmptyCollection",
+          "label": "EmptyCollection",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#EmptyCollection"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cu6r2jl5mabr3o3q8pza6omb/xdtoken-value/Entity",
+          "label": "Entity",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Entity"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-cu6r2jl5mabr3o3q8pza6omb/xdtoken-value/Plan",
+          "label": "Plan",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://www.w3.org/ns/prov#Plan"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-luytlavs40g71vp1hsf12ve0",
+      "label": "Generated At",
+      "description": "When the entity was generated (prov:generatedAtTime).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/generated-at-time"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#generatedAtTime"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-yk5nrxndulhebpi3hiywk8u8"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/generated-at-time"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#generatedAtTime"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-yk5nrxndulhebpi3hiywk8u8"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-yej7nef77lfjfljpm36w5fx7",
+      "label": "Invalidated At",
+      "description": "When the entity ceased to be usable (prov:invalidatedAtTime).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/invalidated-at-time"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#invalidatedAtTime"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-hswapeutuik067dokidnbv88"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/invalidated-at-time"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#invalidatedAtTime"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-hswapeutuik067dokidnbv88"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-ai1bibkyo0l3d22a17ybj3xj",
+      "label": "Document ID",
+      "description": "The identifier of the document a line or a handling unit belongs to, as the document's header carries it (the order, invoice, despatch advice or other document identifier): the chain by which a reader reassembles a document from its header record and its line records.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/document-id"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-nj62bh0uwn0yhd3x9dhletvw"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/document-id"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-DOCUMENT"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-nj62bh0uwn0yhd3x9dhletvw"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdCountType",
+      "@id": "sdc4:mc-wlw5803mk8kubgdqquk639q2",
+      "label": "Sequence In Parent",
+      "description": "The position of this record among its siblings under its document, counting from 1, in the order the document carries them: the identity of a part UBL gives no identifier of its own (a handling unit of a shipment).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minInclusive": 1.0,
+        "units": {
+          "@type": "Units",
+          "label": "Items",
+          "@id": "sdc4:mc-eywzcoohk0viv966bfojhsns"
+        }
+      },
+      "dataType": "xsd:integer",
+      "semanticLinks": [
+        {
+          "predicate": "https://semanticdatacharter.com/ontology/sdc4-meta/hasUnit",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-eywzcoohk0viv966bfojhsns"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/sequence-in-parent"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-m1bv02xl369ig26c8del167s"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/sequence-in-parent"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/UBL-2.3.html"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-m1bv02xl369ig26c8del167s"
+      },
+      "sdc4-meta:hasUnit": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-eywzcoohk0viv966bfojhsns"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdCountType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-eywzcoohk0viv966bfojhsns",
+      "label": "Items",
+      "description": "A count of discrete things, with no dimension.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "items"
+        ]
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/default/units-items"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://qudt.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://qudt.org/vocab/quantitykind/Dimensionless"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-c3ycqqk7ns1bvmsc0ricnsbn"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/default/units-items"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://qudt.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/quantitykind/Dimensionless"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-c3ycqqk7ns1bvmsc0ricnsbn"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-eywzcoohk0viv966bfojhsns/xdstring-value/items",
+          "label": "items",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "http://qudt.org/vocab/unit/NUM"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdBooleanType",
+      "@id": "sdc4:mc-wrnl8gyzup8j3i8s00oh9n8y",
+      "label": "Pack Specification Compliant",
+      "description": "Whether the version the unit was packed to is the version in force on the date it was received.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "false"
+        ]
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pack-specification-compliant"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pack-specification-compliant"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdBooleanType"
+      }
+    },
+    {
+      "@type": "XdBooleanType",
+      "@id": "sdc4:mc-o4tzku1fyzr7n78h4p64mvnx",
+      "label": "Pallet ID Valid on Receipt",
+      "description": "Whether the pallet identifier the despatch advice stated was within its validity period on the date the unit was received.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "false"
+        ]
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pallet-id-valid-on-receipt"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pallet-id-valid-on-receipt"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdBooleanType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-o7r5owhb0cttxg1au8yx25xq",
+      "label": "Exception Description",
+      "description": "The exception the receiver raised on the unit, as text: what was found, and against which rule.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/exception-description"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-civdvmt96axod0ho162jf37u"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/exception-description"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-civdvmt96axod0ho162jf37u"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-snrk1kq42pk5wfxfm7ld7ca6",
+      "label": "Pack Specification in Force",
+      "description": "The version of the receiver's pack specification in force on the date the unit was received, as the receiver publishes it.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pack-specification-in-force"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-vnhf5yakefk1ed25h19d3ja5"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pack-specification-in-force"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-vnhf5yakefk1ed25h19d3ja5"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-e0zwi2ve986taa3bs5os4t0f",
+      "label": "Pack Specification Version",
+      "description": "The version of the receiver's pack specification the unit was packed to, as the receiver publishes it.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pack-specification-version"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-PACKAGE"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-qd6oq894pmea3e6adz3cji85"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pack-specification-version"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-PACKAGE"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-qd6oq894pmea3e6adz3cji85"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-z17vx93w20qy47e5tw9uyg07",
+      "label": "Transport Handling Unit ID",
+      "description": "The identifier of the transport handling unit: GS1's Serial Shipping Container Code, eighteen digits with the check digit last.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "pattern": "[0-9]{18}"
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/transport-handling-unit-id"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://www.gs1.org/standards/id-keys/sscc"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-fmicvqjowc64hani966ab62m"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/transport-handling-unit-id"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+        },
+        {
+          "@id": "https://www.gs1.org/standards/id-keys/sscc"
+        }
+      ],
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-fmicvqjowc64hani966ab62m"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-vuukez1xu7ciq1kgynqx6avw",
+      "label": "Receiving Condition",
+      "description": "What the receiver decided for the unit: accepted, accepted with an exception the description states, or refused. UBL carries a unit's status as a condition code; these are this library's values.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "Accepted",
+          "Accepted with exception",
+          "Refused"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/receiving-condition"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-dmuobrd4i28u9973ci9f2p2q"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/receiving-condition"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-STATUS"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-dmuobrd4i28u9973ci9f2p2q"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-vuukez1xu7ciq1kgynqx6avw/xdtoken-value/Accepted",
+          "label": "Accepted",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/OrderDelivered"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-vuukez1xu7ciq1kgynqx6avw/xdtoken-value/Accepted%20with%20exception",
+          "label": "Accepted with exception",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/OrderProblem"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-vuukez1xu7ciq1kgynqx6avw/xdtoken-value/Refused",
+          "label": "Refused",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/OrderReturned"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-bz1zdp2ste0iert7d7a811ci",
+      "label": "Received Date",
+      "description": "The date the goods were received. The date the receiver's rule and the pallet identifier's validity are held against.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/received-date"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-RECEIPT-LINE"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-hjwyyftryqy2wwiodxm5334r"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/received-date"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-RECEIPT-LINE"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-hjwyyftryqy2wwiodxm5334r"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-owzj2sus8x2ao3xs5opxh3le",
+      "label": "Received Time",
+      "description": "The time of day the goods were received.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/received-time"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-RECEIPT-LINE"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-mfa4wor4pwhnk7ey4ao0tapm"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/received-time"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-RECEIPT-LINE"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-mfa4wor4pwhnk7ey4ao0tapm"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-d4yfm8g9h4wlstq6b5cq9hlg",
+      "label": "Pallet ID",
+      "description": "The identifier of the pallet as an asset the parties track: the returnable pallet's own number in the scheme the record names, distinct from the shipping container code of the load it carries.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 50
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pallet-id"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-u1hc8cblrwytertipp1twfed"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pallet-id"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-u1hc8cblrwytertipp1twfed"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "XdTokenType",
+      "@id": "sdc4:mc-t17uzba52m03l71wyhm3czcn",
+      "label": "Pallet ID Scheme",
+      "description": "The scheme the pallet identifier belongs to: GS1's Global Returnable Asset Identifier, a pool operator's number, the shipper's own, or one the parties agreed.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "enumeration": [
+          "Global Returnable Asset Identifier (GS1)",
+          "Pool operator number",
+          "Shipper's number",
+          "Mutually agreed"
+        ]
+      },
+      "dataType": "xsd:token",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pallet-id-scheme"
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-mie07g2oe6x8jhjxpv3le8i0"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pallet-id-scheme"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html#T-TRANSPORT-HANDLING-UNIT"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-mie07g2oe6x8jhjxpv3le8i0"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTokenType"
+      },
+      "values": [
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-t17uzba52m03l71wyhm3czcn/xdtoken-value/Global%20Returnable%20Asset%20Identifier%20%28GS1%29",
+          "label": "Global Returnable Asset Identifier (GS1)",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://www.gs1.org/standards/id-keys"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-t17uzba52m03l71wyhm3czcn/xdtoken-value/Mutually%20agreed",
+          "label": "Mutually agreed",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/identifier"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-t17uzba52m03l71wyhm3czcn/xdtoken-value/Pool%20operator%20number",
+          "label": "Pool operator number",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/identifier"
+          }
+        },
+        {
+          "@id": "https://semanticdatacharter.com/ns/sdc4/mc-t17uzba52m03l71wyhm3czcn/xdtoken-value/Shipper%27s%20number",
+          "label": "Shipper's number",
+          "rdf:type": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Class"
+          },
+          "rdfs:isDefinedBy": {
+            "@id": "https://schema.org/identifier"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-itmu8xin6e1vxch30756p01u",
+      "label": "Date Range End",
+      "description": "The last date of a period.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/default/date-range-end"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/endDate"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-moo2lije2b05ylq8q4t52lcb"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/default/date-range-end"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/endDate"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-moo2lije2b05ylq8q4t52lcb"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "XdTemporalType",
+      "@id": "sdc4:mc-pcon2g4gfrv41d8j2qu0p1mj",
+      "label": "Date Range Start",
+      "description": "The first date of a period.",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:dateTime",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/default/date-range-start"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/startDate"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-bcyjfdwobh9q60umle1amw0w"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/default/date-range-start"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/startDate"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-bcyjfdwobh9q60umle1amw0w"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdTemporalType"
+      }
+    },
+    {
+      "@type": "AuditType",
+      "@id": "sdc4:mc-p7oyyao189jcp6orxgpl99wm",
+      "label": "Business Document Audit",
+      "description": "The audit of a business document record: the translator or application that produced it, its user, and the document it was read from (the ProvGov PROV entity).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-g1iich14xlg8nmc2t8ol9mt2"
+        }
+      ],
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-g1iich14xlg8nmc2t8ol9mt2"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#AuditType"
+      }
+    },
+    {
+      "@type": "XdStringType",
+      "@id": "sdc4:mc-hrennqf5mdq997d5lucb0g85",
+      "label": "Business Document Translator Identifier",
+      "description": "The identifier of the translator or application that produced the record from a document received, or wrote a document from it (PROV agent identifier; the audit's system id).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "dataType": "xsd:string",
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://github.com/Axius-SDC/BusinessDocumentsLibrary"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/business-document-translator-identifier"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#closeMatch",
+          "object": "http://www.w3.org/ns/prov#SoftwareAgent"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-q6n61ognf4b5e9dur9r6o26y"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/business-document-translator-identifier"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://github.com/Axius-SDC/BusinessDocumentsLibrary"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:closeMatch": {
+        "@id": "http://www.w3.org/ns/prov#SoftwareAgent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-q6n61ognf4b5e9dur9r6o26y"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#XdStringType"
+      }
+    },
+    {
+      "@type": "PartyType",
+      "@id": "sdc4:mc-l5h02gaq8wqxkse6odny5ugr",
+      "label": "Business Document Translator User",
+      "description": "The translator run, or the application session, that produced the record from a business document received or wrote one from it (PROV agent).",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "dataType": "xsd:string",
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#PartyType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-xjp2zpkg6c5vnqg6rvsq2b8o",
+      "label": "Received Handling Unit Governed Record",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-aozkd96zk9u4t9z05668k8l1"
+        },
+        {
+          "@id": "sdc4:mc-obi1l10rrrw70oquyiq2w5xe"
+        },
+        {
+          "@id": "sdc4:mc-vo10c7o9j3d7zwhuebsr6wxt"
+        },
+        {
+          "@id": "sdc4:mc-v8rd03jj29x6yjmm1re8wjuz"
+        },
+        {
+          "@id": "sdc4:mc-libdy7n1yw0urp48yk2rcb8o"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/received-handling-unit-record-governed-record"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Entity"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-l01x88gzejeoeudob0r5r2tm"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/received-handling-unit-record-governed-record"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Entity"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-l01x88gzejeoeudob0r5r2tm"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-aozkd96zk9u4t9z05668k8l1",
+      "label": "Audit Event",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-lbz0n3t5ggbamot6ktib1vd0"
+        },
+        {
+          "@id": "sdc4:mc-dl72d4nnlio02iw0arfyf8b8"
+        },
+        {
+          "@id": "sdc4:mc-wajedlimje6qywslsmgjf7yu"
+        },
+        {
+          "@id": "sdc4:mc-qu30uaogycv7p18tb58alubk"
+        },
+        {
+          "@id": "sdc4:mc-lgam25khvx0jgajxrp2nc5mv"
+        },
+        {
+          "@id": "sdc4:mc-cdbzc0blnnj8q2bjxrk5zz5c"
+        },
+        {
+          "@id": "sdc4:mc-eh0rrl3vu0lppj2gsx75bdz2"
+        },
+        {
+          "@id": "sdc4:mc-onf0uh541aijlr6j5b2q05l3"
+        },
+        {
+          "@id": "sdc4:mc-ksobwkqrx6rblj6czeahefbp"
+        },
+        {
+          "@id": "sdc4:mc-yncglp51maok8xs5qsppaomb"
+        },
+        {
+          "@id": "sdc4:mc-cf1cwvvronw7zbzjor4mu4fd"
+        },
+        {
+          "@id": "sdc4:mc-xy4wnrskgkbpj03g519g6yqh"
+        },
+        {
+          "@id": "sdc4:mc-xhwniq5a43lg0f3e8yu7bydv"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "http://hl7.org/fhir/R4/"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/audit-event"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://hl7.org/fhir/StructureDefinition/AuditEvent"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-xdi5zn4v7qusx3sxuevhn0pz"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/audit-event"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "http://hl7.org/fhir/R4/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://hl7.org/fhir/StructureDefinition/AuditEvent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-xdi5zn4v7qusx3sxuevhn0pz"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-obi1l10rrrw70oquyiq2w5xe",
+      "label": "PROV Activity",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-urbto5aks1vceh8evrhzziep"
+        },
+        {
+          "@id": "sdc4:mc-yfhcn4ujfgqko6zd1j0iodjz"
+        },
+        {
+          "@id": "sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0"
+        },
+        {
+          "@id": "sdc4:mc-ap28gmkpaudhgotuoug0ufzv"
+        },
+        {
+          "@id": "sdc4:mc-rroiv41j2gljpn25ivl25i02"
+        },
+        {
+          "@id": "sdc4:mc-ithawno454b9s0icatoz70kg"
+        },
+        {
+          "@id": "sdc4:mc-y6gmgdstub2r1k1rm565awtk"
+        },
+        {
+          "@id": "sdc4:mc-vutnulo7rwl7cjvmbj1adprz"
+        },
+        {
+          "@id": "sdc4:mc-e81q10qaepnka2jia3apted1"
+        },
+        {
+          "@id": "sdc4:mc-vebq05x1azwstngz1fiuipxe"
+        },
+        {
+          "@id": "sdc4:mc-xuup8sfy7ed8noq4ilzsdzql"
+        },
+        {
+          "@id": "sdc4:mc-z6b6bm8vwva4qxaylwunz5im"
+        },
+        {
+          "@id": "sdc4:mc-ekmosaqqds7ibefqlxfms6pr"
+        },
+        {
+          "@id": "sdc4:mc-fwffccxv8esthcgff02lf1z3"
+        },
+        {
+          "@id": "sdc4:mc-jzo85vycye8l4vdshgrgpbm1"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-activity"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Activity"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-u6vp5b222b9jcd63wovly6rj"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-activity"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Activity"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-u6vp5b222b9jcd63wovly6rj"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-vo10c7o9j3d7zwhuebsr6wxt",
+      "label": "PROV Agent",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-g59d6kmh6yzt1o2ljjbwd1m1"
+        },
+        {
+          "@id": "sdc4:mc-lhttl1j5dijqwitqrsiwf3n2"
+        },
+        {
+          "@id": "sdc4:mc-bvxa7u1gx89nrlyjl4l0x4rb"
+        },
+        {
+          "@id": "sdc4:mc-e2oitaxu8qmc3tmv354ytkz7"
+        },
+        {
+          "@id": "sdc4:mc-zgnshka17odaq1oroprf59uq"
+        },
+        {
+          "@id": "sdc4:mc-diazzuoyvp2ahyt34za2oct8"
+        },
+        {
+          "@id": "sdc4:mc-z11a8fxljsa85hl9vya7oxds"
+        },
+        {
+          "@id": "sdc4:mc-tyqb17v2attbuu35cvpd07vy"
+        },
+        {
+          "@id": "sdc4:mc-zqe8l1nwljmettzojqus9hut"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-agent"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Agent"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-s7h1g0a5mndprwfk38ypflwu"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-agent"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Agent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-s7h1g0a5mndprwfk38ypflwu"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-v8rd03jj29x6yjmm1re8wjuz",
+      "label": "PROV Entity",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-q287pmgxn4ygobkbh1wcev9g"
+        },
+        {
+          "@id": "sdc4:mc-yes677e94e1eiv1nwlx17m31"
+        },
+        {
+          "@id": "sdc4:mc-e7khcmjdtfyoodwedqo7l40w"
+        },
+        {
+          "@id": "sdc4:mc-ejepwousbt51jztcyj82ot8f"
+        },
+        {
+          "@id": "sdc4:mc-m6vgb61t22i8o3920xxf07uc"
+        },
+        {
+          "@id": "sdc4:mc-cu2zk746kf1dr6jyksz8qqji"
+        },
+        {
+          "@id": "sdc4:mc-oa9ri67mkfd2nnk9gqh1q7d0"
+        },
+        {
+          "@id": "sdc4:mc-s8glan51q6x9dcug4s5oltac"
+        },
+        {
+          "@id": "sdc4:mc-oz59t7nut6zzmunszsky27j4"
+        },
+        {
+          "@id": "sdc4:mc-mb9j6ajcjhkvcnok0sronarx"
+        },
+        {
+          "@id": "sdc4:mc-bx666qlerasl4b5apel9l5u6"
+        },
+        {
+          "@id": "sdc4:mc-uqeh9hkwd3a9ty77n1gvopxg"
+        },
+        {
+          "@id": "sdc4:mc-whr6oh3hvsifyabbwwrsgfk5"
+        },
+        {
+          "@id": "sdc4:mc-cu6r2jl5mabr3o3q8pza6omb"
+        },
+        {
+          "@id": "sdc4:mc-luytlavs40g71vp1hsf12ve0"
+        },
+        {
+          "@id": "sdc4:mc-yej7nef77lfjfljpm36w5fx7"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/provgov/prov-entity"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Entity"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-dltz1k3pbo4kr1q5af4x1rve"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/provgov/prov-entity"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://www.w3.org/TR/prov-o/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Entity"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-dltz1k3pbo4kr1q5af4x1rve"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-libdy7n1yw0urp48yk2rcb8o",
+      "label": "Received Handling Unit",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-dzcvpa9l5mpkzwmhapggfr6l"
+        },
+        {
+          "@id": "sdc4:mc-ai1bibkyo0l3d22a17ybj3xj"
+        },
+        {
+          "@id": "sdc4:mc-wlw5803mk8kubgdqquk639q2"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/received-handling-unit-record"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/ParcelDelivery"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-s4qq04ixv48qk5uibmhxfxzp"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/received-handling-unit-record"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/ParcelDelivery"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-s4qq04ixv48qk5uibmhxfxzp"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-dzcvpa9l5mpkzwmhapggfr6l",
+      "label": "Received Handling Unit",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-rexd7gz6mdzicvacnu6k0qkp"
+        },
+        {
+          "@id": "sdc4:mc-wrnl8gyzup8j3i8s00oh9n8y"
+        },
+        {
+          "@id": "sdc4:mc-o4tzku1fyzr7n78h4p64mvnx"
+        },
+        {
+          "@id": "sdc4:mc-o7r5owhb0cttxg1au8yx25xq"
+        },
+        {
+          "@id": "sdc4:mc-snrk1kq42pk5wfxfm7ld7ca6"
+        },
+        {
+          "@id": "sdc4:mc-e0zwi2ve986taa3bs5os4t0f"
+        },
+        {
+          "@id": "sdc4:mc-z17vx93w20qy47e5tw9uyg07"
+        },
+        {
+          "@id": "sdc4:mc-vuukez1xu7ciq1kgynqx6avw"
+        },
+        {
+          "@id": "sdc4:mc-bz1zdp2ste0iert7d7a811ci"
+        },
+        {
+          "@id": "sdc4:mc-owzj2sus8x2ao3xs5opxh3le"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/received-handling-unit"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/ParcelDelivery"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-bne7rbl5hoo886hsm0zmrqux"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/received-handling-unit"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/ParcelDelivery"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-bne7rbl5hoo886hsm0zmrqux"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-rexd7gz6mdzicvacnu6k0qkp",
+      "label": "Pallet Identification",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-nxiuv7e6yfeqkjnn1jo4aagb"
+        },
+        {
+          "@id": "sdc4:mc-d4yfm8g9h4wlstq6b5cq9hlg"
+        },
+        {
+          "@id": "sdc4:mc-t17uzba52m03l71wyhm3czcn"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/pallet-identification"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "https://schema.org/identifier"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-me6sgtzz3ot2qyu9exagsftm"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/pallet-identification"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "https://schema.org/identifier"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-me6sgtzz3ot2qyu9exagsftm"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-nxiuv7e6yfeqkjnn1jo4aagb",
+      "label": "Date Range",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-itmu8xin6e1vxch30756p01u"
+        },
+        {
+          "@id": "sdc4:mc-pcon2g4gfrv41d8j2qu0p1mj"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/default/date-range"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://schema.org/"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#closeMatch",
+          "object": "http://www.wikidata.org/entity/Q186081"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-ru9u47yxhe337pslpxm6cflx"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/default/date-range"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://schema.org/"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:closeMatch": {
+        "@id": "http://www.wikidata.org/entity/Q186081"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-ru9u47yxhe337pslpxm6cflx"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    },
+    {
+      "@type": "ClusterType",
+      "@id": "sdc4:mc-gpze91sodg0u3vj201l4ae9y",
+      "label": "Business Document Source",
+      "cardinality": {
+        "minOccurs": 0,
+        "maxOccurs": 1
+      },
+      "contains": [
+        {
+          "@id": "sdc4:mc-v8rd03jj29x6yjmm1re8wjuz"
+        }
+      ],
+      "semanticLinks": [
+        {
+          "predicate": "http://purl.org/dc/terms/publisher",
+          "object": "https://axius-sdc.com"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/source",
+          "object": "https://github.com/Axius-SDC/BusinessDocumentsLibrary"
+        },
+        {
+          "predicate": "http://purl.org/dc/terms/identifier",
+          "object": "https://axius-sdc.com/library/business/business-document-source"
+        },
+        {
+          "predicate": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "object": "http://www.w3.org/ns/prov#Entity"
+        },
+        {
+          "predicate": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "object": "https://semanticdatacharter.com/ns/sdc4/mc-kp5criptfbjemn1yckj9p3r4"
+        }
+      ],
+      "dcterms:identifier": {
+        "@id": "https://axius-sdc.com/library/business/business-document-source"
+      },
+      "dcterms:publisher": {
+        "@id": "https://axius-sdc.com"
+      },
+      "dcterms:source": {
+        "@id": "https://github.com/Axius-SDC/BusinessDocumentsLibrary"
+      },
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "skos:exactMatch": {
+        "@id": "http://www.w3.org/ns/prov#Entity"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-kp5criptfbjemn1yckj9p3r4"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#ClusterType"
+      }
+    }
+  ],
+  "@included": [
+    {
+      "@id": "https://semanticdatacharter.com/ns/sdc4/mc-tjyrm4th8byuqxz0oq8n00m1",
+      "label": "Received Handling Unit 4.6.1",
+      "rdf:type": {
+        "@id": "https://semanticdatacharter.com/ontology/sdc4-meta/ModelComponent"
+      },
+      "prov:wasRevisionOf": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/mc-uepxu1ddwtie3isw32laexlr"
+      },
+      "sdc4-meta:isConstrainedByRmComponent": {
+        "@id": "https://semanticdatacharter.com/ns/sdc4/sdc4.xsd#DMType"
+      }
+    }
+  ]
+}

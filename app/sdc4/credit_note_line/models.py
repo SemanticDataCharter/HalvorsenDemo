@@ -26,7 +26,7 @@ class CreditNoteLineInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: qb6yt3tbg8zn37ex0j05fwqt
+    DM CT_ID: aci0ps7bca3k82fzh11qvf5w
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class CreditNoteLineInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'qb6yt3tbg8zn37ex0j05fwqt'
+    DM_CT_ID = 'aci0ps7bca3k82fzh11qvf5w'
     DM_LABEL = 'CreditNoteLine'
 
     class Meta:

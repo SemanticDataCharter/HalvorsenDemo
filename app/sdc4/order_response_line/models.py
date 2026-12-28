@@ -26,7 +26,7 @@ class OrderResponseLineInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: xz28r401dvlftm03jes9ckdy
+    DM CT_ID: afxs2ux0y7exmn5odxijreoq
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class OrderResponseLineInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'xz28r401dvlftm03jes9ckdy'
+    DM_CT_ID = 'afxs2ux0y7exmn5odxijreoq'
     DM_LABEL = 'OrderResponseLine'
 
     class Meta:

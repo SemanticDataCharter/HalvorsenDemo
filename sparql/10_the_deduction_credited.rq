@@ -11,15 +11,15 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?credit_note_id ?invoice_id ?receipt_id ?payable ?credited (MAX(COALESCE(?used, ?named)) AS ?settlement_receipt) (MAX(?discrepancy) AS ?discrepancy_stated) ?inst ?inst_2 (MIN(?inst_3) AS ?inst_receipt) WHERE {
-  ?c rdfs:label "Credit Note ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-ru05y5x7absfz4oe37b4xrlv ; rdf:reifies <<sdc4:mc-w5bvh79i0nddqkh8pzt7rix8 ?p1 ?credit_note_id>> .
-  ?a rdfs:label "Payable Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-rha25sekjj64gj412z5o4xyx ?p2 ?credited>> .
+  ?c rdfs:label "Credit Note ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-lfyuoi75e8fpb5zpt0vnoww0 ; rdf:reifies <<sdc4:mc-w5bvh79i0nddqkh8pzt7rix8 ?p1 ?credit_note_id>> .
+  ?a rdfs:label "Payable Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-jcil61fcbqaa7ssb016oi7b8 ?p2 ?credited>> .
   ?x rdfs:label "Discrepancy Description" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-hk0tek45hr76b2qrlt07da1y ?p3 ?discrepancy>> .
   ?d rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p4 ?invoice_id>> .
-  ?i rdfs:label "Invoice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-m8d0c6ag9chyaci8i3nnkb6e ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p5 ?invoice_id>> .
-  ?b rdfs:label "Payable Amount" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-rha25sekjj64gj412z5o4xyx ?p6 ?payable>> .
-  ?ld rdfs:label "Document ID" ; sdc4:inInstance ?line ; sdc4:inDataModel sdc4:dm-qb6yt3tbg8zn37ex0j05fwqt ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?credit_note_id>> .
+  ?i rdfs:label "Invoice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-z32jkilt0pk6e78lgas5rz5l ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p5 ?invoice_id>> .
+  ?b rdfs:label "Payable Amount" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-jcil61fcbqaa7ssb016oi7b8 ?p6 ?payable>> .
+  ?ld rdfs:label "Document ID" ; sdc4:inInstance ?line ; sdc4:inDataModel sdc4:dm-aci0ps7bca3k82fzh11qvf5w ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?credit_note_id>> .
   ?d2 rdfs:label "Document Reference ID" ; sdc4:inInstance ?line ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p7 ?receipt_id>> .
-  ?k rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_3 ; sdc4:inDataModel sdc4:dm-gz2fyz3zinewabwfuh1r04rc ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p8 ?receipt_id>> .
+  ?k rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_3 ; sdc4:inDataModel sdc4:dm-emt5mcix52bbtdvwibdusmo3 ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p8 ?receipt_id>> .
   OPTIONAL { ?e rdfs:label "Entity Identifier" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-yes677e94e1eiv1nwlx17m31 ?p9 ?used>> . FILTER(STRSTARTS(STR(?used), "urn:vsl:receipt:")) }
   OPTIONAL { ?s rdfs:label "Entity Identifier" ; sdc4:inInstance ?inst_3 ; rdf:reifies <<sdc4:mc-yes677e94e1eiv1nwlx17m31 ?p10 ?named>> . FILTER(STRSTARTS(STR(?named), "urn:vsl:receipt:")) }
 }

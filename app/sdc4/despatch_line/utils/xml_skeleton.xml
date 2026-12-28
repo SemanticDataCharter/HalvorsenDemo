@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sdc4:dm-lygbd1w0rpn80y7oe6qfzw5w
+<sdc4:dm-kq9w0pldk4epvpc0kap8z77q
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:sdc4="https://semanticdatacharter.com/ns/sdc4/"
-  xsi:schemaLocation="https://semanticdatacharter.com/ns/sdc4/ https://semanticdatacharter.com/dmlib/dm-lygbd1w0rpn80y7oe6qfzw5w.xsd">
+  xsi:schemaLocation="https://semanticdatacharter.com/ns/sdc4/ https://semanticdatacharter.com/dmlib/dm-kq9w0pldk4epvpc0kap8z77q.xsd">
 
-  <dm-label>Despatch Line 4.2.0</dm-label>
+  <dm-label>Despatch Line 4.6.1</dm-label>
   <dm-language>en-US</dm-language>
   <dm-encoding>utf-8</dm-encoding>
   <creation_timestamp>_PH_</creation_timestamp>
-  <instance_id>zq1edcolo84f2q67bod2kjyh</instance_id>
+  <instance_id>ycv6cyc9v2y4skpib1a0yz5u</instance_id>
   <instance_version>_PH_</instance_version>
   <source_instance_id>_OPT_PH_</source_instance_id>
   <source_version_id>_OPT_PH_</source_version_id>
   <current-state>_OPT_PH_</current-state>
-  <sdc4:ms-d9cn11u8ucoc9ji7gwwrsip5>
+  <sdc4:ms-ybveyb971lsdk7cqguj0s6sf>
     <label>Despatch Line Governed Record</label>
-  <sdc4:ms-xdi5zn4v7qusx3sxuevhn0pz>
+  <sdc4:ms-aozkd96zk9u4t9z05668k8l1>
     <label>Audit Event</label>
   <sdc4:ms-pi1v5dhhfg01gi0dwi8zi2yh>
     <sdc4:ms-lbz0n3t5ggbamot6ktib1vd0>
@@ -115,8 +115,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-eh0rrl3vu0lppj2gsx75bdz2>
   </sdc4:ms-rd277n68s7p226fy9v6tafp1>
-  <sdc4:ms-plg03hgzkalsgngm73kl0iwq>
-    <sdc4:ms-o77vwg7rktjazt7tdxhx7juk>
+  <sdc4:ms-t7n6qxnjs1eb6mfsoqf3g7vb>
+    <sdc4:ms-onf0uh541aijlr6j5b2q05l3>
       <label>Audit Event Action</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -127,10 +127,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-o77vwg7rktjazt7tdxhx7juk>
-  </sdc4:ms-plg03hgzkalsgngm73kl0iwq>
-  <sdc4:ms-bjy4us39xsm7lseocnaqp5ib>
-    <sdc4:ms-orfh3fk40nv9ofmsosafgp1v>
+    </sdc4:ms-onf0uh541aijlr6j5b2q05l3>
+  </sdc4:ms-t7n6qxnjs1eb6mfsoqf3g7vb>
+  <sdc4:ms-qk3eog4ud3o7ccmpfwm4pes0>
+    <sdc4:ms-ksobwkqrx6rblj6czeahefbp>
       <label>Audit Event Outcome</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -141,10 +141,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-orfh3fk40nv9ofmsosafgp1v>
-  </sdc4:ms-bjy4us39xsm7lseocnaqp5ib>
-  <sdc4:ms-cl3lpghhxas4z0wpbkghudsh>
-    <sdc4:ms-x5axon2x8uymw61i9npwjry9>
+    </sdc4:ms-ksobwkqrx6rblj6czeahefbp>
+  </sdc4:ms-qk3eog4ud3o7ccmpfwm4pes0>
+  <sdc4:ms-nthuf4irq29f7tdda5sgo2gw>
+    <sdc4:ms-yncglp51maok8xs5qsppaomb>
       <label>Confidentiality</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -155,10 +155,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-x5axon2x8uymw61i9npwjry9>
-  </sdc4:ms-cl3lpghhxas4z0wpbkghudsh>
-  <sdc4:ms-d10u0ffbh9gmqnx60eohw48u>
-    <sdc4:ms-z8khthbfgqvxxc6jkp6r9mdl>
+    </sdc4:ms-yncglp51maok8xs5qsppaomb>
+  </sdc4:ms-nthuf4irq29f7tdda5sgo2gw>
+  <sdc4:ms-d7fuwm47pqafsbvu9gic0ueo>
+    <sdc4:ms-cf1cwvvronw7zbzjor4mu4fd>
       <label>Provenance Agent Type</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -169,10 +169,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-z8khthbfgqvxxc6jkp6r9mdl>
-  </sdc4:ms-d10u0ffbh9gmqnx60eohw48u>
-  <sdc4:ms-nzpe8ggsfd8gp3c1yqprwkkn>
-    <sdc4:ms-q1dmrnj9tdcoxcvjd0348mpr>
+    </sdc4:ms-cf1cwvvronw7zbzjor4mu4fd>
+  </sdc4:ms-d7fuwm47pqafsbvu9gic0ueo>
+  <sdc4:ms-lqm41dtjd4meq0upukexbuew>
+    <sdc4:ms-xy4wnrskgkbpj03g519g6yqh>
       <label>Purpose of Use</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -183,8 +183,8 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-q1dmrnj9tdcoxcvjd0348mpr>
-  </sdc4:ms-nzpe8ggsfd8gp3c1yqprwkkn>
+    </sdc4:ms-xy4wnrskgkbpj03g519g6yqh>
+  </sdc4:ms-lqm41dtjd4meq0upukexbuew>
   <sdc4:ms-pon6urtn1wwjkwmt8wm48u26>
     <sdc4:ms-xhwniq5a43lg0f3e8yu7bydv>
       <label>Audit Recorded At</label>
@@ -199,16 +199,16 @@
       <xdtemporal-datetime>_PH_</xdtemporal-datetime>
     </sdc4:ms-xhwniq5a43lg0f3e8yu7bydv>
   </sdc4:ms-pon6urtn1wwjkwmt8wm48u26>
-  </sdc4:ms-xdi5zn4v7qusx3sxuevhn0pz>
-  <sdc4:ms-l5kk93k1en42uj19onj3bvby>
+  </sdc4:ms-aozkd96zk9u4t9z05668k8l1>
+  <sdc4:ms-mrfd2gffnlldxtq8snmtkhcu>
     <label>Despatch Line</label>
-  <sdc4:ms-qswjiompams5sp6jk53cgs3c>
+  <sdc4:ms-c5rqy68mfq6mwdseq37rdazn>
     <label>Despatch Line</label>
-  <sdc4:ms-vqhfwctv4nhdjys1g9roguy7>
+  <sdc4:ms-uli55eblnctwha5wmheb9dkl>
     <label>Item</label>
-  <sdc4:ms-y410oalhbjou8xqgxrk4yzt0>
+  <sdc4:ms-ig00gc6vq75noads43ogj1m0>
     <label>Buyer's Item Identification</label>
-  <sdc4:ms-siuk4y7z9cnbehji4kl29il0>
+  <sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
     <label>Item Identification</label>
   <sdc4:ms-ix6q9zrlpsurmm432c466aqr>
     <sdc4:ms-of7yi7ml2oeq6w2p1jn1jera>
@@ -238,8 +238,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-nim0o4dg8oomut6050siuhte>
   </sdc4:ms-a008geaq3nconh5dl5jiwezz>
-  <sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-    <sdc4:ms-cmwrz6e805qd068upq58egqu>
+  <sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+    <sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
       <label>Item Identification Scheme</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -250,10 +250,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-cmwrz6e805qd068upq58egqu>
-  </sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-  </sdc4:ms-siuk4y7z9cnbehji4kl29il0>
-  </sdc4:ms-y410oalhbjou8xqgxrk4yzt0>
+    </sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
+  </sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+  </sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
+  </sdc4:ms-ig00gc6vq75noads43ogj1m0>
   <sdc4:ms-vyukn425r2ro7kjvn57qop2u>
     <label>Commodity Classification</label>
   <sdc4:ms-ehw3bgdvcd4f5evzvphdfzme>
@@ -285,10 +285,10 @@
     </sdc4:ms-ux3hsxfihx3lnwgkem1oi50i>
   </sdc4:ms-ypqd7mnnstnvjze37futqf1d>
   </sdc4:ms-vyukn425r2ro7kjvn57qop2u>
-  <sdc4:ms-qs8g053w9v9lf64crq9afu4v>
+  <sdc4:ms-kmcppoghu13wu97djsqoqfjd>
     <label>Item Dimensions</label>
-  <sdc4:ms-y0ejgvn55qyitcd565qc6c09>
-    <sdc4:ms-eka6tf6qqbkthz5amfe8hk6f>
+  <sdc4:ms-yskda3fhlfqwawdv3xucj6lv>
+    <sdc4:ms-ds6pj2m2jbogmioy3zzn0rh4>
       <label>Length/Distance</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -306,10 +306,10 @@
         <label>Length/Distance (SI - Metric)</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-eka6tf6qqbkthz5amfe8hk6f>
-  </sdc4:ms-y0ejgvn55qyitcd565qc6c09>
-  <sdc4:ms-ih68l2mbmp0sw7q2hlbvg1up>
-    <sdc4:ms-pgbtu5x8ejicnpb4uk1fa6lp>
+    </sdc4:ms-ds6pj2m2jbogmioy3zzn0rh4>
+  </sdc4:ms-yskda3fhlfqwawdv3xucj6lv>
+  <sdc4:ms-zd6pzy3no0auujffw8ebqap2>
+    <sdc4:ms-nfjp1ze1r724i7l6d6n8o4eg>
       <label>Volume</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -327,10 +327,10 @@
         <label>Volume/Liquid Capacity (SI - Metric)</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-pgbtu5x8ejicnpb4uk1fa6lp>
-  </sdc4:ms-ih68l2mbmp0sw7q2hlbvg1up>
-  <sdc4:ms-qahfakmbb0ji7ouux573gzpp>
-    <sdc4:ms-y3r6ojmqhhfo6xyx91324x5s>
+    </sdc4:ms-nfjp1ze1r724i7l6d6n8o4eg>
+  </sdc4:ms-zd6pzy3no0auujffw8ebqap2>
+  <sdc4:ms-psz2ina1amp8rtjs06v2qi6f>
+    <sdc4:ms-b3eiuajjv22j0tacinvkmqvb>
       <label>Weight</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -348,12 +348,12 @@
         <label>Mass/Weight (SI - Metric)</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-y3r6ojmqhhfo6xyx91324x5s>
-  </sdc4:ms-qahfakmbb0ji7ouux573gzpp>
-  </sdc4:ms-qs8g053w9v9lf64crq9afu4v>
-  <sdc4:ms-j4hrkwshchhd7y2aeqlckn4o>
+    </sdc4:ms-b3eiuajjv22j0tacinvkmqvb>
+  </sdc4:ms-psz2ina1amp8rtjs06v2qi6f>
+  </sdc4:ms-kmcppoghu13wu97djsqoqfjd>
+  <sdc4:ms-ggjvxsd8309rzwqo3jjvdxsj>
     <label>Manufacturer's Item Identification</label>
-  <sdc4:ms-siuk4y7z9cnbehji4kl29il0>
+  <sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
     <label>Item Identification</label>
   <sdc4:ms-ix6q9zrlpsurmm432c466aqr>
     <sdc4:ms-of7yi7ml2oeq6w2p1jn1jera>
@@ -383,8 +383,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-nim0o4dg8oomut6050siuhte>
   </sdc4:ms-a008geaq3nconh5dl5jiwezz>
-  <sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-    <sdc4:ms-cmwrz6e805qd068upq58egqu>
+  <sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+    <sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
       <label>Item Identification Scheme</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -395,13 +395,13 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-cmwrz6e805qd068upq58egqu>
-  </sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-  </sdc4:ms-siuk4y7z9cnbehji4kl29il0>
-  </sdc4:ms-j4hrkwshchhd7y2aeqlckn4o>
-  <sdc4:ms-kencxywhlf5dqqaa3ob04w4e>
+    </sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
+  </sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+  </sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
+  </sdc4:ms-ggjvxsd8309rzwqo3jjvdxsj>
+  <sdc4:ms-zitncsaxw71cs5t1vqr9jyzl>
     <label>Seller's Item Identification</label>
-  <sdc4:ms-siuk4y7z9cnbehji4kl29il0>
+  <sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
     <label>Item Identification</label>
   <sdc4:ms-ix6q9zrlpsurmm432c466aqr>
     <sdc4:ms-of7yi7ml2oeq6w2p1jn1jera>
@@ -431,8 +431,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-nim0o4dg8oomut6050siuhte>
   </sdc4:ms-a008geaq3nconh5dl5jiwezz>
-  <sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-    <sdc4:ms-cmwrz6e805qd068upq58egqu>
+  <sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+    <sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
       <label>Item Identification Scheme</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -443,13 +443,13 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-cmwrz6e805qd068upq58egqu>
-  </sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-  </sdc4:ms-siuk4y7z9cnbehji4kl29il0>
-  </sdc4:ms-kencxywhlf5dqqaa3ob04w4e>
-  <sdc4:ms-akgigqwkipaba538bi7bmesn>
+    </sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
+  </sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+  </sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
+  </sdc4:ms-zitncsaxw71cs5t1vqr9jyzl>
+  <sdc4:ms-ezcic8cu08v8jss23cw5qc46>
     <label>Standard Item Identification</label>
-  <sdc4:ms-siuk4y7z9cnbehji4kl29il0>
+  <sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
     <label>Item Identification</label>
   <sdc4:ms-ix6q9zrlpsurmm432c466aqr>
     <sdc4:ms-of7yi7ml2oeq6w2p1jn1jera>
@@ -479,8 +479,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-nim0o4dg8oomut6050siuhte>
   </sdc4:ms-a008geaq3nconh5dl5jiwezz>
-  <sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-    <sdc4:ms-cmwrz6e805qd068upq58egqu>
+  <sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+    <sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
       <label>Item Identification Scheme</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -491,11 +491,11 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-cmwrz6e805qd068upq58egqu>
-  </sdc4:ms-b7xpjlhidk0n5auwp8lsg7wn>
-  </sdc4:ms-siuk4y7z9cnbehji4kl29il0>
-  </sdc4:ms-akgigqwkipaba538bi7bmesn>
-  <sdc4:ms-hru3sf69iqr164qu3tsun97s>
+    </sdc4:ms-lj47s4dibzg2tig3dsxgj6mf>
+  </sdc4:ms-c8d9ucd6qjy5mennhkyrbjcy>
+  </sdc4:ms-j89rmaoqfx78a0qzptle2j3u>
+  </sdc4:ms-ezcic8cu08v8jss23cw5qc46>
+  <sdc4:ms-bk0ni1v992kgiq1u0nq5pza6>
     <label>Tax Category</label>
   <sdc4:ms-ff6ftxz8q6lmtqh7s1v4zi50>
     <label>Tax Scheme</label>
@@ -556,8 +556,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-rbnexawlj1rz0s5tukfu5z7n>
   </sdc4:ms-r3h9zwv7wo2qzb62nsszed77>
-  <sdc4:ms-p0mmjeoek5y14h0aurmqyq3y>
-    <sdc4:ms-ryjbunjixav7pr6en8ifpw81>
+  <sdc4:ms-x3khhwo3y01lar32hhe7fkdn>
+    <sdc4:ms-oqnq38inh2jhgwlct2408z1u>
       <label>Tax Percent</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -575,9 +575,9 @@
         <label>Percentage</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-ryjbunjixav7pr6en8ifpw81>
-  </sdc4:ms-p0mmjeoek5y14h0aurmqyq3y>
-  </sdc4:ms-hru3sf69iqr164qu3tsun97s>
+    </sdc4:ms-oqnq38inh2jhgwlct2408z1u>
+  </sdc4:ms-x3khhwo3y01lar32hhe7fkdn>
+  </sdc4:ms-bk0ni1v992kgiq1u0nq5pza6>
   <sdc4:ms-szvdfu31sigipz492kyxt2hu>
     <sdc4:ms-j4l7qg19zaa6fy1yy9y6t1bf>
       <label>Brand Name</label>
@@ -634,8 +634,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-ti4iz125zfmn96ks9tfon530>
   </sdc4:ms-cjdt60qb2wgdxc1syp7lr49o>
-  <sdc4:ms-cxn96ehc0digvs34a7pib0xu>
-    <sdc4:ms-y6sbjsh8hdgru235gej391yy>
+  <sdc4:ms-f6d7bwru7ofxu5j0qevb8le1>
+    <sdc4:ms-g2m7ri9clb3tn19kfs1vyijv>
       <label>Pack Quantity</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -653,10 +653,10 @@
         <label>Items</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdcount-units>
-    </sdc4:ms-y6sbjsh8hdgru235gej391yy>
-  </sdc4:ms-cxn96ehc0digvs34a7pib0xu>
-  <sdc4:ms-tzczt4qunfpjrxiu96lk9der>
-    <sdc4:ms-rtlqu57koig23snek3ydnykp>
+    </sdc4:ms-g2m7ri9clb3tn19kfs1vyijv>
+  </sdc4:ms-f6d7bwru7ofxu5j0qevb8le1>
+  <sdc4:ms-o0veac9njqm51vugn21eumte>
+    <sdc4:ms-ngzq44wxrt8rvpll318f1d7g>
       <label>Pack Size</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -674,12 +674,12 @@
         <label>Items</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdcount-units>
-    </sdc4:ms-rtlqu57koig23snek3ydnykp>
-  </sdc4:ms-tzczt4qunfpjrxiu96lk9der>
-  </sdc4:ms-vqhfwctv4nhdjys1g9roguy7>
-  <sdc4:ms-ybxc5m17ym3ictmkskphr8kl>
+    </sdc4:ms-ngzq44wxrt8rvpll318f1d7g>
+  </sdc4:ms-o0veac9njqm51vugn21eumte>
+  </sdc4:ms-uli55eblnctwha5wmheb9dkl>
+  <sdc4:ms-d676tncisdr0iapkpp8anxo2>
     <label>Line Document Reference</label>
-  <sdc4:ms-ywguxqvl4z0ch6tnqw76lcyz>
+  <sdc4:ms-gu9iznvf2orfypui1cii3ajg>
     <label>Document Reference</label>
   <sdc4:ms-g1zhgampkx5hxjli9ked6ll9>
     <sdc4:ms-l9l271jbrebo8sdd9zsrt8yi>
@@ -709,8 +709,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-ezrlk1bvmsa0zyb30i8i7zmr>
   </sdc4:ms-yd9ordig7mvlb09o5iqj069i>
-  <sdc4:ms-pksfs8w96ntcaz4em2hy5vos>
-    <sdc4:ms-l11s54pevcclh5gf57j356oy>
+  <sdc4:ms-zpgv99584felaxyj30zdaany>
+    <sdc4:ms-csyjljcny1yasb5p4js3gp9z>
       <label>Document Type</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -721,8 +721,8 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-l11s54pevcclh5gf57j356oy>
-  </sdc4:ms-pksfs8w96ntcaz4em2hy5vos>
+    </sdc4:ms-csyjljcny1yasb5p4js3gp9z>
+  </sdc4:ms-zpgv99584felaxyj30zdaany>
   <sdc4:ms-jrdukaw36qdvw7cim816x2jh>
     <sdc4:ms-wmx3tc9b10pka9v0yif371hi>
       <label>Document Reference Issue Date</label>
@@ -737,9 +737,9 @@
       <xdtemporal-date>_PH_</xdtemporal-date>
     </sdc4:ms-wmx3tc9b10pka9v0yif371hi>
   </sdc4:ms-jrdukaw36qdvw7cim816x2jh>
-  </sdc4:ms-ywguxqvl4z0ch6tnqw76lcyz>
-  </sdc4:ms-ybxc5m17ym3ictmkskphr8kl>
-  <sdc4:ms-ywmoet9vtwdswhwplyl8dkez>
+  </sdc4:ms-gu9iznvf2orfypui1cii3ajg>
+  </sdc4:ms-d676tncisdr0iapkpp8anxo2>
+  <sdc4:ms-eeb8ej537zbidu7whkms3z8s>
     <label>Order Line Reference</label>
   <sdc4:ms-dilgrjle420t34kq92dzweum>
     <sdc4:ms-pynnt866960k13404b9rcmar>
@@ -769,8 +769,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-nrfb1yx8e26j3y53x9bzusbt>
   </sdc4:ms-wkbvgnlb4ytj0k81q58zn75f>
-  <sdc4:ms-jvz9s4hpjw7klbf5zov2gbye>
-    <sdc4:ms-l7duxm1yylt169um01wfni3h>
+  <sdc4:ms-so41ymkmrtxp9nyx1qpldcsy>
+    <sdc4:ms-quxp41besr8d04py8psxpusb>
       <label>Line Status</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -781,9 +781,9 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-l7duxm1yylt169um01wfni3h>
-  </sdc4:ms-jvz9s4hpjw7klbf5zov2gbye>
-  </sdc4:ms-ywmoet9vtwdswhwplyl8dkez>
+    </sdc4:ms-quxp41besr8d04py8psxpusb>
+  </sdc4:ms-so41ymkmrtxp9nyx1qpldcsy>
+  </sdc4:ms-eeb8ej537zbidu7whkms3z8s>
   <sdc4:ms-hrwdiy9txr7a4gl29fd1nan7>
     <sdc4:ms-igzta7hy3pn0lshgw4ydrgyf>
       <label>Backorder Reason</label>
@@ -840,8 +840,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-erjtbcazte0lc4hrfc0vjxyi>
   </sdc4:ms-q91ld278skj3p3tjl4r94shy>
-  <sdc4:ms-jvz9s4hpjw7klbf5zov2gbye>
-    <sdc4:ms-l7duxm1yylt169um01wfni3h>
+  <sdc4:ms-so41ymkmrtxp9nyx1qpldcsy>
+    <sdc4:ms-quxp41besr8d04py8psxpusb>
       <label>Line Status</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -852,10 +852,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-l7duxm1yylt169um01wfni3h>
-  </sdc4:ms-jvz9s4hpjw7klbf5zov2gbye>
-  <sdc4:ms-lw4zmiclv624fgk6bt3dvy1t>
-    <sdc4:ms-cdw750c96g6tsswx1w9szeic>
+    </sdc4:ms-quxp41besr8d04py8psxpusb>
+  </sdc4:ms-so41ymkmrtxp9nyx1qpldcsy>
+  <sdc4:ms-nqf4t4njqssz8ai7dk6uy5tq>
+    <sdc4:ms-euyybrl93b5u90y9a5bl4zvy>
       <label>Backorder Quantity</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -873,10 +873,10 @@
         <label>Trade Units</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-cdw750c96g6tsswx1w9szeic>
-  </sdc4:ms-lw4zmiclv624fgk6bt3dvy1t>
-  <sdc4:ms-df4sfa05p2if8u6l932waklf>
-    <sdc4:ms-y7wzdsm4365l5vpwb0btqo4y>
+    </sdc4:ms-euyybrl93b5u90y9a5bl4zvy>
+  </sdc4:ms-nqf4t4njqssz8ai7dk6uy5tq>
+  <sdc4:ms-ckiklpv4yagw5y50hvgc4ux5>
+    <sdc4:ms-p861r96hoxhqcw5uvpaq8nwk>
       <label>Delivered Quantity</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -894,10 +894,10 @@
         <label>Trade Units</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-y7wzdsm4365l5vpwb0btqo4y>
-  </sdc4:ms-df4sfa05p2if8u6l932waklf>
-  <sdc4:ms-a8xk6016t64864j2l61a2mlb>
-    <sdc4:ms-dsn8yg6a3fh9ljteqtzt3jqh>
+    </sdc4:ms-p861r96hoxhqcw5uvpaq8nwk>
+  </sdc4:ms-ckiklpv4yagw5y50hvgc4ux5>
+  <sdc4:ms-g4pj7ucrwp4tkmgq09xsj2mi>
+    <sdc4:ms-jk55kt2xslaq7dntv12t15vw>
       <label>Outstanding Quantity</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -915,9 +915,9 @@
         <label>Trade Units</label>
         <xdstring-value>_PH_</xdstring-value>
       </xdquantity-units>
-    </sdc4:ms-dsn8yg6a3fh9ljteqtzt3jqh>
-  </sdc4:ms-a8xk6016t64864j2l61a2mlb>
-  </sdc4:ms-qswjiompams5sp6jk53cgs3c>
+    </sdc4:ms-jk55kt2xslaq7dntv12t15vw>
+  </sdc4:ms-g4pj7ucrwp4tkmgq09xsj2mi>
+  </sdc4:ms-c5rqy68mfq6mwdseq37rdazn>
   <sdc4:ms-yhgft304jxtvqdewb28xu8b5>
     <sdc4:ms-ai1bibkyo0l3d22a17ybj3xj>
       <label>Document ID</label>
@@ -932,8 +932,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-ai1bibkyo0l3d22a17ybj3xj>
   </sdc4:ms-yhgft304jxtvqdewb28xu8b5>
-  </sdc4:ms-l5kk93k1en42uj19onj3bvby>
-  <sdc4:ms-u6vp5b222b9jcd63wovly6rj>
+  </sdc4:ms-mrfd2gffnlldxtq8snmtkhcu>
+  <sdc4:ms-obi1l10rrrw70oquyiq2w5xe>
     <label>PROV Activity</label>
   <sdc4:ms-n8aq058xe801gm8kgfste26k>
     <sdc4:ms-urbto5aks1vceh8evrhzziep>
@@ -1103,8 +1103,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-z6b6bm8vwva4qxaylwunz5im>
   </sdc4:ms-seqbnmn5bohaxs4m5nrty38o>
-  <sdc4:ms-v7yflshuhala1dbco5x0c74q>
-    <sdc4:ms-lt8gq0d1x5bdff7zrs7zz4ew>
+  <sdc4:ms-yhkbm46ap9ng1tp0e51xv9m6>
+    <sdc4:ms-ekmosaqqds7ibefqlxfms6pr>
       <label>Activity Status</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -1115,8 +1115,8 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-lt8gq0d1x5bdff7zrs7zz4ew>
-  </sdc4:ms-v7yflshuhala1dbco5x0c74q>
+    </sdc4:ms-ekmosaqqds7ibefqlxfms6pr>
+  </sdc4:ms-yhkbm46ap9ng1tp0e51xv9m6>
   <sdc4:ms-nuwgrrztfqo7l2f2ic9x0hje>
     <sdc4:ms-fwffccxv8esthcgff02lf1z3>
       <label>Ended At</label>
@@ -1145,8 +1145,8 @@
       <xdtemporal-datetime>_PH_</xdtemporal-datetime>
     </sdc4:ms-jzo85vycye8l4vdshgrgpbm1>
   </sdc4:ms-uirmri2oq3bcjc584agou1df>
-  </sdc4:ms-u6vp5b222b9jcd63wovly6rj>
-  <sdc4:ms-s7h1g0a5mndprwfk38ypflwu>
+  </sdc4:ms-obi1l10rrrw70oquyiq2w5xe>
+  <sdc4:ms-vo10c7o9j3d7zwhuebsr6wxt>
     <label>PROV Agent</label>
   <sdc4:ms-peqfvufkk135yhm7cxayn8cj>
     <sdc4:ms-g59d6kmh6yzt1o2ljjbwd1m1>
@@ -1260,8 +1260,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-tyqb17v2attbuu35cvpd07vy>
   </sdc4:ms-fenvfhjnry0ebnk2cxmdrvle>
-  <sdc4:ms-n5ro54e4l6jhkac0jtwt852g>
-    <sdc4:ms-qnu4571wlhiqe1w451vjqix2>
+  <sdc4:ms-xakuxqtx17me5mde67t8tr46>
+    <sdc4:ms-zqe8l1nwljmettzojqus9hut>
       <label>PROV Agent Type</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -1272,10 +1272,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-qnu4571wlhiqe1w451vjqix2>
-  </sdc4:ms-n5ro54e4l6jhkac0jtwt852g>
-  </sdc4:ms-s7h1g0a5mndprwfk38ypflwu>
-  <sdc4:ms-dltz1k3pbo4kr1q5af4x1rve>
+    </sdc4:ms-zqe8l1nwljmettzojqus9hut>
+  </sdc4:ms-xakuxqtx17me5mde67t8tr46>
+  </sdc4:ms-vo10c7o9j3d7zwhuebsr6wxt>
+  <sdc4:ms-v8rd03jj29x6yjmm1re8wjuz>
     <label>PROV Entity</label>
   <sdc4:ms-rn56uspyjprsquxnmd15q0nc>
     <sdc4:ms-q287pmgxn4ygobkbh1wcev9g>
@@ -1445,8 +1445,8 @@
       <xdstring-language>_OPT_PH_</xdstring-language>
     </sdc4:ms-uqeh9hkwd3a9ty77n1gvopxg>
   </sdc4:ms-j8ihww4fzughzi70ytlxpp9d>
-  <sdc4:ms-bwt7j2kllehfbatzemb7pi0n>
-    <sdc4:ms-quojfccbkk4sp20pdk76vsgn>
+  <sdc4:ms-i51l6zgixq6nhjr77wetby1z>
+    <sdc4:ms-whr6oh3hvsifyabbwwrsgfk5>
       <label>PROV Derivation Type</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -1457,10 +1457,10 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-quojfccbkk4sp20pdk76vsgn>
-  </sdc4:ms-bwt7j2kllehfbatzemb7pi0n>
-  <sdc4:ms-wszbtps0arzw4i4k7evd3yut>
-    <sdc4:ms-nl0mwmfibpkq2gbworew99fb>
+    </sdc4:ms-whr6oh3hvsifyabbwwrsgfk5>
+  </sdc4:ms-i51l6zgixq6nhjr77wetby1z>
+  <sdc4:ms-avkngepztii1xfk3mpv4ei2e>
+    <sdc4:ms-cu6r2jl5mabr3o3q8pza6omb>
       <label>PROV Entity Type</label>
       <act>_OPT_PH_</act>
       <vtb>_OPT_PH_</vtb>
@@ -1471,8 +1471,8 @@
       <longitude>_OPT_PH_</longitude>
       <xdtoken-value>_PH_</xdtoken-value>
       <xdtoken-language>_OPT_PH_</xdtoken-language>
-    </sdc4:ms-nl0mwmfibpkq2gbworew99fb>
-  </sdc4:ms-wszbtps0arzw4i4k7evd3yut>
+    </sdc4:ms-cu6r2jl5mabr3o3q8pza6omb>
+  </sdc4:ms-avkngepztii1xfk3mpv4ei2e>
   <sdc4:ms-q8klzjz6e89faey3aye53i2j>
     <sdc4:ms-luytlavs40g71vp1hsf12ve0>
       <label>Generated At</label>
@@ -1501,9 +1501,9 @@
       <xdtemporal-datetime>_PH_</xdtemporal-datetime>
     </sdc4:ms-yej7nef77lfjfljpm36w5fx7>
   </sdc4:ms-lpk6bafjrav3qihg77jdb85o>
-  </sdc4:ms-dltz1k3pbo4kr1q5af4x1rve>
-  </sdc4:ms-d9cn11u8ucoc9ji7gwwrsip5>
-  <sdc4:ms-g1iich14xlg8nmc2t8ol9mt2>
+  </sdc4:ms-v8rd03jj29x6yjmm1re8wjuz>
+  </sdc4:ms-ybveyb971lsdk7cqguj0s6sf>
+  <sdc4:ms-p7oyyao189jcp6orxgpl99wm>
     <label>Business Document Audit</label>
     <system-id>
       <label>Business Document Translator Identifier</label>
@@ -1516,5 +1516,5 @@
       <label>Business Document Source</label>
     </location>
     <timestamp>2024-01-01T00:00:00</timestamp>
-  </sdc4:ms-g1iich14xlg8nmc2t8ol9mt2>
-</sdc4:dm-lygbd1w0rpn80y7oe6qfzw5w>
+  </sdc4:ms-p7oyyao189jcp6orxgpl99wm>
+</sdc4:dm-kq9w0pldk4epvpc0kap8z77q>

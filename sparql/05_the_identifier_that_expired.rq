@@ -8,9 +8,9 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?dispatch_id (MAX(?issued) AS ?sent) ?pallet ?validity_end (IF(?validity_end <= MAX(?issued), "lapses on dispatch", "valid") AS ?verdict) ?inst ?unit WHERE {
-  ?di rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-dfd4q31x1uvm4xnv7t6ufj4e ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p1 ?dispatch_id>> .
+  ?di rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-bpze2usif7etmo5iglqf7qum ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p1 ?dispatch_id>> .
   ?d rdfs:label "Issue Date" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-s9vyvwvyff9ddtdl95lzywsh ?p2 ?issued>> .
-  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-l5diuji3s4kzvy2syk9vz1im ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?dispatch_id>> .
+  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-wlwx73k0ytpq972oumi0butl ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?dispatch_id>> .
   ?p rdfs:label "Pallet ID" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-d4yfm8g9h4wlstq6b5cq9hlg ?p3 ?pallet>> .
   ?e rdfs:label "Date Range End" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-itmu8xin6e1vxch30756p01u ?p4 ?validity_end>> .
 }
