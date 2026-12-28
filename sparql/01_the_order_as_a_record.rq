@@ -11,7 +11,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?inst ?label ?value ?component WHERE {
   {
     SELECT DISTINCT ?inst WHERE {
-      ?k rdfs:label "Order ID" ; sdc4:inInstance ?header ; sdc4:inDataModel sdc4:dm-h03uuodjmkqxq1cg6rck0qkd ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?kp "KM-PO-2026-000001">> .
+      ?k rdfs:label "Order ID" ; sdc4:inInstance ?header ; sdc4:inDataModel sdc4:dm-fpksu9fhrs62jtjl4pht89ao ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?kp "KM-PO-2026-000001">> .
       { BIND(?header AS ?inst) }
       UNION
       { ?ld rdfs:label "Document ID" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd "KM-PO-2026-000001">> . }

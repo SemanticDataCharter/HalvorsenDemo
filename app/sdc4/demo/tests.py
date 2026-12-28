@@ -41,7 +41,7 @@ class FakeClient:
 
 ORDER_1 = f'{SDC4}i-order0000000000000000001'
 ORDER_2 = f'{SDC4}i-order0000000000000000002'
-DM = f'{SDC4}dm-h03uuodjmkqxq1cg6rck0qkd'   # Order Header 4.2.0
+DM = f'{SDC4}dm-fpksu9fhrs62jtjl4pht89ao'   # Order Header 4.2.0
 ORDER_ID = f'{SDC4}mc-thr1w8p5qd3ql9iudhx4zhpc'
 
 

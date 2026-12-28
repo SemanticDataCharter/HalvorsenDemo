@@ -12,14 +12,14 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?model ?order_id ?terms ?pack_specification ?window_days ?inst WHERE {
   {
-    ?k rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-h03uuodjmkqxq1cg6rck0qkd ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
-    ?t rdfs:label "Delivery Terms Code" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-at102oqqd637aclq0780ioob ?p2 ?terms>> .
+    ?k rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-fpksu9fhrs62jtjl4pht89ao ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
+    ?t rdfs:label "Delivery Terms Code" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-me8qr1dtcjafozg4mxvtif5f ?p2 ?terms>> .
     BIND("Order Header" AS ?model)
   } UNION {
-    ?k rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-v2sxi102cbslfzof0xr1b86d ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
-    ?t rdfs:label "Torvale Delivery Terms Code" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-roayt2h28n7q7gvzc5vd6kap ?p2 ?terms>> .
+    ?k rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-ewwu3kd3hpkdj8e5e2a2hrhe ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
+    ?t rdfs:label "Torvale Delivery Terms Code" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-af962wav0ghxayko9735p388 ?p2 ?terms>> .
     ?v rdfs:label "Torvale Pack Specification Version" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-moci94snq2ovf8g847bi2vrx ?p3 ?pack_specification>> .
-    ?w rdfs:label "Torvale Delivery Window Days" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-ccuy3do1ei1rrrhnt0eprr16 ?p4 ?window_days>> .
+    ?w rdfs:label "Torvale Delivery Window Days" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-kaed3vggwdf61xd7856mrbrx ?p4 ?window_days>> .
     BIND("Torvale Order Header" AS ?model)
   }
   ?l rdfs:label "Activity Label" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0 ?p5 ?activity>> .

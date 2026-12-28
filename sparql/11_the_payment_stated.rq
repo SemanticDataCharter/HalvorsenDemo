@@ -8,17 +8,17 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?remittance_id (MAX(?issued) AS ?paid_on) ?debited ?credited ?paid (COUNT(DISTINCT ?invoice_id) AS ?invoices) (GROUP_CONCAT(DISTINCT ?invoice_id; separator=", ") AS ?invoices_paid) (GROUP_CONCAT(DISTINCT ?credit_note_id; separator=", ") AS ?credit_notes_taken) ?inst WHERE {
-  ?m rdfs:label "Remittance Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-phoj4e7hcassic4tpzlsuyvq ; rdf:reifies <<sdc4:mc-ceqshonyeppk6j98055ljuv7 ?p1 ?remittance_id>> .
+  ?m rdfs:label "Remittance Advice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-ay6z9zw6gl53dx1180g04p59 ; rdf:reifies <<sdc4:mc-ceqshonyeppk6j98055ljuv7 ?p1 ?remittance_id>> .
   ?t rdfs:label "Issue Date" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-s9vyvwvyff9ddtdl95lzywsh ?p2 ?issued>> .
-  ?d rdfs:label "Total Debit Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-ko3baxulv90dgn3osn8mex8h ?p3 ?debited>> .
-  ?c rdfs:label "Total Credit Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-rnk9f4b4r6vm8t3cdm3fl9rs ?p4 ?credited>> .
-  ?y rdfs:label "Total Payment Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-chnsujhj342v1vb0tvrw56ke ?p5 ?paid>> .
-  ?ld rdfs:label "Document ID" ; sdc4:inInstance ?line ; sdc4:inDataModel sdc4:dm-cetho6bumn2u3bi4kizatm8y ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?remittance_id>> .
+  ?d rdfs:label "Total Debit Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-dl43cjpdvdo89uny3gigseou ?p3 ?debited>> .
+  ?c rdfs:label "Total Credit Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-v75olzyjavffvzoegmc2yvx9 ?p4 ?credited>> .
+  ?y rdfs:label "Total Payment Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-l4oagnhmkrcz22y4pc9qmfmm ?p5 ?paid>> .
+  ?ld rdfs:label "Document ID" ; sdc4:inInstance ?line ; sdc4:inDataModel sdc4:dm-e8913x7kuh3p0i8o8fxyj96f ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?remittance_id>> .
   ?r rdfs:label "Document Reference ID" ; sdc4:inInstance ?line ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p6 ?invoice_id>> .
-  ?i rdfs:label "Invoice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-m8d0c6ag9chyaci8i3nnkb6e ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p7 ?invoice_id>> .
+  ?i rdfs:label "Invoice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-z32jkilt0pk6e78lgas5rz5l ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p7 ?invoice_id>> .
   OPTIONAL {
     ?r2 rdfs:label "Document Reference ID" ; sdc4:inInstance ?line ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p8 ?credit_note_id>> .
-    ?n rdfs:label "Credit Note ID" ; sdc4:inInstance ?inst_3 ; sdc4:inDataModel sdc4:dm-ru05y5x7absfz4oe37b4xrlv ; rdf:reifies <<sdc4:mc-w5bvh79i0nddqkh8pzt7rix8 ?p9 ?credit_note_id>> .
+    ?n rdfs:label "Credit Note ID" ; sdc4:inInstance ?inst_3 ; sdc4:inDataModel sdc4:dm-lfyuoi75e8fpb5zpt0vnoww0 ; rdf:reifies <<sdc4:mc-w5bvh79i0nddqkh8pzt7rix8 ?p9 ?credit_note_id>> .
   }
 }
 GROUP BY ?remittance_id ?debited ?credited ?paid ?inst

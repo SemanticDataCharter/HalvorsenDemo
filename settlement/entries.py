@@ -11,8 +11,8 @@ from __future__ import annotations
 #: 4.2.0: a Settlement Receipt names a document's header record (PRD D2): the record that carries the verdict and the
 #: state. Its lines and handling units are chained to it by the document's identifier, not bound by the Receipt.
 #: header title -> (the document, the label of the document's identifier, the retailer whose record it is, the settlement agent's system and name)
-RECEIPT_ADVICE_CT = "gz2fyz3zinewabwfuh1r04rc"   # Receipt Advice Header 4.2.0
-TORVALE_ORDER_CT = "v2sxi102cbslfzof0xr1b86d"    # Torvale Order Header 4.2.0
+RECEIPT_ADVICE_CT = "emt5mcix52bbtdvwibdusmo3"   # Receipt Advice Header 4.2.0
+TORVALE_ORDER_CT = "ewwu3kd3hpkdj8e5e2a2hrhe"    # Torvale Order Header 4.2.0
 CTS = {"Receipt Advice Header": RECEIPT_ADVICE_CT, "Torvale Order Header": TORVALE_ORDER_CT}
 MODELS = {
     "Receipt Advice Header": ("Receipt Advice", "Receipt Advice ID", "Kestrel Mercantile, Inc.", ("kestrel", "Kestrel Mercantile settlement agent")),

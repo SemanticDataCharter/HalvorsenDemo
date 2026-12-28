@@ -10,11 +10,11 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?order_id ?dispatch_id (MAX(?issued) AS ?sent) (GROUP_CONCAT(DISTINCT ?version; separator=", ") AS ?pack_specification) (COUNT(DISTINCT ?sscc) AS ?pallets) ?inst ?inst_2 WHERE {
-  ?ko rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-h03uuodjmkqxq1cg6rck0qkd ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
-  ?kd rdfs:label "Order ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-dfd4q31x1uvm4xnv7t6ufj4e ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p2 ?order_id>> .
+  ?ko rdfs:label "Order ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-fpksu9fhrs62jtjl4pht89ao ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p1 ?order_id>> .
+  ?kd rdfs:label "Order ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-bpze2usif7etmo5iglqf7qum ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p2 ?order_id>> .
   ?di rdfs:label "Despatch Advice ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-p0vlr59dzphaff4sfoggqoie ?p3 ?dispatch_id>> .
   ?d rdfs:label "Issue Date" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-s9vyvwvyff9ddtdl95lzywsh ?p4 ?issued>> .
-  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-l5diuji3s4kzvy2syk9vz1im ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?dispatch_id>> .
+  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-wlwx73k0ytpq972oumi0butl ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?dispatch_id>> .
   ?v rdfs:label "Pack Specification Version" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-e0zwi2ve986taa3bs5os4t0f ?p5 ?version>> .
   ?u rdfs:label "Transport Handling Unit ID" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-z17vx93w20qy47e5tw9uyg07 ?p6 ?sscc>> .
 }

@@ -9,18 +9,18 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?order_id ?dispatch_id ?receipt_id ?invoice_id (MAX(?due) AS ?due_on) (SAMPLE(?payable) AS ?payable_amount) (SAMPLE(?prepaid) AS ?deposit) (GROUP_CONCAT(DISTINCT ?condition; separator=", ") AS ?conditions) ?inst ?inst_2 WHERE {
-  ?ii rdfs:label "Invoice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-m8d0c6ag9chyaci8i3nnkb6e ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p1 ?invoice_id>> .
+  ?ii rdfs:label "Invoice ID" ; sdc4:inInstance ?inst ; sdc4:inDataModel sdc4:dm-z32jkilt0pk6e78lgas5rz5l ; rdf:reifies <<sdc4:mc-jabvj4hplebnila6baqof7g6 ?p1 ?invoice_id>> .
   ?io rdfs:label "Order ID" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-thr1w8p5qd3ql9iudhx4zhpc ?p2 ?order_id>> .
   ?ir rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p3 ?receipt_id>> .
   ?d rdfs:label "Due Date" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-bm5vt04etyxfxm7xmzjtblj1 ?p4 ?due>> .
-  ?pa rdfs:label "Payable Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-rha25sekjj64gj412z5o4xyx ?p5 ?payable>> .
-  OPTIONAL { ?pp rdfs:label "Prepaid Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-q2d16vpkxpoke03s1no5yobq ?p6 ?prepaid>> . }
-  ?ri rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-gz2fyz3zinewabwfuh1r04rc ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p7 ?receipt_id>> .
+  ?pa rdfs:label "Payable Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-jcil61fcbqaa7ssb016oi7b8 ?p5 ?payable>> .
+  OPTIONAL { ?pp rdfs:label "Prepaid Amount" ; sdc4:inInstance ?inst ; rdf:reifies <<sdc4:mc-h41jzpqfk1kjnv8tcqxwc43l ?p6 ?prepaid>> . }
+  ?ri rdfs:label "Receipt Advice ID" ; sdc4:inInstance ?inst_2 ; sdc4:inDataModel sdc4:dm-emt5mcix52bbtdvwibdusmo3 ; rdf:reifies <<sdc4:mc-onbfjipvdjw1sspny2e12sx2 ?p7 ?receipt_id>> .
   ?rd rdfs:label "Document Reference ID" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-ezrlk1bvmsa0zyb30i8i7zmr ?p8 ?dispatch_id>> .
   ?made rdfs:label "Activity Label" ; sdc4:inInstance ?inst_2 ; rdf:reifies <<sdc4:mc-xtl5i6u2xoz0f2eelyv5rmg0 ?pm ?made_by>> .
   FILTER(!STRSTARTS(STR(?made_by), "Settled"))   # the receipt as received, not the settled record of it (beat 8)
-  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-ixrte5lf9svv4v5ktde3yfp1 ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?receipt_id>> .
-  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-dmuobrd4i28u9973ci9f2p2q ?p9 ?condition>> .
+  ?ud rdfs:label "Document ID" ; sdc4:inInstance ?unit ; sdc4:inDataModel sdc4:dm-tjyrm4th8byuqxz0oq8n00m1 ; rdf:reifies <<sdc4:mc-ai1bibkyo0l3d22a17ybj3xj ?pd ?receipt_id>> .
+  ?s rdfs:label "Receiving Condition" ; sdc4:inInstance ?unit ; rdf:reifies <<sdc4:mc-vuukez1xu7ciq1kgynqx6avw ?p9 ?condition>> .
 }
 GROUP BY ?order_id ?dispatch_id ?receipt_id ?invoice_id ?inst ?inst_2
 ORDER BY ?invoice_id
