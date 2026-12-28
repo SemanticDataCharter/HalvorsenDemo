@@ -1,7 +1,7 @@
 # HalvorsenDemo: two stacks on one machine, the supplier (Halvorsen Foods) and the retailer (Kestrel Mercantile),
 # exchanging orders as governed records with the UBL 2.3 document written on the way out and read on the way in.
 #
-# Requirements: Docker (or Podman) with the compose plugin, ~14GB free RAM for both stacks (~7GB for one),
+# Requirements: Docker (or Podman) with the compose plugin, ~16GB free RAM for both stacks (~8GB for one),
 # Python 3.12 on the host for data generation (lxml, xmlschema, pyyaml).
 #
 # Typical first run:
