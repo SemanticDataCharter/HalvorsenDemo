@@ -20,7 +20,7 @@ ORDERS = list(generate(6, seed="round-trip"))
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
+    return RecordsSchema()   # every record of a document, each under its 4.6.1 model
 
 
 def order_values(instance_xml: str) -> dict:

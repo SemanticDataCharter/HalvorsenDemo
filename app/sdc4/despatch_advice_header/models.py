@@ -26,7 +26,7 @@ class DespatchAdviceHeaderInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: dfd4q31x1uvm4xnv7t6ufj4e
+    DM CT_ID: bpze2usif7etmo5iglqf7qum
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class DespatchAdviceHeaderInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'dfd4q31x1uvm4xnv7t6ufj4e'
+    DM_CT_ID = 'bpze2usif7etmo5iglqf7qum'
     DM_LABEL = 'DespatchAdviceHeader'
 
     class Meta:

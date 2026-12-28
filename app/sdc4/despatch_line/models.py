@@ -26,7 +26,7 @@ class DespatchLineInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: lygbd1w0rpn80y7oe6qfzw5w
+    DM CT_ID: kq9w0pldk4epvpc0kap8z77q
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class DespatchLineInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'lygbd1w0rpn80y7oe6qfzw5w'
+    DM_CT_ID = 'kq9w0pldk4epvpc0kap8z77q'
     DM_LABEL = 'DespatchLine'
 
     class Meta:

@@ -26,7 +26,7 @@ pytestmark = pytest.mark.skipif(not os.path.exists(INDEX), reason="no settlement
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
+    return RecordsSchema()   # every record of a document, each under its 4.6.1 model
 
 
 @pytest.fixture(scope="module")

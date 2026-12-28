@@ -26,7 +26,7 @@ class InvoiceHeaderInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: m8d0c6ag9chyaci8i3nnkb6e
+    DM CT_ID: z32jkilt0pk6e78lgas5rz5l
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class InvoiceHeaderInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'm8d0c6ag9chyaci8i3nnkb6e'
+    DM_CT_ID = 'z32jkilt0pk6e78lgas5rz5l'
     DM_LABEL = 'InvoiceHeader'
 
     class Meta:

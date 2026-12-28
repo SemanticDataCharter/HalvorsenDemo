@@ -1,0 +1,17 @@
+{
+  "governance": {
+    "decision": "PERMIT",
+    "settleable": true
+  },
+  "verification": {
+    "tool": "pip install sdcreceipt",
+    "command": "sdcreceipt verify receipt.json --issuer-keys sdcstudio-signing-keys.json --party-keys <each party's key document>",
+    "keys_url": "https://sdcstudio.axius-sdc.com/.well-known/sdcstudio-signing-keys.json",
+    "schema_url": "https://semanticdatacharter.com/dmlib/dm-ewwu3kd3hpkdj8e5e2a2hrhe.xsd",
+    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-ewwu3kd3hpkdj8e5e2a2hrhe.xsd?sha256=d89bc017635013194c526e2c77bed72633e1a9f7b0bc034b5d31ab5ff300c5ed"
+  },
+  "wallet": {
+    "charged": "1.00",
+    "balance": "248.8000"
+  }
+}

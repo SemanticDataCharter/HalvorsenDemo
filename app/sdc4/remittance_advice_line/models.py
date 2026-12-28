@@ -26,7 +26,7 @@ class RemittanceAdviceLineInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: cetho6bumn2u3bi4kizatm8y
+    DM CT_ID: e8913x7kuh3p0i8o8fxyj96f
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class RemittanceAdviceLineInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'cetho6bumn2u3bi4kizatm8y'
+    DM_CT_ID = 'e8913x7kuh3p0i8o8fxyj96f'
     DM_LABEL = 'RemittanceAdviceLine'
 
     class Meta:

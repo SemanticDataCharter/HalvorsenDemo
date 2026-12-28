@@ -1,0 +1,91 @@
+{
+  "governance": {
+    "decision": "DENY",
+    "settleable": false,
+    "current_state": "OrderProblem",
+    "allowed_transitions": [
+      {
+        "target_symbol": "OrderProcessing",
+        "target_label": "Order: orderproblem orderprocessing states",
+        "target_ordinal": 1.0,
+        "target_component_id": "mc-g4fepsjosqrb9dkoapagd4ax",
+        "paths": [
+          "mc-g4fepsjosqrb9dkoapagd4ax"
+        ]
+      }
+    ],
+    "workflow": [
+      {
+        "path": "mc-yjq9jx44ojnwlal0und8gnzb",
+        "states": [
+          "OrderPaymentDue",
+          "OrderProcessing",
+          "OrderInTransit",
+          "OrderDelivered"
+        ]
+      },
+      {
+        "path": "mc-vwibwnrpic50z49srqtds8u5",
+        "states": [
+          "OrderDelivered",
+          "OrderReturned"
+        ]
+      },
+      {
+        "path": "mc-uiyrmdg36ugshzspkru2q36a",
+        "states": [
+          "OrderInTransit",
+          "OrderProblem"
+        ]
+      },
+      {
+        "path": "mc-iblr7nqtw9y14df0mcmel10g",
+        "states": [
+          "OrderPaymentDue",
+          "OrderCancelled"
+        ]
+      },
+      {
+        "path": "mc-g4fepsjosqrb9dkoapagd4ax",
+        "states": [
+          "OrderProblem",
+          "OrderProcessing"
+        ]
+      },
+      {
+        "path": "mc-mtxupcl8ni4e7xerofu8gf2i",
+        "states": [
+          "OrderProcessing",
+          "OrderCancelled"
+        ]
+      },
+      {
+        "path": "mc-vq0kg0rkj2yos3lz7gws9b28",
+        "states": [
+          "OrderProcessing",
+          "OrderProblem"
+        ]
+      },
+      {
+        "path": "mc-d4wwzm8pbfg1ybojgtsazgmo",
+        "states": [
+          "OrderProcessing",
+          "OrderPickupAvailable",
+          "OrderDelivered"
+        ]
+      }
+    ],
+    "hint": "Governance refused this transition. The Receipt records the refusal and accepts no triggers. `allowed_transitions` lists what leaves `current_state`; `workflow` lists every path and its states, in order."
+  },
+  "verification": {
+    "tool": "pip install sdcreceipt",
+    "command": "sdcreceipt verify receipt.json --issuer-keys sdcstudio-signing-keys.json --party-keys <each party's key document>",
+    "keys_url": "https://sdcstudio.axius-sdc.com/.well-known/sdcstudio-signing-keys.json",
+    "schema_url": "https://semanticdatacharter.com/dmlib/dm-emt5mcix52bbtdvwibdusmo3.xsd",
+    "schema_resolver_url": "https://sdcstudio.axius-sdc.com/dmlib/dm-emt5mcix52bbtdvwibdusmo3.xsd?sha256=703ac2e92920b0c0dda4eac9d627c8af9c503df5eedd381f99dbd4b5f5a133d5"
+  },
+  "wallet": {
+    "charged": "1.00",
+    "balance": "256.8000"
+  }
+}

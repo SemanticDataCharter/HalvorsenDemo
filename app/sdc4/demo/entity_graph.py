@@ -63,23 +63,23 @@ PARTY_REF_PREFIX = 'urn:kestrel:'
 #: Which components name a record on screen, per data model. First present wins,
 #: several are joined with a space.
 TITLE_LABELS: Dict[str, List[List[str]]] = {
-    'h03uuodjmkqxq1cg6rck0qkd': [['Order ID']],               # Order Header
-    'vj9txhphfdd4ss4wd8gf4cm7': [['Document ID'], ['Line ID']],  # Order Line (the Kestrel and the Torvale order's)
-    'pwfcs8ds795dz3k2nae032a2': [['Order Response ID']],      # Order Response Header
-    'xz28r401dvlftm03jes9ckdy': [['Document ID'], ['Line ID']],  # Order Response Line
-    'dfd4q31x1uvm4xnv7t6ufj4e': [['Despatch Advice ID']],     # Despatch Advice Header
-    'lygbd1w0rpn80y7oe6qfzw5w': [['Document ID'], ['Line ID']],  # Despatch Line
-    'l5diuji3s4kzvy2syk9vz1im': [['Document ID'], ['Transport Handling Unit ID']],  # Transport Handling Unit
-    'gz2fyz3zinewabwfuh1r04rc': [['Receipt Advice ID']],      # Receipt Advice Header
-    'txj1nvttldvc96m22hsq3ell': [['Document ID'], ['Line ID']],  # Receipt Line
-    'ixrte5lf9svv4v5ktde3yfp1': [['Document ID'], ['Transport Handling Unit ID']],  # Received Handling Unit
-    'm8d0c6ag9chyaci8i3nnkb6e': [['Invoice ID']],             # Invoice Header
-    'vp6zo5fhxvz6i0owhrisohq7': [['Document ID'], ['Line ID']],  # Invoice Line
-    'ru05y5x7absfz4oe37b4xrlv': [['Credit Note ID']],         # Credit Note Header
-    'qb6yt3tbg8zn37ex0j05fwqt': [['Document ID'], ['Line ID']],  # Credit Note Line
-    'phoj4e7hcassic4tpzlsuyvq': [['Remittance Advice ID']],   # Remittance Advice Header
-    'cetho6bumn2u3bi4kizatm8y': [['Document ID'], ['Line ID']],  # Remittance Advice Line
-    'v2sxi102cbslfzof0xr1b86d': [['Order ID']],               # Torvale Order Header
+    'fpksu9fhrs62jtjl4pht89ao': [['Order ID']],               # Order Header
+    'txjis44xbj17syaoovfbcqeg': [['Document ID'], ['Line ID']],  # Order Line (the Kestrel and the Torvale order's)
+    'ds47bks7ja6sf97dfzp8cgvu': [['Order Response ID']],      # Order Response Header
+    'afxs2ux0y7exmn5odxijreoq': [['Document ID'], ['Line ID']],  # Order Response Line
+    'bpze2usif7etmo5iglqf7qum': [['Despatch Advice ID']],     # Despatch Advice Header
+    'kq9w0pldk4epvpc0kap8z77q': [['Document ID'], ['Line ID']],  # Despatch Line
+    'wlwx73k0ytpq972oumi0butl': [['Document ID'], ['Transport Handling Unit ID']],  # Transport Handling Unit
+    'emt5mcix52bbtdvwibdusmo3': [['Receipt Advice ID']],      # Receipt Advice Header
+    'pouxgjw5jc4e6hfodnrw89yq': [['Document ID'], ['Line ID']],  # Receipt Line
+    'tjyrm4th8byuqxz0oq8n00m1': [['Document ID'], ['Transport Handling Unit ID']],  # Received Handling Unit
+    'z32jkilt0pk6e78lgas5rz5l': [['Invoice ID']],             # Invoice Header
+    'jhf98jcl414016jxuvto9yrf': [['Document ID'], ['Line ID']],  # Invoice Line
+    'lfyuoi75e8fpb5zpt0vnoww0': [['Credit Note ID']],         # Credit Note Header
+    'aci0ps7bca3k82fzh11qvf5w': [['Document ID'], ['Line ID']],  # Credit Note Line
+    'ay6z9zw6gl53dx1180g04p59': [['Remittance Advice ID']],   # Remittance Advice Header
+    'e8913x7kuh3p0i8o8fxyj96f': [['Document ID'], ['Line ID']],  # Remittance Advice Line
+    'ewwu3kd3hpkdj8e5e2a2hrhe': [['Order ID']],               # Torvale Order Header
 }
 
 MAX_RECORDS = 150

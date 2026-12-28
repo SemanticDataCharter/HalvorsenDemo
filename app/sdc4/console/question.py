@@ -30,7 +30,7 @@ AGENT_NAME = "zgnshka17odaq1oroprf59uq"      # PROV Agent / Agent Name
 ACTIVITY_TYPE = "rroiv41j2gljpn25ivl25i02"   # PROV Activity / Activity Type: DocumentTranslation when the record was read from a document
 ORDER_ID = "thr1w8p5qd3ql9iudhx4zhpc"         # Order Document / Order ID
 ISSUE_DATE = "s9vyvwvyff9ddtdl95lzywsh"       # Order Document / Issue Date
-PAYABLE = "rha25sekjj64gj412z5o4xyx"          # Anticipated Monetary Total / Payable Amount
+PAYABLE = "jcil61fcbqaa7ssb016oi7b8"          # Anticipated Monetary Total / Payable Amount
 
 ORIGIN = PREFIXES + """
 SELECT ?agent (COUNT(DISTINCT ?inst) AS ?records) (SAMPLE(?inst) AS ?sample) (SAMPLE(?dm) AS ?dmid) WHERE {

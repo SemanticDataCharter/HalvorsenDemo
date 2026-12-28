@@ -26,7 +26,7 @@ class TorvaleOrderHeaderInstance(models.Model):
     XML is the authoritative data format. All data is stored as validated XML,
     with JSON extracted for efficient JSONB queries in PostgreSQL.
 
-    DM CT_ID: v2sxi102cbslfzof0xr1b86d
+    DM CT_ID: ewwu3kd3hpkdj8e5e2a2hrhe
     """
 
     # ==========================================================================
@@ -128,7 +128,7 @@ class TorvaleOrderHeaderInstance(models.Model):
     # ==========================================================================
 
     # DM metadata - set at generation time, read-only at runtime
-    DM_CT_ID = 'v2sxi102cbslfzof0xr1b86d'
+    DM_CT_ID = 'ewwu3kd3hpkdj8e5e2a2hrhe'
     DM_LABEL = 'TorvaleOrderHeader'
 
     class Meta:

@@ -55,42 +55,42 @@
     "type": "XdString",
     "label": "System Location Name"
   },
-  "o77vwg7rktjazt7tdxhx7juk": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_o77vwg7rktjazt7tdxhx7juk",
-    "ct_id": "o77vwg7rktjazt7tdxhx7juk",
-    "adapter_ctid": "plg03hgzkalsgngm73kl0iwq",
+  "onf0uh541aijlr6j5b2q05l3": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_onf0uh541aijlr6j5b2q05l3",
+    "ct_id": "onf0uh541aijlr6j5b2q05l3",
+    "adapter_ctid": "t7n6qxnjs1eb6mfsoqf3g7vb",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Audit Event Action"
   },
-  "orfh3fk40nv9ofmsosafgp1v": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_orfh3fk40nv9ofmsosafgp1v",
-    "ct_id": "orfh3fk40nv9ofmsosafgp1v",
-    "adapter_ctid": "bjy4us39xsm7lseocnaqp5ib",
+  "ksobwkqrx6rblj6czeahefbp": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_ksobwkqrx6rblj6czeahefbp",
+    "ct_id": "ksobwkqrx6rblj6czeahefbp",
+    "adapter_ctid": "qk3eog4ud3o7ccmpfwm4pes0",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Audit Event Outcome"
   },
-  "x5axon2x8uymw61i9npwjry9": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_x5axon2x8uymw61i9npwjry9",
-    "ct_id": "x5axon2x8uymw61i9npwjry9",
-    "adapter_ctid": "cl3lpghhxas4z0wpbkghudsh",
+  "yncglp51maok8xs5qsppaomb": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_yncglp51maok8xs5qsppaomb",
+    "ct_id": "yncglp51maok8xs5qsppaomb",
+    "adapter_ctid": "nthuf4irq29f7tdda5sgo2gw",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Confidentiality"
   },
-  "z8khthbfgqvxxc6jkp6r9mdl": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_z8khthbfgqvxxc6jkp6r9mdl",
-    "ct_id": "z8khthbfgqvxxc6jkp6r9mdl",
-    "adapter_ctid": "d10u0ffbh9gmqnx60eohw48u",
+  "cf1cwvvronw7zbzjor4mu4fd": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_cf1cwvvronw7zbzjor4mu4fd",
+    "ct_id": "cf1cwvvronw7zbzjor4mu4fd",
+    "adapter_ctid": "d7fuwm47pqafsbvu9gic0ueo",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Provenance Agent Type"
   },
-  "q1dmrnj9tdcoxcvjd0348mpr": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_q1dmrnj9tdcoxcvjd0348mpr",
-    "ct_id": "q1dmrnj9tdcoxcvjd0348mpr",
-    "adapter_ctid": "nzpe8ggsfd8gp3c1yqprwkkn",
+  "xy4wnrskgkbpj03g519g6yqh": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_xy4wnrskgkbpj03g519g6yqh",
+    "ct_id": "xy4wnrskgkbpj03g519g6yqh",
+    "adapter_ctid": "lqm41dtjd4meq0upukexbuew",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Purpose of Use"
@@ -191,18 +191,18 @@
     "type": "XdString",
     "label": "Phone Number"
   },
-  "d7odwio85w8qjmmqv47hlwqf": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_d7odwio85w8qjmmqv47hlwqf",
-    "ct_id": "d7odwio85w8qjmmqv47hlwqf",
-    "adapter_ctid": "pxrh8k64f4ht4f5og1jmepff",
+  "a8lkiam07p9y7aq79d48zppy": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_a8lkiam07p9y7aq79d48zppy",
+    "ct_id": "a8lkiam07p9y7aq79d48zppy",
+    "adapter_ctid": "pupaxkbxfayowfwxdo4fd53a",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Contact Method"
   },
-  "agwchlzmo8jdqns215uq2can": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_agwchlzmo8jdqns215uq2can",
-    "ct_id": "agwchlzmo8jdqns215uq2can",
-    "adapter_ctid": "i9ou2a5fvay5virdphj1il24",
+  "twcdi0k0h8lv6kr129fnuaef": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_twcdi0k0h8lv6kr129fnuaef",
+    "ct_id": "twcdi0k0h8lv6kr129fnuaef",
+    "adapter_ctid": "wkf8qkn26elq57j7gmjc0pbu",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Contact Use"
@@ -215,10 +215,10 @@
     "type": "XdString",
     "label": "Party Identification Value"
   },
-  "h6w3tn4iyg3nx6qmqykzql78": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_h6w3tn4iyg3nx6qmqykzql78",
-    "ct_id": "h6w3tn4iyg3nx6qmqykzql78",
-    "adapter_ctid": "q3t4va2j24ulx6xycn8t2fzt",
+  "cd170xl6mdpq549byh089i4v": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_cd170xl6mdpq549byh089i4v",
+    "ct_id": "cd170xl6mdpq549byh089i4v",
+    "adapter_ctid": "jcur5hiwlcnu72adupu1vcql",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Party Identification Scheme"
@@ -239,10 +239,10 @@
     "type": "XdString",
     "label": "Registration Name"
   },
-  "eit4tuoaso3xir23lujusq68": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_eit4tuoaso3xir23lujusq68",
-    "ct_id": "eit4tuoaso3xir23lujusq68",
-    "adapter_ctid": "hwjw4lfeyl6g4hymwxk7sgd8",
+  "pdytjvh8j5keuvo84q504uzg": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_pdytjvh8j5keuvo84q504uzg",
+    "ct_id": "pdytjvh8j5keuvo84q504uzg",
+    "adapter_ctid": "v30ur0ot9r9nazol1o623j3o",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Legal Form"
@@ -279,10 +279,10 @@
     "type": "XdString",
     "label": "Thoroughfare"
   },
-  "saeri0i4jz0mf6mu2nxfdpev": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_saeri0i4jz0mf6mu2nxfdpev",
-    "ct_id": "saeri0i4jz0mf6mu2nxfdpev",
-    "adapter_ctid": "nzizo5134mohwbtw3uxmdeu3",
+  "hacaketppsxszhnt0zz4mm2b": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_hacaketppsxszhnt0zz4mm2b",
+    "ct_id": "hacaketppsxszhnt0zz4mm2b",
+    "adapter_ctid": "ne6qyvehvkec8t5d0ybkt1fh",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Address Use"
@@ -351,10 +351,10 @@
     "type": "XdString",
     "label": "Country Name"
   },
-  "ebi15sjp9r9dqy5we7x9ab5t": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_ebi15sjp9r9dqy5we7x9ab5t",
-    "ct_id": "ebi15sjp9r9dqy5we7x9ab5t",
-    "adapter_ctid": "ffbntcbg5xktlbom84tjt1uh",
+  "e01744ffdb0mzz9m7uubhshu": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_e01744ffdb0mzz9m7uubhshu",
+    "ct_id": "e01744ffdb0mzz9m7uubhshu",
+    "adapter_ctid": "oak4x2xdllm8nvplghqvva7j",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Country Code ISO 3166"
@@ -407,10 +407,10 @@
     "type": "XdString",
     "label": "Document Reference ID"
   },
-  "ffqyfri7f31asol39snqrlgf": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_ffqyfri7f31asol39snqrlgf",
-    "ct_id": "ffqyfri7f31asol39snqrlgf",
-    "adapter_ctid": "fyiv60nxvxb9ujkkleqhqmcz",
+  "h63e9nvh8bmimbtnm22mmf3s": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_h63e9nvh8bmimbtnm22mmf3s",
+    "ct_id": "h63e9nvh8bmimbtnm22mmf3s",
+    "adapter_ctid": "vw3wg27k3ycqrq1q6gy5wjpy",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Document Type"
@@ -439,58 +439,58 @@
     "type": "XdString",
     "label": "Allowance Charge Reason Text"
   },
-  "hc9fls91x8vir63lqhlyp4y4": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_hc9fls91x8vir63lqhlyp4y4",
-    "ct_id": "hc9fls91x8vir63lqhlyp4y4",
-    "adapter_ctid": "qbk0tngr6wonvwc52sxbak8s",
+  "f4gk2w445huvhepum5gzkq39": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_f4gk2w445huvhepum5gzkq39",
+    "ct_id": "f4gk2w445huvhepum5gzkq39",
+    "adapter_ctid": "u1ehg5e9m27qfp4s2fi17hzv",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Allowance Charge Reason"
   },
-  "z2in1o8ymozniabe7zyv096h": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_z2in1o8ymozniabe7zyv096h",
-    "ct_id": "z2in1o8ymozniabe7zyv096h",
-    "adapter_ctid": "a12g9ejpobvanics6qk6vyo5",
+  "plp2g1nezvl059065dgl6b5u": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_plp2g1nezvl059065dgl6b5u",
+    "ct_id": "plp2g1nezvl059065dgl6b5u",
+    "adapter_ctid": "hxx6z4ac6yz5ncz06xdtfjad",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Allowance Charge Amount"
   },
-  "hjjou19np3pohe63fxmqtkoi": {
-    "placeholder": "__PLACEHOLDER__xdstring-value_hjjou19np3pohe63fxmqtkoi",
-    "ct_id": "hjjou19np3pohe63fxmqtkoi",
+  "cax11kb2t9413yzh0ohsj2ql": {
+    "placeholder": "__PLACEHOLDER__xdstring-value_cax11kb2t9413yzh0ohsj2ql",
+    "ct_id": "cax11kb2t9413yzh0ohsj2ql",
     "adapter_ctid": null,
     "element_name": "xdstring-value",
     "type": "XdString",
     "label": "Currency"
   },
-  "zpgmj0yajzymgd7auilfp4cb": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_zpgmj0yajzymgd7auilfp4cb",
-    "ct_id": "zpgmj0yajzymgd7auilfp4cb",
-    "adapter_ctid": "z5t8dkwco2afgod0crmvr7pd",
+  "hfxqghwo2je7f3ddroxslxrc": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_hfxqghwo2je7f3ddroxslxrc",
+    "ct_id": "hfxqghwo2je7f3ddroxslxrc",
+    "adapter_ctid": "nypa8y2cnijc2rri2sjhea1k",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Base Amount"
   },
-  "y10bfhzfjsz803co792y827g": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_y10bfhzfjsz803co792y827g",
-    "ct_id": "y10bfhzfjsz803co792y827g",
-    "adapter_ctid": "pa97199u4pkn81v8k7w7x8vk",
+  "gcosfbkhjfjwdqey1fx13yxp": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_gcosfbkhjfjwdqey1fx13yxp",
+    "ct_id": "gcosfbkhjfjwdqey1fx13yxp",
+    "adapter_ctid": "rg2uc2gxjnph3iucmgyy5it0",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Multiplier Factor"
   },
-  "wqe0nspsio7u9ed8xy78sjsl": {
-    "placeholder": "__PLACEHOLDER__xdstring-value_wqe0nspsio7u9ed8xy78sjsl",
-    "ct_id": "wqe0nspsio7u9ed8xy78sjsl",
+  "acmxwmm9rr2wjzfli82kj5hc": {
+    "placeholder": "__PLACEHOLDER__xdstring-value_acmxwmm9rr2wjzfli82kj5hc",
+    "ct_id": "acmxwmm9rr2wjzfli82kj5hc",
     "adapter_ctid": null,
     "element_name": "xdstring-value",
     "type": "XdString",
     "label": "Unitless"
   },
-  "t4a73e8gbsy8ljt1b3chgtev": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_t4a73e8gbsy8ljt1b3chgtev",
-    "ct_id": "t4a73e8gbsy8ljt1b3chgtev",
-    "adapter_ctid": "fiml9p8e9ypgljblt3ahnvco",
+  "wd76hzecukald9j8014fny08": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_wd76hzecukald9j8014fny08",
+    "ct_id": "wd76hzecukald9j8014fny08",
+    "adapter_ctid": "ebqs9o1yn6lo61x4vyojw15m",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Document Type"
@@ -527,17 +527,17 @@
     "type": "XdString",
     "label": "Delivery ID"
   },
-  "tb1bmhb28fh5pqavc1d74q9t": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_tb1bmhb28fh5pqavc1d74q9t",
-    "ct_id": "tb1bmhb28fh5pqavc1d74q9t",
-    "adapter_ctid": "gi28i27xyk0oe10hjuueqnmf",
+  "x9mtlfa2czwbznq9erwcg0yj": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_x9mtlfa2czwbznq9erwcg0yj",
+    "ct_id": "x9mtlfa2czwbznq9erwcg0yj",
+    "adapter_ctid": "jkkgay5xdiblos9hs4eg7wd9",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Delivery Quantity"
   },
-  "ntkkz1y6mcw04pswtx7ghkn4": {
-    "placeholder": "__PLACEHOLDER__xdstring-value_ntkkz1y6mcw04pswtx7ghkn4",
-    "ct_id": "ntkkz1y6mcw04pswtx7ghkn4",
+  "d05p00ttar05ccrzvofqbd1g": {
+    "placeholder": "__PLACEHOLDER__xdstring-value_d05p00ttar05ccrzvofqbd1g",
+    "ct_id": "d05p00ttar05ccrzvofqbd1g",
     "adapter_ctid": null,
     "element_name": "xdstring-value",
     "type": "XdString",
@@ -591,18 +591,18 @@
     "type": "XdString",
     "label": "Delivery Special Terms"
   },
-  "at102oqqd637aclq0780ioob": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_at102oqqd637aclq0780ioob",
-    "ct_id": "at102oqqd637aclq0780ioob",
-    "adapter_ctid": "v7idyj2uscl5hmtcmrgpexlr",
+  "me8qr1dtcjafozg4mxvtif5f": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_me8qr1dtcjafozg4mxvtif5f",
+    "ct_id": "me8qr1dtcjafozg4mxvtif5f",
+    "adapter_ctid": "hdn22dskyp0rzkpj9qdlxo04",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Delivery Terms Code"
   },
-  "z70g3x7661g2tp5m7gtpkr7f": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_z70g3x7661g2tp5m7gtpkr7f",
-    "ct_id": "z70g3x7661g2tp5m7gtpkr7f",
-    "adapter_ctid": "ylk5xuuri1h5o5i9mc2pisyq",
+  "rpso37k37kaupq7qkyiyykyo": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_rpso37k37kaupq7qkyiyykyo",
+    "ct_id": "rpso37k37kaupq7qkyiyykyo",
+    "adapter_ctid": "j4jop2gy13ww817yzr1hx6u2",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Document Type"
@@ -711,33 +711,33 @@
     "type": "XdString",
     "label": "Note"
   },
-  "rz238hrulmu3ri3t7etro4s2": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_rz238hrulmu3ri3t7etro4s2",
-    "ct_id": "rz238hrulmu3ri3t7etro4s2",
-    "adapter_ctid": "hhgyxmbpz0nekbnhqq2zndj4",
+  "z4uaeev9aj97w2v7w3s05r2w": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_z4uaeev9aj97w2v7w3s05r2w",
+    "ct_id": "z4uaeev9aj97w2v7w3s05r2w",
+    "adapter_ctid": "lvgf7ud7s4grm0tr0388nozx",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Document Status"
   },
-  "p1wvkll5t324gkji6vwpox3j": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_p1wvkll5t324gkji6vwpox3j",
-    "ct_id": "p1wvkll5t324gkji6vwpox3j",
-    "adapter_ctid": "tmvbsd9c2fubpzgd57gzlo5i",
+  "yaq8qm00rjgimtkuyku9sphd": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_yaq8qm00rjgimtkuyku9sphd",
+    "ct_id": "yaq8qm00rjgimtkuyku9sphd",
+    "adapter_ctid": "o165n2r2wlq50z491wc27ti5",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Invoice Type"
   },
-  "nzw1mdmtx1y9k0uwownzl2zg": {
-    "placeholder": "__PLACEHOLDER__xdcount-value_nzw1mdmtx1y9k0uwownzl2zg",
-    "ct_id": "nzw1mdmtx1y9k0uwownzl2zg",
-    "adapter_ctid": "k5uqxjbezw05re8daywai1sq",
+  "xdzgy542ba2gmqnlqltw5v4c": {
+    "placeholder": "__PLACEHOLDER__xdcount-value_xdzgy542ba2gmqnlqltw5v4c",
+    "ct_id": "xdzgy542ba2gmqnlqltw5v4c",
+    "adapter_ctid": "ap8q335pbx2kfjggb3hwiqp6",
     "element_name": "xdcount-value",
     "type": "XdCount",
     "label": "Line Count"
   },
-  "c3ycqqk7ns1bvmsc0ricnsbn": {
-    "placeholder": "__PLACEHOLDER__xdstring-value_c3ycqqk7ns1bvmsc0ricnsbn",
-    "ct_id": "c3ycqqk7ns1bvmsc0ricnsbn",
+  "eywzcoohk0viv966bfojhsns": {
+    "placeholder": "__PLACEHOLDER__xdstring-value_eywzcoohk0viv966bfojhsns",
+    "ct_id": "eywzcoohk0viv966bfojhsns",
     "adapter_ctid": null,
     "element_name": "xdstring-value",
     "type": "XdString",
@@ -775,66 +775,66 @@
     "type": "XdTemporal",
     "label": "Tax Point Date"
   },
-  "jbtfx31fm91ejgv1pz8rzqxh": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_jbtfx31fm91ejgv1pz8rzqxh",
-    "ct_id": "jbtfx31fm91ejgv1pz8rzqxh",
-    "adapter_ctid": "ufaqgjsa7ufuj9vx09kmrp0d",
+  "xzjtwgrsvatead87pbrsu8q6": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_xzjtwgrsvatead87pbrsu8q6",
+    "ct_id": "xzjtwgrsvatead87pbrsu8q6",
+    "adapter_ctid": "qbdwxzrcaee94ie5xrd0oe1a",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Allowance Total Amount"
   },
-  "kmt8och78nmpcawsrixrjl5a": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_kmt8och78nmpcawsrixrjl5a",
-    "ct_id": "kmt8och78nmpcawsrixrjl5a",
-    "adapter_ctid": "owcjrdtf9ivani8gmettznxw",
+  "odew4ut8nuehoj8hm85qj4hx": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_odew4ut8nuehoj8hm85qj4hx",
+    "ct_id": "odew4ut8nuehoj8hm85qj4hx",
+    "adapter_ctid": "o3c8d5ezsybbzv3sd644vg4f",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Charge Total Amount"
   },
-  "nft8nabzxmer1v3wvg3dzz7i": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_nft8nabzxmer1v3wvg3dzz7i",
-    "ct_id": "nft8nabzxmer1v3wvg3dzz7i",
-    "adapter_ctid": "abbq94y2utq14mz2ltzke36x",
+  "mhzqgjuwmc0rqj8xdse5m8js": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_mhzqgjuwmc0rqj8xdse5m8js",
+    "ct_id": "mhzqgjuwmc0rqj8xdse5m8js",
+    "adapter_ctid": "tdryfvgvrhxwxcmol3vqcmb2",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Line Extension Total Amount"
   },
-  "rha25sekjj64gj412z5o4xyx": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_rha25sekjj64gj412z5o4xyx",
-    "ct_id": "rha25sekjj64gj412z5o4xyx",
-    "adapter_ctid": "k838rkxy12wogm2x23cvtt7y",
+  "jcil61fcbqaa7ssb016oi7b8": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_jcil61fcbqaa7ssb016oi7b8",
+    "ct_id": "jcil61fcbqaa7ssb016oi7b8",
+    "adapter_ctid": "go7ci25x4yc9l6moiu8kiq5e",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Payable Amount"
   },
-  "c4mamdyu48errblnk8u4f8qg": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_c4mamdyu48errblnk8u4f8qg",
-    "ct_id": "c4mamdyu48errblnk8u4f8qg",
-    "adapter_ctid": "af7922cszw498k2u1zbwjlft",
+  "t8gezkyz2dxq772egla94fyi": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_t8gezkyz2dxq772egla94fyi",
+    "ct_id": "t8gezkyz2dxq772egla94fyi",
+    "adapter_ctid": "obzn9kcuzy1a9j7va75yp667",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Payable Rounding Amount"
   },
-  "q2d16vpkxpoke03s1no5yobq": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_q2d16vpkxpoke03s1no5yobq",
-    "ct_id": "q2d16vpkxpoke03s1no5yobq",
-    "adapter_ctid": "hvvtrr7hbkbswieo4pimseqc",
+  "h41jzpqfk1kjnv8tcqxwc43l": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_h41jzpqfk1kjnv8tcqxwc43l",
+    "ct_id": "h41jzpqfk1kjnv8tcqxwc43l",
+    "adapter_ctid": "sw18r8pxpu58ckpoja02uzoq",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Prepaid Amount"
   },
-  "b5o3lpugi0ez7tjbm820bd80": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_b5o3lpugi0ez7tjbm820bd80",
-    "ct_id": "b5o3lpugi0ez7tjbm820bd80",
-    "adapter_ctid": "gaibibj2jqh3zvig12gk1mrs",
+  "biopau5z0ugy09965k8in2b7": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_biopau5z0ugy09965k8in2b7",
+    "ct_id": "biopau5z0ugy09965k8in2b7",
+    "adapter_ctid": "gapp9cqh05c37rvo3i34snnp",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Tax Exclusive Amount"
   },
-  "udctsvq56uje6wr88is97jtz": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_udctsvq56uje6wr88is97jtz",
-    "ct_id": "udctsvq56uje6wr88is97jtz",
-    "adapter_ctid": "u67ttscxck2u4f7esvuwaxfe",
+  "sc1cjg2i8y40www8d4f48svf": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_sc1cjg2i8y40www8d4f48svf",
+    "ct_id": "sc1cjg2i8y40www8d4f48svf",
+    "adapter_ctid": "n15f5hnzn98z5tjdsk88q9gd",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Tax Inclusive Amount"
@@ -855,26 +855,26 @@
     "type": "XdString",
     "label": "Sales Order ID"
   },
-  "wofjgs0i0tcbze2z3fqdzjvx": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_wofjgs0i0tcbze2z3fqdzjvx",
-    "ct_id": "wofjgs0i0tcbze2z3fqdzjvx",
-    "adapter_ctid": "rlgsbm7f5jhwn5skl76zraz0",
+  "lxp3a3mohsilh4q0a9fbt4m7": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_lxp3a3mohsilh4q0a9fbt4m7",
+    "ct_id": "lxp3a3mohsilh4q0a9fbt4m7",
+    "adapter_ctid": "alhn4j5rcca8isheikyjmjtj",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Order Type"
   },
-  "l11s54pevcclh5gf57j356oy": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_l11s54pevcclh5gf57j356oy",
-    "ct_id": "l11s54pevcclh5gf57j356oy",
-    "adapter_ctid": "pksfs8w96ntcaz4em2hy5vos",
+  "csyjljcny1yasb5p4js3gp9z": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_csyjljcny1yasb5p4js3gp9z",
+    "ct_id": "csyjljcny1yasb5p4js3gp9z",
+    "adapter_ctid": "zpgv99584felaxyj30zdaany",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Document Type"
   },
-  "pybcbtjusqjm26bbqstqk33a": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_pybcbtjusqjm26bbqstqk33a",
-    "ct_id": "pybcbtjusqjm26bbqstqk33a",
-    "adapter_ctid": "fmi0ow2yyc9f82ictx6eice1",
+  "u7emaw9s21im9l7hokqr5ebk": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_u7emaw9s21im9l7hokqr5ebk",
+    "ct_id": "u7emaw9s21im9l7hokqr5ebk",
+    "adapter_ctid": "jxmjgx1naetzmza43k5rlu85",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Payment Means"
@@ -895,26 +895,26 @@
     "type": "XdString",
     "label": "Payment Terms ID"
   },
-  "flv3o1f11ohh0azkol624s8b": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_flv3o1f11ohh0azkol624s8b",
-    "ct_id": "flv3o1f11ohh0azkol624s8b",
-    "adapter_ctid": "gmdp411190qe0z582koqym49",
+  "m988syopt9zvji96ejvrqm20": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_m988syopt9zvji96ejvrqm20",
+    "ct_id": "m988syopt9zvji96ejvrqm20",
+    "adapter_ctid": "nig1uc4cuvu7e8z3wdzeol60",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Penalty Surcharge Percent"
   },
-  "bvz91uwa2c28sr0k5u85zx04": {
-    "placeholder": "__PLACEHOLDER__xdstring-value_bvz91uwa2c28sr0k5u85zx04",
-    "ct_id": "bvz91uwa2c28sr0k5u85zx04",
+  "bc5cbc6w45uhj5x7tmex5n8o": {
+    "placeholder": "__PLACEHOLDER__xdstring-value_bc5cbc6w45uhj5x7tmex5n8o",
+    "ct_id": "bc5cbc6w45uhj5x7tmex5n8o",
     "adapter_ctid": null,
     "element_name": "xdstring-value",
     "type": "XdString",
     "label": "Percentage"
   },
-  "apaj769du0zqpp3453ajgmor": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_apaj769du0zqpp3453ajgmor",
-    "ct_id": "apaj769du0zqpp3453ajgmor",
-    "adapter_ctid": "dyg3ppt3z277ych2rv0ob5qj",
+  "c6ol8pti1aexd7byc9kvsgk5": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_c6ol8pti1aexd7byc9kvsgk5",
+    "ct_id": "c6ol8pti1aexd7byc9kvsgk5",
+    "adapter_ctid": "cluyvecj4s7vsygtz5wo1yoj",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Settlement Discount Percent"
@@ -935,10 +935,10 @@
     "type": "XdString",
     "label": "Payment Instruction ID"
   },
-  "sej2e1m5aoatwgjl248ktkug": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_sej2e1m5aoatwgjl248ktkug",
-    "ct_id": "sej2e1m5aoatwgjl248ktkug",
-    "adapter_ctid": "ga49iz8t2x29kkp7o14sj7dr",
+  "y5tnce2l28ic6585buj9qiv7": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_y5tnce2l28ic6585buj9qiv7",
+    "ct_id": "y5tnce2l28ic6585buj9qiv7",
+    "adapter_ctid": "lqo2awfdvg4g9vgqpnko6viq",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Paid Amount"
@@ -959,18 +959,18 @@
     "type": "XdTemporal",
     "label": "Payment Received Date"
   },
-  "wlhbv4ohs9rs8abt9bhl3zqh": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_wlhbv4ohs9rs8abt9bhl3zqh",
-    "ct_id": "wlhbv4ohs9rs8abt9bhl3zqh",
-    "adapter_ctid": "plvkwa347saj8nq1ptmhad21",
+  "av6sdhcam9elbmyx1wjw9vaq": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_av6sdhcam9elbmyx1wjw9vaq",
+    "ct_id": "av6sdhcam9elbmyx1wjw9vaq",
+    "adapter_ctid": "zzvtf6newsp1hwthql7snjtd",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Tax Amount"
   },
-  "lwacjdteunm7j4hb2m28vc9d": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_lwacjdteunm7j4hb2m28vc9d",
-    "ct_id": "lwacjdteunm7j4hb2m28vc9d",
-    "adapter_ctid": "n3kxa3o7w69m4ol10gaw9h6t",
+  "ozou79376ovvxlbdaw89y3z5": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_ozou79376ovvxlbdaw89y3z5",
+    "ct_id": "ozou79376ovvxlbdaw89y3z5",
+    "adapter_ctid": "gl5qe7875lmz5jgenk8jf130",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Taxable Amount"
@@ -991,10 +991,10 @@
     "type": "XdString",
     "label": "Tax Category Name"
   },
-  "ryjbunjixav7pr6en8ifpw81": {
-    "placeholder": "__PLACEHOLDER__xdquantity-value_ryjbunjixav7pr6en8ifpw81",
-    "ct_id": "ryjbunjixav7pr6en8ifpw81",
-    "adapter_ctid": "p0mmjeoek5y14h0aurmqyq3y",
+  "oqnq38inh2jhgwlct2408z1u": {
+    "placeholder": "__PLACEHOLDER__xdquantity-value_oqnq38inh2jhgwlct2408z1u",
+    "ct_id": "oqnq38inh2jhgwlct2408z1u",
+    "adapter_ctid": "x3khhwo3y01lar32hhe7fkdn",
     "element_name": "xdquantity-value",
     "type": "XdQuantity",
     "label": "Tax Percent"
@@ -1111,10 +1111,10 @@
     "type": "XdString",
     "label": "Was Started By Reference"
   },
-  "lt8gq0d1x5bdff7zrs7zz4ew": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_lt8gq0d1x5bdff7zrs7zz4ew",
-    "ct_id": "lt8gq0d1x5bdff7zrs7zz4ew",
-    "adapter_ctid": "v7yflshuhala1dbco5x0c74q",
+  "ekmosaqqds7ibefqlxfms6pr": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_ekmosaqqds7ibefqlxfms6pr",
+    "ct_id": "ekmosaqqds7ibefqlxfms6pr",
+    "adapter_ctid": "yhkbm46ap9ng1tp0e51xv9m6",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "Activity Status"
@@ -1199,10 +1199,10 @@
     "type": "XdString",
     "label": "Software Version"
   },
-  "qnu4571wlhiqe1w451vjqix2": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_qnu4571wlhiqe1w451vjqix2",
-    "ct_id": "qnu4571wlhiqe1w451vjqix2",
-    "adapter_ctid": "n5ro54e4l6jhkac0jtwt852g",
+  "zqe8l1nwljmettzojqus9hut": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_zqe8l1nwljmettzojqus9hut",
+    "ct_id": "zqe8l1nwljmettzojqus9hut",
+    "adapter_ctid": "xakuxqtx17me5mde67t8tr46",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "PROV Agent Type"
@@ -1303,18 +1303,18 @@
     "type": "XdString",
     "label": "Was Revision Of Reference"
   },
-  "quojfccbkk4sp20pdk76vsgn": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_quojfccbkk4sp20pdk76vsgn",
-    "ct_id": "quojfccbkk4sp20pdk76vsgn",
-    "adapter_ctid": "bwt7j2kllehfbatzemb7pi0n",
+  "whr6oh3hvsifyabbwwrsgfk5": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_whr6oh3hvsifyabbwwrsgfk5",
+    "ct_id": "whr6oh3hvsifyabbwwrsgfk5",
+    "adapter_ctid": "i51l6zgixq6nhjr77wetby1z",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "PROV Derivation Type"
   },
-  "nl0mwmfibpkq2gbworew99fb": {
-    "placeholder": "__PLACEHOLDER__xdtoken-value_nl0mwmfibpkq2gbworew99fb",
-    "ct_id": "nl0mwmfibpkq2gbworew99fb",
-    "adapter_ctid": "wszbtps0arzw4i4k7evd3yut",
+  "cu6r2jl5mabr3o3q8pza6omb": {
+    "placeholder": "__PLACEHOLDER__xdtoken-value_cu6r2jl5mabr3o3q8pza6omb",
+    "ct_id": "cu6r2jl5mabr3o3q8pza6omb",
+    "adapter_ctid": "avkngepztii1xfk3mpv4ei2e",
     "element_name": "xdtoken-value",
     "type": "XdToken",
     "label": "PROV Entity Type"
@@ -1343,66 +1343,66 @@
     "type": "XdString",
     "label": "Business Document Translator Identifier"
   },
-  "r3ptl4b9w3uoeryziruyyr0g": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_r3ptl4b9w3uoeryziruyyr0g",
-    "ct_id": "r3ptl4b9w3uoeryziruyyr0g",
-    "adapter_ctid": "unodm5dbms8i6d84w0t7sj5d",
+  "yjq9jx44ojnwlal0und8gnzb": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_yjq9jx44ojnwlal0und8gnzb",
+    "ct_id": "yjq9jx44ojnwlal0und8gnzb",
+    "adapter_ctid": "yuqhd3nnywxi7cdf8lskyhhp",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: Main path states"
   },
-  "nwm9jgu4xn7k4de1ccvi0ls9": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_nwm9jgu4xn7k4de1ccvi0ls9",
-    "ct_id": "nwm9jgu4xn7k4de1ccvi0ls9",
-    "adapter_ctid": "n4du06vuaghzb0of3o012r2l",
+  "vwibwnrpic50z49srqtds8u5": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_vwibwnrpic50z49srqtds8u5",
+    "ct_id": "vwibwnrpic50z49srqtds8u5",
+    "adapter_ctid": "g7ngew4m6r1la9ejexmzq6a8",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderdelivered orderreturned states"
   },
-  "kk7748z9xt41jyg406y8qr73": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_kk7748z9xt41jyg406y8qr73",
-    "ct_id": "kk7748z9xt41jyg406y8qr73",
-    "adapter_ctid": "e4ykcslpzsuu0eabcq6wzebx",
+  "uiyrmdg36ugshzspkru2q36a": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_uiyrmdg36ugshzspkru2q36a",
+    "ct_id": "uiyrmdg36ugshzspkru2q36a",
+    "adapter_ctid": "j8sei7cqltmng34c0j68k4lo",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderintransit orderproblem states"
   },
-  "i73y73c1wb9rleqbf86olf8w": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_i73y73c1wb9rleqbf86olf8w",
-    "ct_id": "i73y73c1wb9rleqbf86olf8w",
-    "adapter_ctid": "zlcvuaslnzclpggfk552y8au",
+  "iblr7nqtw9y14df0mcmel10g": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_iblr7nqtw9y14df0mcmel10g",
+    "ct_id": "iblr7nqtw9y14df0mcmel10g",
+    "adapter_ctid": "f85h1o13rqw0pzjyxh68v6tm",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderpaymentdue ordercancelled states"
   },
-  "wchjtpjshozfm3pwzpp4lu5s": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_wchjtpjshozfm3pwzpp4lu5s",
-    "ct_id": "wchjtpjshozfm3pwzpp4lu5s",
-    "adapter_ctid": "u6z44akp38faamrwk7ltt1l6",
+  "g4fepsjosqrb9dkoapagd4ax": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_g4fepsjosqrb9dkoapagd4ax",
+    "ct_id": "g4fepsjosqrb9dkoapagd4ax",
+    "adapter_ctid": "hsy5l30ie5jjtx3rxt2uz4hp",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderproblem orderprocessing states"
   },
-  "ljk2wd9f30r9oftbcilg32ur": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_ljk2wd9f30r9oftbcilg32ur",
-    "ct_id": "ljk2wd9f30r9oftbcilg32ur",
-    "adapter_ctid": "lrni37b5eyf7bwlldtr1ej6x",
+  "mtxupcl8ni4e7xerofu8gf2i": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_mtxupcl8ni4e7xerofu8gf2i",
+    "ct_id": "mtxupcl8ni4e7xerofu8gf2i",
+    "adapter_ctid": "eq62m5hk20zov009p65n0p1h",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderprocessing ordercancelled states"
   },
-  "jbbwrh34rewkegfgw8w622o1": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_jbbwrh34rewkegfgw8w622o1",
-    "ct_id": "jbbwrh34rewkegfgw8w622o1",
-    "adapter_ctid": "a17lv0aeed8hkovpp3gihhib",
+  "vq0kg0rkj2yos3lz7gws9b28": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_vq0kg0rkj2yos3lz7gws9b28",
+    "ct_id": "vq0kg0rkj2yos3lz7gws9b28",
+    "adapter_ctid": "kaw96c55x8ff5ojoc52kyc4j",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: orderprocessing orderproblem states"
   },
-  "xgf58rmpjqu8obiclzadb7av": {
-    "placeholder": "__PLACEHOLDER__xdordinal-value_xgf58rmpjqu8obiclzadb7av",
-    "ct_id": "xgf58rmpjqu8obiclzadb7av",
-    "adapter_ctid": "laaua5r9fauq3luocivl79r1",
+  "d4wwzm8pbfg1ybojgtsazgmo": {
+    "placeholder": "__PLACEHOLDER__xdordinal-value_d4wwzm8pbfg1ybojgtsazgmo",
+    "ct_id": "d4wwzm8pbfg1ybojgtsazgmo",
+    "adapter_ctid": "b4zu6z3xqm8v3niy61ybbvd9",
     "element_name": "xdordinal-value",
     "type": "XdOrdinal",
     "label": "Order: Pickup states"
