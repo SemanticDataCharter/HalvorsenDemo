@@ -23,7 +23,7 @@ CASES = list(generate_remittances(52, seed="halvorsen-2026"))
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
+    return RecordsSchema()   # every record of a document, each under its 4.6.1 model
 
 
 def test_every_invoice_is_paid_once_and_the_runs_validate(sdc_schema):

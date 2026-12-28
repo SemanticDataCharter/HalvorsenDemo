@@ -25,7 +25,7 @@ The project name, the ports and the data directory (`app/sdc4/mediafiles/<stack>
 
 ## 1. The application is generated. The model is the source of truth.
 
-SDCStudio generated a standalone application for each of the 17 models the demonstration uses, and `app/sdc4/` holds them verbatim; `sdcstudio_downloads/` holds the zips and the model packages as downloaded. The models are the Business Documents library's header and line models, 4.2.0, composed from the UBL 2.3 concepts and GS1's identifiers on the Default and ProvGov libraries by identifier slot, with the ProvGov `order` workflow bound on every header:
+SDCStudio generated a standalone application for each of the 17 models the demonstration uses, and `app/sdc4/` holds them verbatim; `sdcstudio_downloads/` holds the zips and the model packages as downloaded. The models are the Business Documents library's header and line models, 4.6.1, composed from the UBL 2.3 concepts and GS1's identifiers on the Default and ProvGov libraries by identifier slot, with the ProvGov `order` workflow bound on every header:
 
 | Document | Header | Lines | Handling units |
 |---|---|---|---|

@@ -21,7 +21,7 @@ U = "Despatch Advice Governed Record/Despatch Advice/Shipment/Transport Handling
 
 @pytest.fixture(scope="module")
 def sdc_schema():
-    return RecordsSchema()   # every record of a document, each under its 4.2.0 model
+    return RecordsSchema()   # every record of a document, each under its 4.6.1 model
 
 
 def dispatch_values(xml):
